@@ -4,7 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 
-<AnchorPane xmlns:fx="http://javafx.com/fxml" prefHeight="400.0" prefWidth="600.0" fx:controller="com.labpro.MainController">
+<AnchorPane xmlns:fx="http://javafx.com/fxml" prefHeight="400.0" prefWidth="600.0" fx:controller="org.labpro.ctf.gui.MainController">
     <children>
         <Label fx:id="messageLabel" layoutX="250.0" layoutY="50.0" text="Welcome to JavaFX Application!" />
         <Button layoutX="250.0" layoutY="100.0" text="Click Me" onAction="#handleButtonClick" />

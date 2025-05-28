@@ -1,7 +1,8 @@
-package com.labpro;
-import org.junit.jupiter.api.Test;
+package org.labpro.ctf.gui;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
 
 class AppTest {
 
