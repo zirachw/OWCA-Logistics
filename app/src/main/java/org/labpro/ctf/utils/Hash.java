@@ -81,7 +81,7 @@ public class Hash {
 
         // 24 rounds
         for (int roundIdx = 0; roundIdx < 24; roundIdx++) {
-            // θ (Theta)
+            // (Theta)
             long[] C = new long[5];
             for (int x = 0; x < 5; x++) {
                 C[x] = A[x][0] ^ A[x][1] ^ A[x][2] ^ A[x][3] ^ A[x][4];
@@ -98,7 +98,7 @@ public class Hash {
                 }
             }
 
-            // ρ (Rho) and π (Pi)
+            // (Rho) and (Pi)
             long[][] B = new long[5][5];
             for (int x = 0; x < 5; x++) {
                 for (int y = 0; y < 5; y++) {
@@ -106,14 +106,14 @@ public class Hash {
                 }
             }
 
-            // χ (Chi)
+            // (Chi)
             for (int x = 0; x < 5; x++) {
                 for (int y = 0; y < 5; y++) {
                     A[x][y] = B[x][y] ^ ((~B[(x + 1) % 5][y]) & B[(x + 2) % 5][y]);
                 }
             }
 
-            // ι (Iota)
+            // (Iota)
             A[0][0] ^= RC[roundIdx];
         }
 
