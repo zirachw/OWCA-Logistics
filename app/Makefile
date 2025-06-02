@@ -8,7 +8,7 @@ test:
 	mvn test -Dtestfx.robot=glass -Dglass.platform=Monocle -Dmonocle.platform=Headless -Dprism.order=sw
 
 run:
-	java -jar target/lms-1.0-SNAPSHOT.jar
+	java -jar target/app-1.0-SNAPSHOT.jar
 
 clean:
 	mvn clean
