@@ -3,7 +3,7 @@ package org.labpro.ctf.model;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
-/** Represents an address, ensures address data with exception handling*/
+/** Represents an address, ensures address data with exception handling */
 public class Address {
     // Attr
     private static final int MIN_ADDRESS_LENGTH = 1;
@@ -25,7 +25,6 @@ public class Address {
     private String postalCode;
     private String country;
 
-
     /**
      * Constructor for full address
      *
@@ -37,7 +36,8 @@ public class Address {
      * @throws IllegalArgumentException if any field is invalid
      * @throws NullPointerException if any field is null
      */
-    public Address(String streetAddress, String city, String state, String postalCode, String country) {
+    public Address(
+            String streetAddress, String city, String state, String postalCode, String country) {
         setStreetAddress(streetAddress);
         setCity(city);
         setState(state);
@@ -61,7 +61,6 @@ public class Address {
         this.postalCode = other.postalCode;
         this.country = other.country;
     }
-
 
     // Setters
     public void setStreetAddress(String streetAddress) {
@@ -251,7 +250,6 @@ public class Address {
         this.country = trimmed;
     }
 
-
     // Getters
     public String getStreetAddress() {
         return streetAddress;
@@ -314,7 +312,6 @@ public class Address {
         return sb.toString();
     }
 
-
     // Miscellaneous methods
     @Override
     public String toString() {
@@ -347,8 +344,8 @@ public class Address {
      */
     public Address copy() {
         try {
-            return new Address(this.streetAddress, this.city, this.state, 
-                             this.postalCode, this.country);
+            return new Address(
+                    this.streetAddress, this.city, this.state, this.postalCode, this.country);
         } catch (Exception e) {
             throw new RuntimeException("Failed to copy address: " + e.getMessage(), e);
         }

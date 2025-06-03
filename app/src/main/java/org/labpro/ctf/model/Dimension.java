@@ -2,15 +2,12 @@ package org.labpro.ctf.model;
 
 import java.util.Objects;
 
-/**
- * Represents dimensions (length x width x height) in centimeters
- */
+/** Represents dimensions (length x width x height) in centimeters */
 public class Dimension {
     // Attr
     private double length; // in centimeters
-    private double width;  // in centimeters  
+    private double width; // in centimeters
     private double height; // in centimeters
-
 
     /**
      * Constructor with individual dimensions
@@ -38,9 +35,10 @@ public class Dimension {
             throw new NullPointerException("Dimensions array cannot be null");
         }
         if (dimensions.length != 3) {
-            throw new IllegalArgumentException("Dimensions array must contain exactly 3 values [length, width, height]");
+            throw new IllegalArgumentException(
+                    "Dimensions array must contain exactly 3 values [length, width, height]");
         }
-        
+
         String[] names = {"Length", "Width", "Height"};
         for (int i = 0; i < dimensions.length; i++) {
             if (Double.isNaN(dimensions[i])) {
@@ -53,7 +51,7 @@ public class Dimension {
                 throw new IllegalArgumentException(names[i] + " must be greater than 0");
             }
         }
-        
+
         this.length = dimensions[0];
         this.width = dimensions[1];
         this.height = dimensions[2];
@@ -74,7 +72,6 @@ public class Dimension {
         this.height = other.height;
     }
 
-
     // Getters
     public double getLength() {
         return length;
@@ -87,7 +84,6 @@ public class Dimension {
     public double getHeight() {
         return height;
     }
-
 
     // Setters
     public void setLength(double length) {
@@ -135,9 +131,8 @@ public class Dimension {
      * @return Array of dimensions in cm
      */
     public double[] toArray() {
-        return new double[]{length, width, height};
+        return new double[] {length, width, height};
     }
-
 
     // will be used?
     /**
@@ -158,7 +153,6 @@ public class Dimension {
         return 2 * (length * width + length * height + width * height);
     }
 
-
     // Miscellaneous methods
     @Override
     public String toString() {
@@ -171,9 +165,9 @@ public class Dimension {
         if (obj == null || getClass() != obj.getClass()) return false;
 
         Dimension dimension = (Dimension) obj;
-        return Double.compare(dimension.length, length) == 0 &&
-               Double.compare(dimension.width, width) == 0 &&
-               Double.compare(dimension.height, height) == 0;
+        return Double.compare(dimension.length, length) == 0
+                && Double.compare(dimension.width, width) == 0
+                && Double.compare(dimension.height, height) == 0;
     }
 
     @Override
