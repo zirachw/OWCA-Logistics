@@ -1,23 +1,20 @@
 package org.labpro.ctf.repository;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
 import java.util.HashMap;
+import java.util.Map;
+import org.labpro.ctf.datastore.DataStoreAdapter;
 import org.labpro.ctf.model.Identifiable;
 
 /**
- * A generic base class for repositories of Identifiable<ID> entities,
- * backed by a DataStoreAdapter that reads/writes a Collection<T>.
+ * A generic base class for repositories of Identifiable<ID> entities, backed by a DataStoreAdapter
+ * that reads/writes a Collection<T>.
  *
- * Internally, we convert the on‐disk Collection<T> into a Map<ID, T>
- * on each operation, then persist the Map's values back to disk as a List<T>.
+ * <p>Internally, we convert the on‐disk Collection<T> into a Map<ID, T> on each operation, then
+ * persist the Map's values back to disk as a List<T>.
  *
- * @param <T>  entity type that implements Identifiable
+ * @param <T> entity type that implements Identifiable
  */
-public abstract class AbstractRepository<T extends Identifiable>
-        implements Repository<T> {
+public abstract class AbstractRepository<T extends Identifiable> implements Repository<T> {
 
     private final DataStoreAdapter<T> adapter;
     private Map<String, T> entityMap;
@@ -28,7 +25,7 @@ public abstract class AbstractRepository<T extends Identifiable>
         entityMap = new HashMap<String, T>();
     }
 
-    protected Map<String, T> loadAllAsMap() {
+    protected void loadAllAsMap() {
         entityMap = adapter.loadAll();
     }
 
@@ -38,7 +35,7 @@ public abstract class AbstractRepository<T extends Identifiable>
     }
 
     @Override
-    public T findById(String id) {
+    public T getById(String id) {
         assert id != null : "ID must not be null";
         return entityMap.get(id);
     }
@@ -49,12 +46,11 @@ public abstract class AbstractRepository<T extends Identifiable>
     }
 
     @Override
-    public void save(T entity) {
+    public void create(T entity) {
         assert entity != null : "Entity to save must not be null";
         String id = entity.getId();
         assert id != null : "Entity ID must not be null";
-        assert !entityMap.containsKey(id)
-                : "Entity with ID " + id + " already exists";
+        assert !entityMap.containsKey(id) : "Entity with ID " + id + " already exists";
         entityMap.put(id, entity);
     }
 
@@ -64,8 +60,7 @@ public abstract class AbstractRepository<T extends Identifiable>
         String id = entity.getId();
         assert id != null : "Entity ID must not be null";
 
-        assert entityMap.containsKey(id)
-                : "Cannot update: no entity with ID " + id + " found";
+        assert entityMap.containsKey(id) : "Cannot update: no entity with ID " + id + " found";
 
         entityMap.put(id, entity);
     }
