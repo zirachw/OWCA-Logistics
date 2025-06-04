@@ -12,7 +12,7 @@
   <dependencies>
     <dependency>
       <groupId>org.labpro.ctf</groupId>
-      <artifactId>plugin-api</artifactId>
+      <artifactId>app</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
