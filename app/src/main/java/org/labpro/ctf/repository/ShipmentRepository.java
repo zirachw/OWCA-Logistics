@@ -1,6 +1,6 @@
 package org.labpro.ctf.repository;
 
-import org.labpro.ctf.model.Shipment.Shipment;
+import org.labpro.ctf.model.shipment.Shipment;
 
 /**
  * Repository for managing Shipment entities.

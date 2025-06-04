@@ -1,18 +1,9 @@
-package org.labpro.ctf.model.Shipment;
-import org.labpro.ctf.model.Identifiable;
+package org.labpro.ctf.model.shipment;
 
+import  org.labpro.ctf.model.Identifiable;
 import java.util.Date;
 
 public abstract class Shipment implements Identifiable {
-    public enum ShipmentStatus {
-        WAITING_CONFIRMATION,
-        PROCESSING,
-        WAITING_COURIER,
-        SHIPPED,
-        ARRIVED_AT_DESTINATION,
-        FAILED
-    }
-
     private String id;
     private String trackingNumber;
     private String destination;
