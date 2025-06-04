@@ -1,37 +1,35 @@
 package org.labpro.ctf.repository;
 
-public class ShipmentRepository extends Repository<Shipment> {
+import org.labpro.ctf.model.Shipment.Shipment;
 
-    @Override
-    public void create(Shipment shipment) {
-        // Implementation for creating a shipment
+/**
+ * Repository for managing Shipment entities.
+ */
+public class ShipmentRepository extends AbstractRepository<Shipment> {
+    
+    /**
+     * Creates a new ShipmentRepository with the given data store adapter.
+     * 
+     * @param adapter the data store adapter for persisting shipments
+     */
+    public ShipmentRepository(DataStoreAdapter<Shipment> adapter) {
+        super(adapter);
     }
-
-    @Override
-    public List<Shipment> readAll() {
-        // Implementation for reading all shipments
-        return null; // Placeholder return
-    }
-
-    @Override
-    public Shipment readById(String id) {
-        // Implementation for reading a shipment by ID
-        return null; // Placeholder return
-    }
-
-    @Override
-    public void update(Shipment shipment) {
-        // Implementation for updating a shipment
-    }
-
-    @Override
-    public void delete(String id) {
-        // Implementation for deleting a shipment by ID
-    }
-
-    @Override
-    public List<Shipment> search(String query) {
-        // Implementation for searching shipments based on a query
-        return null; // Placeholder return
+    
+    /**
+     * Finds shipments by their tracking number.
+     * 
+     * @param trackingNumber the tracking number to search for
+     * @return the shipment with the given tracking number, or null if not found
+     */
+    public Shipment findByTrackingNumber(String trackingNumber) {
+        assert trackingNumber != null : "Tracking number must not be null";
+        
+        for (Shipment shipment : getAll().values()) {
+            if (trackingNumber.equals(shipment.getTrackingNumber())) {
+                return shipment;
+            }
+        }
+        return null;
     }
 }
