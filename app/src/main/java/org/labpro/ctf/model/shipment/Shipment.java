@@ -1,8 +1,9 @@
 package org.labpro.ctf.model.shipment;
 
 import java.util.Date;
+import org.labpro.ctf.model.Identifiable;
 
-public abstract class Shipment {
+public abstract class Shipment implements Identifiable {
     private String id;
     private String trackingNumber;
     private String destination;
