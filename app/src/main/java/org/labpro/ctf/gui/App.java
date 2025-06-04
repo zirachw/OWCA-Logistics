@@ -1,37 +1,45 @@
 package org.labpro.ctf.gui;
 
-import java.io.File;
-import java.util.List;
+import atlantafx.base.theme.PrimerLight;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import org.labpro.ctf.pluginapi.DashboardPlugin;
 
 public class App extends Application {
+
     @Override
-    public void start(Stage stage) throws Exception {
-        BorderPane root = FXMLLoader.load(getClass().getResource("/fxml/main.fxml"));
+    public void start(Stage primaryStage) {
+        Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
 
-        HostServicesImpl host = new HostServicesImpl();
-        PluginLoader loader = new PluginLoader();
-        File pluginDir = new File("../../sample-plugin/target"); // ngetest
-        List<DashboardPlugin> plugins = loader.loadPlugins(pluginDir, host);
+        Label titleLabel = new Label("AtlantaFX Test Application");
+        titleLabel.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
-        if (!plugins.isEmpty()) {
-            DashboardPlugin plugin = plugins.get(0);
-            List<Node> ui = plugin.getUI();
-            VBox container = new VBox(10, ui.toArray(Node[]::new));
-            root.setCenter(container);
-        } else {
-            // root.setCenter(new Label("No plugins loaded"));
-        }
+        Label statusLabel = new Label("AtlantaFX is loaded successfully!");
+        statusLabel.setStyle("-fx-text-fill: #28a745; -fx-font-size: 14px;");
 
-        stage.setScene(new Scene(root, 800, 600));
-        stage.show();
+        Button testButton = new Button("Test Button");
+        testButton.getStyleClass().add("accent");
+        testButton.setOnAction(
+                e -> {
+                    statusLabel.setText("Button clicked! AtlantaFX styling is working!");
+                });
+
+        VBox root = new VBox(20);
+        root.setAlignment(Pos.CENTER);
+        root.setPadding(new Insets(50));
+        root.getChildren().addAll(titleLabel, statusLabel, testButton);
+
+        Scene scene = new Scene(root, 400, 300);
+        primaryStage.setTitle("AtlantaFX Test");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+
+        System.out.println("AtlantaFX theme applied: " + new PrimerLight().getName());
     }
 
     public static void main(String[] args) {
