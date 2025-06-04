@@ -29,12 +29,12 @@ public class Address {
      * Constructor for full address
      *
      * @param streetAddress Street address (required, 1-500 characters)
-     * @param city City name (required, 1-100 characters)
-     * @param state State/Province (required, 1-100 characters)
-     * @param postalCode Postal/ZIP code (required, 1-20 characters)
-     * @param country Country name (required, 1-100 characters)
+     * @param city City name (can be null, will be converted to empty string)
+     * @param state State/Province (can be null, will be converted to empty string)
+     * @param postalCode Postal/ZIP code (can be null, will be converted to empty string)
+     * @param country Country name (can be null, will be converted to empty string)
      * @throws IllegalArgumentException if any field is invalid
-     * @throws NullPointerException if any field is null
+     * @throws NullPointerException if streetAddress is null
      */
     public Address(
             String streetAddress, String city, String state, String postalCode, String country) {
@@ -102,12 +102,14 @@ public class Address {
 
     public void setCity(String city) {
         if (city == null) {
-            throw new NullPointerException("City cannot be null");
+            this.city = "";
+            return;
         }
 
         String trimmed = city.trim();
         if (trimmed.isEmpty()) {
-            throw new IllegalArgumentException("City cannot be empty or whitespace only");
+            this.city = "";
+            return;
         }
 
         if (trimmed.length() < MIN_CITY_LENGTH) {
@@ -142,12 +144,14 @@ public class Address {
 
     public void setState(String state) {
         if (state == null) {
-            throw new NullPointerException("State cannot be null");
+            this.state = "";
+            return;
         }
 
         String trimmed = state.trim();
         if (trimmed.isEmpty()) {
-            throw new IllegalArgumentException("State cannot be empty or whitespace only");
+            this.state = "";
+            return;
         }
 
         if (trimmed.length() > MAX_CITY_LENGTH) {
@@ -175,12 +179,14 @@ public class Address {
 
     public void setPostalCode(String postalCode) {
         if (postalCode == null) {
-            throw new NullPointerException("Postal code cannot be null");
+            this.postalCode = "";
+            return;
         }
 
         String trimmed = postalCode.trim();
         if (trimmed.isEmpty()) {
-            throw new IllegalArgumentException("Postal code cannot be empty or whitespace only");
+            this.postalCode = "";
+            return;
         }
 
         if (trimmed.length() < MIN_POSTAL_CODE_LENGTH) {
@@ -212,12 +218,14 @@ public class Address {
 
     public void setCountry(String country) {
         if (country == null) {
-            throw new NullPointerException("Country cannot be null");
+            this.country = "";
+            return;
         }
 
         String trimmed = country.trim();
         if (trimmed.isEmpty()) {
-            throw new IllegalArgumentException("Country cannot be empty or whitespace only");
+            this.country = "";
+            return;
         }
 
         if (trimmed.length() < MIN_COUNTRY_LENGTH) {
@@ -304,10 +312,22 @@ public class Address {
         StringBuilder sb = new StringBuilder();
 
         sb.append(streetAddress);
-        sb.append(", ").append(city);
-        sb.append(", ").append(state);
-        sb.append(" ").append(postalCode);
-        sb.append(", ").append(country);
+
+        if (!city.isEmpty()) {
+            sb.append(", ").append(city);
+        }
+
+        if (!state.isEmpty()) {
+            sb.append(", ").append(state);
+        }
+
+        if (!postalCode.isEmpty()) {
+            sb.append(" ").append(postalCode);
+        }
+
+        if (!country.isEmpty()) {
+            sb.append(", ").append(country);
+        }
 
         return sb.toString();
     }
