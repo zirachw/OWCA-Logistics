@@ -7,7 +7,7 @@ public class Parcel implements Identifiable {
 
     private static final boolean REGISTERED = true;
     private static final boolean UNREGISTERED = false;
-    
+
     private String id;
     private boolean status;
     private Dimension dimension;
