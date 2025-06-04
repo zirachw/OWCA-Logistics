@@ -1,8 +1,8 @@
-package org.labpro.ctf.model.packet;
+package org.labpro.ctf.model.parcel;
 
 import org.labpro.ctf.model.Identifiable;
 
-public class Packet implements Identifiable {
+public class Parcel implements Identifiable {
     private String id;
 
     public String getId() {
