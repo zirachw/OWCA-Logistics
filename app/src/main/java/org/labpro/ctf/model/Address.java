@@ -52,9 +52,7 @@ public class Address {
      * @throws NullPointerException if other is null
      */
     public Address(Address other) {
-        if (other == null) {
-            throw new NullPointerException("Cannot copy from null address");
-        }
+        validateNotNull(other, "Cannot copy from null address");
         this.streetAddress = other.streetAddress;
         this.city = other.city;
         this.state = other.state;
@@ -62,200 +60,142 @@ public class Address {
         this.country = other.country;
     }
 
+    // Validation methods
+
+    /**
+     * Validates object is not null
+     *
+     * @param obj Object to check
+     * @param message Error message if null
+     * @throws NullPointerException if object is null
+     */
+    private void validateNotNull(Object obj, String message) {
+        if (obj == null) {
+            throw new NullPointerException(message);
+        }
+    }
+
+    private void validateStringLength(
+            String value, int minLength, int maxLength, String fieldName) {
+        if (value.length() < minLength) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "%s must be at least %d characters long, got %d characters",
+                            fieldName, minLength, value.length()));
+        }
+        if (value.length() > maxLength) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "%s cannot exceed %d characters, got %d characters",
+                            fieldName, maxLength, value.length()));
+        }
+    }
+
+    private void validatePattern(
+            String value, Pattern pattern, String fieldName, String allowedChars) {
+        if (!pattern.matcher(value).matches()) {
+            throw new IllegalArgumentException(
+                    String.format("%s contains invalid characters. %s", fieldName, allowedChars));
+        }
+    }
+
+    private void validateContainsAlphanumeric(String value, String fieldName) {
+        if (value.matches("^[\\s.,'-/#]*$")) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            "%s must contain at least some alphanumeric characters", fieldName));
+        }
+    }
+
+    private void validateContainsLetters(String value, String fieldName) {
+        if (value.matches("^[\\s.,''-]*$")) {
+            throw new IllegalArgumentException(
+                    String.format("%s must contain at least some letters", fieldName));
+        }
+    }
+
+    private void validateNoNumbers(String value, String fieldName) {
+        if (value.matches(".*\\d.*")) {
+            throw new IllegalArgumentException(
+                    String.format("%s cannot contain numbers", fieldName));
+        }
+    }
+
+    private String normalizeOptionalField(String value) {
+        return value == null ? "" : value.trim();
+    }
+
+    private void validateNotEmpty(String value, String message) {
+        if (value.isEmpty()) {
+            throw new IllegalArgumentException(message);
+        }
+    }
+
+    private void validateOptionalNameField(String value, String fieldName) {
+        if (value.isEmpty()) return;
+
+        validateStringLength(value, MIN_CITY_LENGTH, MAX_CITY_LENGTH, fieldName);
+        validatePattern(
+                value,
+                NAME_PATTERN,
+                fieldName,
+                "Only letters, spaces, dots, commas, hyphens, and apostrophes are allowed");
+        validateContainsLetters(value, fieldName);
+        validateNoNumbers(value, fieldName);
+    }
+
     // Setters
     public void setStreetAddress(String streetAddress) {
-        if (streetAddress == null) {
-            throw new NullPointerException("Street address cannot be null");
-        }
+        validateNotNull(streetAddress, "Street address cannot be null");
 
         String trimmed = streetAddress.trim();
-        if (trimmed.isEmpty()) {
-            throw new IllegalArgumentException("Street address cannot be empty or whitespace only");
-        }
-
-        if (trimmed.length() < MIN_ADDRESS_LENGTH) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            "Street address must be at least %d characters long, got %d characters",
-                            MIN_ADDRESS_LENGTH, trimmed.length()));
-        }
-
-        if (trimmed.length() > MAX_ADDRESS_LENGTH) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            "Street address cannot exceed %d characters, got %d characters",
-                            MAX_ADDRESS_LENGTH, trimmed.length()));
-        }
-
-        if (!ADDRESS_PATTERN.matcher(trimmed).matches()) {
-            throw new IllegalArgumentException(
-                    "Street address contains invalid characters. Only letters, numbers, spaces, and common punctuation are allowed");
-        }
-
-        if (trimmed.matches("^[\\s.,'-/#]*$")) {
-            throw new IllegalArgumentException(
-                    "Street address must contain at least some alphanumeric characters");
-        }
+        validateNotEmpty(trimmed, "Street address cannot be empty or whitespace only");
+        validateStringLength(trimmed, MIN_ADDRESS_LENGTH, MAX_ADDRESS_LENGTH, "Street address");
+        validatePattern(
+                trimmed,
+                ADDRESS_PATTERN,
+                "Street address",
+                "Only letters, numbers, spaces, and common punctuation are allowed");
+        validateContainsAlphanumeric(trimmed, "Street address");
 
         this.streetAddress = trimmed;
     }
 
     public void setCity(String city) {
-        if (city == null) {
-            this.city = "";
-            return;
-        }
-
-        String trimmed = city.trim();
-        if (trimmed.isEmpty()) {
-            this.city = "";
-            return;
-        }
-
-        if (trimmed.length() < MIN_CITY_LENGTH) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            "City name must be at least %d characters long, got %d characters",
-                            MIN_CITY_LENGTH, trimmed.length()));
-        }
-
-        if (trimmed.length() > MAX_CITY_LENGTH) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            "City name cannot exceed %d characters, got %d characters",
-                            MAX_CITY_LENGTH, trimmed.length()));
-        }
-
-        if (!NAME_PATTERN.matcher(trimmed).matches()) {
-            throw new IllegalArgumentException(
-                    "City name can only contain letters, spaces, dots, commas, hyphens, and apostrophes");
-        }
-
-        if (trimmed.matches("^[\\s.,''-]*$")) {
-            throw new IllegalArgumentException("City name must contain at least some letters");
-        }
-
-        if (trimmed.matches(".*\\d.*")) {
-            throw new IllegalArgumentException("City name cannot contain numbers");
-        }
-
-        this.city = trimmed;
+        String normalized = normalizeOptionalField(city);
+        validateOptionalNameField(normalized, "City name");
+        this.city = normalized;
     }
 
     public void setState(String state) {
-        if (state == null) {
-            this.state = "";
-            return;
-        }
-
-        String trimmed = state.trim();
-        if (trimmed.isEmpty()) {
-            this.state = "";
-            return;
-        }
-
-        if (trimmed.length() > MAX_CITY_LENGTH) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            "State name cannot exceed %d characters, got %d characters",
-                            MAX_CITY_LENGTH, trimmed.length()));
-        }
-
-        if (!NAME_PATTERN.matcher(trimmed).matches()) {
-            throw new IllegalArgumentException(
-                    "State name can only contain letters, spaces, dots, commas, hyphens, and apostrophes");
-        }
-
-        if (trimmed.matches("^[\\s.,''-]*$")) {
-            throw new IllegalArgumentException("State name must contain at least some letters");
-        }
-
-        if (trimmed.matches(".*\\d.*")) {
-            throw new IllegalArgumentException("State name cannot contain numbers");
-        }
-
-        this.state = trimmed;
+        String normalized = normalizeOptionalField(state);
+        validateOptionalNameField(normalized, "State name");
+        this.state = normalized;
     }
 
     public void setPostalCode(String postalCode) {
-        if (postalCode == null) {
-            this.postalCode = "";
+        String normalized = normalizeOptionalField(postalCode);
+        if (normalized.isEmpty()) {
+            this.postalCode = normalized;
             return;
         }
 
-        String trimmed = postalCode.trim();
-        if (trimmed.isEmpty()) {
-            this.postalCode = "";
-            return;
-        }
+        validateStringLength(
+                normalized, MIN_POSTAL_CODE_LENGTH, MAX_POSTAL_CODE_LENGTH, "Postal code");
+        validatePattern(
+                normalized,
+                POSTAL_CODE_PATTERN,
+                "Postal code",
+                "Only letters, numbers, spaces, and hyphens are allowed");
+        validateContainsAlphanumeric(normalized, "Postal code");
 
-        if (trimmed.length() < MIN_POSTAL_CODE_LENGTH) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            "Postal code must be at least %d characters long, got %d characters",
-                            MIN_POSTAL_CODE_LENGTH, trimmed.length()));
-        }
-
-        if (trimmed.length() > MAX_POSTAL_CODE_LENGTH) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            "Postal code cannot exceed %d characters, got %d characters",
-                            MAX_POSTAL_CODE_LENGTH, trimmed.length()));
-        }
-
-        if (!POSTAL_CODE_PATTERN.matcher(trimmed).matches()) {
-            throw new IllegalArgumentException(
-                    "Postal code can only contain letters, numbers, spaces, and hyphens");
-        }
-
-        if (trimmed.matches("^[\\s-]*$")) {
-            throw new IllegalArgumentException(
-                    "Postal code must contain at least some alphanumeric characters");
-        }
-
-        this.postalCode = trimmed;
+        this.postalCode = normalized;
     }
 
     public void setCountry(String country) {
-        if (country == null) {
-            this.country = "";
-            return;
-        }
-
-        String trimmed = country.trim();
-        if (trimmed.isEmpty()) {
-            this.country = "";
-            return;
-        }
-
-        if (trimmed.length() < MIN_COUNTRY_LENGTH) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            "Country name must be at least %d characters long, got %d characters",
-                            MIN_COUNTRY_LENGTH, trimmed.length()));
-        }
-
-        if (trimmed.length() > MAX_COUNTRY_LENGTH) {
-            throw new IllegalArgumentException(
-                    String.format(
-                            "Country name cannot exceed %d characters, got %d characters",
-                            MAX_COUNTRY_LENGTH, trimmed.length()));
-        }
-
-        if (!NAME_PATTERN.matcher(trimmed).matches()) {
-            throw new IllegalArgumentException(
-                    "Country name can only contain letters, spaces, dots, commas, hyphens, and apostrophes");
-        }
-
-        if (trimmed.matches("^[\\s.,''-]*$")) {
-            throw new IllegalArgumentException("Country name must contain at least some letters");
-        }
-
-        if (trimmed.matches(".*\\d.*")) {
-            throw new IllegalArgumentException("Country name cannot contain numbers");
-        }
-
-        this.country = trimmed;
+        String normalized = normalizeOptionalField(country);
+        validateOptionalNameField(normalized, "Country name");
+        this.country = normalized;
     }
 
     // Getters
@@ -311,25 +251,37 @@ public class Address {
     public String getFullAddress() {
         StringBuilder sb = new StringBuilder();
 
-        sb.append(streetAddress);
+        appendStreetAddress(sb);
+        appendCityAndState(sb);
+        appendPostalCode(sb);
+        appendCountry(sb);
 
+        return sb.toString();
+    }
+
+    private void appendStreetAddress(StringBuilder sb) {
+        sb.append(streetAddress);
+    }
+
+    private void appendCityAndState(StringBuilder sb) {
         if (!city.isEmpty()) {
             sb.append(", ").append(city);
         }
-
         if (!state.isEmpty()) {
             sb.append(", ").append(state);
         }
+    }
 
+    private void appendPostalCode(StringBuilder sb) {
         if (!postalCode.isEmpty()) {
             sb.append(" ").append(postalCode);
         }
+    }
 
+    private void appendCountry(StringBuilder sb) {
         if (!country.isEmpty()) {
             sb.append(", ").append(country);
         }
-
-        return sb.toString();
     }
 
     // Miscellaneous methods
