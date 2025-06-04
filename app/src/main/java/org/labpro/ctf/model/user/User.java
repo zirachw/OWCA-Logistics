@@ -63,5 +63,4 @@ public class User {
     public LocalDate getBirthDate() {
         return this.birthDate;
     }
-
 }
