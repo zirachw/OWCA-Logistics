@@ -11,8 +11,6 @@ public class User {
     private Gender gender;
     private Path profilePicturePath;
     private LocalDate birthDate;
-    private Role
-            role; // currently still an attribute, needs more consideration on moving it as a child
 
     User(String name) {
         this.name = name;
@@ -46,10 +44,6 @@ public class User {
         this.birthDate = birthDate;
     }
 
-    public void setRole(Role role) {
-        this.role = role;
-    }
-
     public String getName() {
         return this.name;
     }
@@ -70,7 +64,4 @@ public class User {
         return this.birthDate;
     }
 
-    public Role getRole() {
-        return this.role;
-    }
 }
