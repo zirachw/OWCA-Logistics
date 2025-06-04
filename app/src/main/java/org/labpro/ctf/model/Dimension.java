@@ -24,22 +24,6 @@ public class Dimension {
     }
 
     /**
-     * Constructor from array [length, width, height]
-     *
-     * @param dimensions Array containing [length, width, height] in cm
-     * @throws IllegalArgumentException if array is invalid or dimensions are invalid
-     * @throws NullPointerException if dimensions array is null
-     */
-    public Dimension(double[] dimensions) {
-        validateArray(dimensions);
-        validateArrayDimensions(dimensions);
-
-        this.length = dimensions[0];
-        this.width = dimensions[1];
-        this.height = dimensions[2];
-    }
-
-    /**
      * Copy constructor
      *
      * @param other Dimension to copy from
@@ -72,36 +56,6 @@ public class Dimension {
     }
 
     /**
-     * Validates array structure (null check and length check)
-     *
-     * @param dimensions Array to validate
-     * @throws NullPointerException if array is null
-     * @throws IllegalArgumentException if array length is not 3
-     */
-    private void validateArray(double[] dimensions) {
-        if (dimensions == null) {
-            throw new NullPointerException("Dimensions array cannot be null");
-        }
-        if (dimensions.length != 3) {
-            throw new IllegalArgumentException(
-                    "Dimensions array must contain exactly 3 values [length, width, height]");
-        }
-    }
-
-    /**
-     * Validates all dimension values in array
-     *
-     * @param dimensions Array containing dimension values
-     * @throws IllegalArgumentException if any dimension value is invalid
-     */
-    private void validateArrayDimensions(double[] dimensions) {
-        String[] names = {"Length", "Width", "Height"};
-        for (int i = 0; i < dimensions.length; i++) {
-            validateDimension(dimensions[i], names[i]);
-        }
-    }
-
-    /**
      * Validates object is not null
      *
      * @param obj Object to check
@@ -127,7 +81,7 @@ public class Dimension {
         return height;
     }
 
-    // Setters - now using DRY principle with shared validation
+    // Setters
     public void setLength(double length) {
         validateDimension(length, "Length");
         this.length = length;
@@ -144,15 +98,6 @@ public class Dimension {
     }
 
     // Miscellaneous methods
-
-    /**
-     * Returns dimensions as array [length, width, height]
-     *
-     * @return Array of dimensions in cm
-     */
-    public double[] toArray() {
-        return new double[] {length, width, height};
-    }
 
     @Override
     public String toString() {
