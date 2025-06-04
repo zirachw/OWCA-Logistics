@@ -1,6 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<BorderPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml" />
+<BorderPane stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.labpro.ctf.gui.controllers.MainController">
+
+    <left>
+        <VBox fx:id="sidebar" spacing="10" styleClass="sidebar-expanded" BorderPane.alignment="CENTER">
+            <Button fx:id="toggleButton" minWidth="40" onAction="#handleToggle" styleClass="collapse-btn">
+            <graphic>
+                <FontIcon iconLiteral="mdi2b-backburger" iconSize="32" />
+            </graphic>
+            </Button>
+            <Separator />
+
+            <Button fx:id="btnShipment" onAction="#showShipment" styleClass="nav-btn">
+                <text>Shipment</text>
+            <graphic>
+                <FontIcon iconLiteral="mdi2t-truck-fast-outline" iconSize="32" />
+            </graphic>
+            </Button>
+            <Button fx:id="btnCourier" onAction="#showCourier" styleClass="nav-btn">
+                <text>Courier</text>
+            <graphic>
+                <FontIcon iconLiteral="mdi2a-account-tie-hat" iconSize="32" />
+            </graphic>
+            </Button>
+            <Button fx:id="btnParcel" onAction="#showParcel" styleClass="nav-btn">
+                <text>Parcel</text>
+            <graphic>
+                <FontIcon iconLiteral="mdi2p-package-variant-closed" iconSize="32" />
+            </graphic>
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button fx:id="btnSettings" onAction="#showSettings" styleClass="nav-btn">
+                <text>Settings</text>
+            <graphic>
+                <FontIcon iconLiteral="mdi2c-cog" iconSize="32" />
+            </graphic>
+            </Button>
+         <HBox alignment="CENTER">
+            <children>
+      
+                  <Button fx:id="btnLogout" onAction="#handleLogout" styleClass="nav-btn logout-btn" text="Logout">
+                  <graphic>
+                      <FontIcon iconLiteral="mdi2l-logout" iconSize="32" />
+                  </graphic>
+                  </Button>
+            </children>
+         </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+        </StackPane>
+    </center>
+</BorderPane>

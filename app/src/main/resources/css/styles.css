@@ -1,21 +1,46 @@
-body {
-    -fx-background-color: #f0f0f0;
-}
-
-.button {
-    -fx-background-color: #007bff;
-    -fx-text-fill: white;
-    -fx-padding: 10px 20px;
+.sidebar-expanded .nav-btn,
+.sidebar-expanded .collapse-btn,
+.sidebar-expanded .logout-btn {
     -fx-font-size: 14px;
-    -fx-border-radius: 5px;
-    -fx-background-radius: 5px;
+    -fx-background-color: transparent;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 16 8 16;
 }
 
-.button:hover {
-    -fx-background-color: #0056b3;
+.sidebar-expanded,
+.sidebar-collapsed {
+    -fx-background-color: -color-neutral-subtle;
 }
 
-.label {
-    -fx-font-size: 16px;
-    -fx-text-fill: #333;
+.sidebar-collapsed {
+  -fx-alignment: center;
 }
+
+.sidebar-collapsed .nav-btn {
+  -fx-max-width: 100%;
+}
+
+.sidebar-collapsed .nav-btn,
+.sidebar-collapsed .collapse-btn,
+.sidebar-collapsed .logout-btn {
+    -fx-background-color: transparent;
+    -fx-alignment: CENTER;
+    -fx-padding: 8 0 8 0;
+}
+
+.collapse-btn {
+    -fx-font-size: 18px;
+    -fx-background-color: transparent;
+}
+
+
+.page-header {
+    -fx-font-size: 24px;
+}
+
+.header-label {
+    -fx-font-size: 20px;
+}
+
+
+
