@@ -1,7 +1,6 @@
 package org.labpro.ctf.model.shipment;
 
 import java.util.Date;
-
 import org.labpro.ctf.model.Address;
 
 public class InternationalShipment extends Shipment {
@@ -15,6 +14,7 @@ public class InternationalShipment extends Shipment {
             double length,
             double width,
             double height,
+            double weight,
             ShipmentStatus status,
             Date createdDate,
             Date updatedDate,
@@ -31,6 +31,7 @@ public class InternationalShipment extends Shipment {
                 length,
                 width,
                 height,
+                weight,
                 status,
                 createdDate,
                 updatedDate,
