@@ -6,10 +6,20 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.labpro.ctf.model.datastore.DataStoreAdapter;
+import org.labpro.ctf.state.AppState;
 
 public class MainApp extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
+        AppState appState = AppState.getInstance();
+
+        // TODO: Initialize repositories with appropriate adapters
+        DataStoreAdapter shipmentAdapter = new DataStoreAdapter();
+        DataStoreAdapter courierAdapter = new DataStoreAdapter();
+        DataStoreAdapter parcelAdapter = new DataStoreAdapter();
+        // appState.initializeRepositories(shipmentAdapter, courierAdapter, parcelAdapter);
+
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
         Parent root = loader.load();

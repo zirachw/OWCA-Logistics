@@ -1,10 +1,10 @@
-package org.labpro.ctf.repositories;
+package org.labpro.ctf.repository;
 
 /**
  * A basic implementation of PluginRepository. Replace the bodies with real code (database queries,
  * config lookups, etc.).
  */
-public class RepositoryImplementation implements PluginRepository {
+public class PluginRepositoryImplementation implements PluginRepository {
     @Override
     public String getCurrentUser() {
         // For example, read from your session state
