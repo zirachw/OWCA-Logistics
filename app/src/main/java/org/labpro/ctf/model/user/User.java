@@ -2,9 +2,11 @@ package org.labpro.ctf.model.user;
 
 import java.nio.file.Path;
 import java.time.LocalDate;
+import org.labpro.ctf.model.Identifiable;
 import org.labpro.ctf.utils.Hash;
 
-public class User {
+public class User implements Identifiable {
+    private String id;
     private String name;
     private String username;
     private String passwordHash;
@@ -12,7 +14,8 @@ public class User {
     private Path profilePicturePath;
     private LocalDate birthDate;
 
-    User(String name) {
+    User(String id, String name) {
+        this.id = id;
         this.name = name;
     }
 
@@ -44,6 +47,10 @@ public class User {
         this.birthDate = birthDate;
     }
 
+    public void setId(String id) {
+        this.id = id;
+    }
+
     public String getName() {
         return this.name;
     }
@@ -62,5 +69,9 @@ public class User {
 
     public LocalDate getBirthDate() {
         return this.birthDate;
+    }
+
+    public String getId() {
+        return this.id;
     }
 }
