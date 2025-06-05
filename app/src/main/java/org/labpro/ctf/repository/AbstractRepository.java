@@ -46,7 +46,7 @@ public abstract class AbstractRepository<T extends Identifiable> implements Repo
     }
 
     @Override
-    public void create(T entity) {
+    public void save(T entity) {
         assert entity != null : "Entity to save must not be null";
         String id = entity.getId();
         assert id != null : "Entity ID must not be null";

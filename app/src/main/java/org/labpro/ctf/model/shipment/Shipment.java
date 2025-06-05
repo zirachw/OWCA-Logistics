@@ -2,11 +2,16 @@ package org.labpro.ctf.model.shipment;
 
 import java.util.Date;
 import org.labpro.ctf.model.Identifiable;
+import org.labpro.ctf.model.Address;
+import org.labpro.ctf.model.Dimension;
 
 public abstract class Shipment implements Identifiable {
     private String id;
     private String trackingNumber;
     private String destination;
+    private Address sourceAddress;
+    private Address destinationAddress;
+    private Dimension dimension;
     private ShipmentStatus status;
     private Date createdDate;
     private Date updatedDate;
@@ -18,7 +23,11 @@ public abstract class Shipment implements Identifiable {
     public Shipment(
             String id,
             String trackingNumber,
-            String destination,
+            Address sourceAddress,
+            Address destinationAddress,
+            double length,
+            double width,
+            double height,
             ShipmentStatus status,
             Date createdDate,
             Date updatedDate,
@@ -28,7 +37,9 @@ public abstract class Shipment implements Identifiable {
             String recipientPhoneNumber) {
         this.id = id;
         this.trackingNumber = trackingNumber;
-        this.destination = destination;
+        this.destinationAddress = destinationAddress;
+        this.sourceAddress = sourceAddress;
+        this.dimension = new Dimension(length, width, height);
         this.status = status;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;

@@ -2,13 +2,19 @@ package org.labpro.ctf.model.shipment;
 
 import java.util.Date;
 
+import org.labpro.ctf.model.Address;
+
 public class InternationalShipment extends Shipment {
     private CustomsInformation customsInformation;
 
     public InternationalShipment(
             String id,
             String trackingNumber,
-            String destination,
+            Address sourceAddress,
+            Address destinationAddress,
+            double length,
+            double width,
+            double height,
             ShipmentStatus status,
             Date createdDate,
             Date updatedDate,
@@ -20,7 +26,11 @@ public class InternationalShipment extends Shipment {
         super(
                 id,
                 trackingNumber,
-                destination,
+                sourceAddress,
+                destinationAddress,
+                length,
+                width,
+                height,
                 status,
                 createdDate,
                 updatedDate,
