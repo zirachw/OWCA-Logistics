@@ -30,7 +30,7 @@ public interface Repository<T extends Identifiable> {
      *
      * @param entity must be non-null; entity.getId() must be non-null and not already existing
      */
-    void create(T entity);
+    void save(T entity);
 
     /**
      * Update an existing entity. The entity’s ID must already exist in storage.

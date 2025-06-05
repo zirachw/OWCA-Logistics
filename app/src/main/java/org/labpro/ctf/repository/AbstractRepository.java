@@ -19,17 +19,17 @@ public abstract class AbstractRepository<T extends Identifiable> implements Repo
     private final DataStoreAdapter<T> adapter;
     private Map<String, T> entityMap;
 
-    protected AbstractRepository(DataStoreAdapter<T> adapter) {
+    public AbstractRepository(DataStoreAdapter<T> adapter) {
         assert adapter != null : "DataStoreAdapter must not be null";
         this.adapter = adapter;
         entityMap = new HashMap<String, T>();
     }
 
-    protected void loadAllAsMap() {
+    public void loadAllAsMap() {
         entityMap = adapter.loadAll();
     }
 
-    protected void saveAllFromMap() {
+    public void saveAllFromMap() {
         assert entityMap != null : "map must not be null";
         adapter.saveAll(entityMap);
     }
@@ -46,7 +46,7 @@ public abstract class AbstractRepository<T extends Identifiable> implements Repo
     }
 
     @Override
-    public void create(T entity) {
+    public void save(T entity) {
         assert entity != null : "Entity to save must not be null";
         String id = entity.getId();
         assert id != null : "Entity ID must not be null";
