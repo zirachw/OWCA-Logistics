@@ -5,6 +5,9 @@ import org.labpro.ctf.model.Identifiable;
 public class Courier implements Identifiable {
     private String id;
 
+    // Default constructor for deserialization
+    public Courier() {}
+
     public String getId() {
         return id;
     }
