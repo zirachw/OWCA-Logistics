@@ -3,22 +3,22 @@ package org.labpro.ctf.datastore;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.ser.std.StdSerializer;
-
 import java.io.IOException;
 import java.nio.file.Path;
 
 /**
- * Custom serializer for java.nio.file.Path objects.
- * Converts Path objects to strings for JSON/XML storage.
+ * Custom serializer for java.nio.file.Path objects. Converts Path objects to strings for JSON/XML
+ * storage.
  */
 public class PathSerializer extends StdSerializer<Path> {
-    
+
     public PathSerializer() {
         super(Path.class);
     }
-    
+
     @Override
-    public void serialize(Path value, JsonGenerator gen, SerializerProvider provider) throws IOException {
+    public void serialize(Path value, JsonGenerator gen, SerializerProvider provider)
+            throws IOException {
         if (value != null) {
             gen.writeString(value.toString());
         } else {
