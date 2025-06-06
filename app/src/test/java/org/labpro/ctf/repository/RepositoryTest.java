@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.labpro.ctf.datastore.DataStorageFactory;
 import org.labpro.ctf.datastore.DataStoreAdapter;
+import org.labpro.ctf.datastore.StorageFormat;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.shipment.DomesticShipment;
 import org.labpro.ctf.model.shipment.Shipment;
@@ -42,8 +43,11 @@ class RepositoryTest {
         shipmentFilePath = tempDir.resolve("shipments_test.json").toString();
 
         // Create adapters
-        userAdapter = DataStorageFactory.createJsonAdapter(userFilePath, User.class);
-        shipmentAdapter = DataStorageFactory.createJsonAdapter(shipmentFilePath, Shipment.class);
+        userAdapter =
+                DataStorageFactory.createAdapter(userFilePath, User.class, StorageFormat.JSON);
+        shipmentAdapter =
+                DataStorageFactory.createAdapter(
+                        shipmentFilePath, Shipment.class, StorageFormat.JSON);
 
         // Create repositories
         userRepository = new UserRepository(userAdapter);

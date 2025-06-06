@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.labpro.ctf.datastore.DataStorageFactory;
 import org.labpro.ctf.datastore.DataStoreAdapter;
+import org.labpro.ctf.datastore.StorageFormat;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.user.User;
@@ -21,11 +22,13 @@ public class MainApp extends Application {
 
         // TODO: Benerin path-nya
         DataStoreAdapter<Shipment> shipmentAdapter =
-                DataStorageFactory.createJsonAdapter("data/shipments.json", Shipment.class);
+                DataStorageFactory.createAdapter(
+                        "data/shipments.json", Shipment.class, StorageFormat.JSON);
         DataStoreAdapter<User> userAdapter =
-                DataStorageFactory.createJsonAdapter("data/users.json", User.class);
+                DataStorageFactory.createAdapter("data/users.json", User.class, StorageFormat.JSON);
         DataStoreAdapter<Parcel> parcelAdapter =
-                DataStorageFactory.createJsonAdapter("data/parcels.json", Parcel.class);
+                DataStorageFactory.createAdapter(
+                        "data/parcels.json", Parcel.class, StorageFormat.JSON);
 
         // Initialize repositories
         appState.initializeRepositories(shipmentAdapter, userAdapter, parcelAdapter);

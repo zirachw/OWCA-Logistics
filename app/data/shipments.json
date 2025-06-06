@@ -1,278 +1,278 @@
 {
-  "95754eeb-1380-4c93-92a8-03b39c5e848c" : {
-    "id" : "95754eeb-1380-4c93-92a8-03b39c5e848c",
-    "trackingNumber" : "DOM92260",
-    "sourceAddress" : {
-      "streetAddress" : "321 Pine Blvd",
-      "city" : "Danville",
-      "state" : "NY",
-      "postalCode" : "65803",
-      "country" : "United States",
-      "fullAddress" : "321 Pine Blvd, Danville, NY 65803, United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "123 Main St",
-      "city" : "Tri-State Area",
-      "state" : "FL",
-      "postalCode" : "97735",
-      "country" : "United States",
-      "fullAddress" : "123 Main St, Tri-State Area, FL 97735, United States"
-    },
-    "dimension" : {
-      "length" : 32.93223007395738,
-      "width" : 12.582025567740509,
-      "height" : 8.776264983570439
-    },
-    "weightKg" : 2.2157322235511496,
-    "status" : "SHIPPED",
-    "createdDate" : 1749216084699,
-    "updatedDate" : 1749561684699,
-    "senderName" : "Sender 4",
-    "senderPhoneNumber" : "123-456-1003",
-    "recipientName" : "Recipient 4",
-    "recipientPhoneNumber" : "987-654-2003"
-  },
-  "0a95fe9d-cca0-4809-bcc0-438e73634ace" : {
-    "id" : "0a95fe9d-cca0-4809-bcc0-438e73634ace",
-    "trackingNumber" : "INT22654",
+  "b77b380f-8f13-4780-a4b4-61642228a235" : {
+    "id" : "b77b380f-8f13-4780-a4b4-61642228a235",
+    "trackingNumber" : "INT28206",
     "sourceAddress" : {
       "streetAddress" : "789 Oak Rd",
       "city" : "Danville",
-      "state" : "FL",
-      "postalCode" : "45012",
+      "state" : "TX",
+      "postalCode" : "69502",
       "country" : "United States",
-      "fullAddress" : "789 Oak Rd, Danville, FL 45012, United States"
+      "fullAddress" : "789 Oak Rd, Danville, TX 69502, United States"
     },
     "destinationAddress" : {
       "streetAddress" : "135 Spruce Ct",
-      "city" : "Canada",
-      "state" : "PA",
-      "postalCode" : "68541",
+      "city" : "France",
+      "state" : "FL",
+      "postalCode" : "64275",
       "country" : "United States",
-      "fullAddress" : "135 Spruce Ct, Canada, PA 68541, United States"
+      "fullAddress" : "135 Spruce Ct, France, FL 64275, United States"
     },
     "dimension" : {
-      "length" : 35.14764459186009,
-      "width" : 27.434989020329496,
-      "height" : 13.182072860881828
+      "length" : 28.035972209771337,
+      "width" : 21.395280106071922,
+      "height" : 16.715726225591307
     },
-    "weightKg" : 4.499355948274557,
-    "status" : "FAILED",
-    "createdDate" : 1749216084702,
-    "updatedDate" : 1750771284702,
-    "senderName" : "Int Sender 2",
-    "senderPhoneNumber" : "123-789-3001",
-    "recipientName" : "Int Recipient 2",
-    "recipientPhoneNumber" : "789-123-4001",
-    "customsInformation" : {
-      "taxCode" : "CTF-TAX-07588",
-      "taxDocumentPath" : "docs/customs/doc_2.pdf"
-    }
-  },
-  "faa1f4ed-bf91-4e8c-94e8-ae3d116038a5" : {
-    "id" : "faa1f4ed-bf91-4e8c-94e8-ae3d116038a5",
-    "trackingNumber" : "INT79564",
-    "sourceAddress" : {
-      "streetAddress" : "246 Birch Way",
-      "city" : "Danville",
-      "state" : "PA",
-      "postalCode" : "25818",
-      "country" : "United States",
-      "fullAddress" : "246 Birch Way, Danville, PA 25818, United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "987 Cedar Ln",
-      "city" : "Germany",
-      "state" : "IL",
-      "postalCode" : "20259",
-      "country" : "United States",
-      "fullAddress" : "987 Cedar Ln, Germany, IL 20259, United States"
-    },
-    "dimension" : {
-      "length" : 42.66585953650426,
-      "width" : 29.85553537613101,
-      "height" : 15.504817354557705
-    },
-    "weightKg" : 5.597512176379377,
-    "status" : "PROCESSING",
-    "createdDate" : 1749216084701,
-    "updatedDate" : 1749648084701,
+    "weightKg" : 10.617134038879927,
+    "status" : "WAITING_COURIER",
+    "createdDate" : 1749222690302,
+    "updatedDate" : 1749913890302,
     "senderName" : "Int Sender 1",
     "senderPhoneNumber" : "123-789-3000",
     "recipientName" : "Int Recipient 1",
     "recipientPhoneNumber" : "789-123-4000",
     "customsInformation" : {
-      "taxCode" : "CTF-TAX-04334",
+      "taxCode" : "CTF-TAX-86695",
       "taxDocumentPath" : "docs/customs/doc_1.pdf"
     }
   },
-  "ce025bd7-7b29-44c3-99cc-90d6f4bc233e" : {
-    "id" : "ce025bd7-7b29-44c3-99cc-90d6f4bc233e",
-    "trackingNumber" : "DOM15753",
+  "9aae8f24-782d-46da-b556-ddd2a2e3f013" : {
+    "id" : "9aae8f24-782d-46da-b556-ddd2a2e3f013",
+    "trackingNumber" : "INT39248",
     "sourceAddress" : {
-      "streetAddress" : "135 Spruce Ct",
+      "streetAddress" : "321 Pine Blvd",
       "city" : "Danville",
-      "state" : "FL",
-      "postalCode" : "02322",
+      "state" : "CA",
+      "postalCode" : "66461",
       "country" : "United States",
-      "fullAddress" : "135 Spruce Ct, Danville, FL 02322, United States"
+      "fullAddress" : "321 Pine Blvd, Danville, CA 66461, United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "654 Maple Dr",
+      "city" : "Mexico",
+      "state" : "CA",
+      "postalCode" : "15020",
+      "country" : "United States",
+      "fullAddress" : "654 Maple Dr, Mexico, CA 15020, United States"
+    },
+    "dimension" : {
+      "length" : 21.444673441355665,
+      "width" : 25.586614109855766,
+      "height" : 11.865033770197574
+    },
+    "weightKg" : 4.075414323100237,
+    "status" : "WAITING_COURIER",
+    "createdDate" : 1749222690305,
+    "updatedDate" : 1750259490305,
+    "senderName" : "Int Sender 2",
+    "senderPhoneNumber" : "123-789-3001",
+    "recipientName" : "Int Recipient 2",
+    "recipientPhoneNumber" : "789-123-4001",
+    "customsInformation" : {
+      "taxCode" : "CTF-TAX-72805",
+      "taxDocumentPath" : "docs/customs/doc_2.pdf"
+    }
+  },
+  "21d8dd4d-6342-4cf0-8073-1c65a3062324" : {
+    "id" : "21d8dd4d-6342-4cf0-8073-1c65a3062324",
+    "trackingNumber" : "DOM14890",
+    "sourceAddress" : {
+      "streetAddress" : "654 Maple Dr",
+      "city" : "Danville",
+      "state" : "IL",
+      "postalCode" : "09347",
+      "country" : "United States",
+      "fullAddress" : "654 Maple Dr, Danville, IL 09347, United States"
     },
     "destinationAddress" : {
       "streetAddress" : "321 Pine Blvd",
       "city" : "Tri-State Area",
-      "state" : "PA",
-      "postalCode" : "14211",
+      "state" : "GA",
+      "postalCode" : "64615",
       "country" : "United States",
-      "fullAddress" : "321 Pine Blvd, Tri-State Area, PA 14211, United States"
+      "fullAddress" : "321 Pine Blvd, Tri-State Area, GA 64615, United States"
     },
     "dimension" : {
-      "length" : 23.8097700004759,
-      "width" : 21.553716823637203,
-      "height" : 10.910832498423398
+      "length" : 27.32107526692159,
+      "width" : 18.57246219225256,
+      "height" : 10.471364701261608
     },
-    "weightKg" : 0.9303832785341832,
-    "status" : "WAITING_CONFIRMATION",
-    "createdDate" : 1749216084699,
-    "updatedDate" : 1749907284699,
-    "senderName" : "Sender 5",
-    "senderPhoneNumber" : "123-456-1004",
-    "recipientName" : "Recipient 5",
-    "recipientPhoneNumber" : "987-654-2004"
+    "weightKg" : 3.3439244997439515,
+    "status" : "PROCESSING",
+    "createdDate" : 1749222690291,
+    "updatedDate" : 1749222690291,
+    "senderName" : "Sender 2",
+    "senderPhoneNumber" : "123-456-1001",
+    "recipientName" : "Recipient 2",
+    "recipientPhoneNumber" : "987-654-2001"
   },
-  "9e5ad532-8620-4505-872c-73e56226bcf6" : {
-    "id" : "9e5ad532-8620-4505-872c-73e56226bcf6",
-    "trackingNumber" : "DOM16349",
+  "c7e8254a-6ccb-4ebc-95bd-d39d4f386191" : {
+    "id" : "c7e8254a-6ccb-4ebc-95bd-d39d4f386191",
+    "trackingNumber" : "DOM09297",
     "sourceAddress" : {
-      "streetAddress" : "789 Oak Rd",
+      "streetAddress" : "246 Birch Way",
       "city" : "Danville",
-      "state" : "FL",
-      "postalCode" : "40910",
+      "state" : "TX",
+      "postalCode" : "66239",
       "country" : "United States",
-      "fullAddress" : "789 Oak Rd, Danville, FL 40910, United States"
+      "fullAddress" : "246 Birch Way, Danville, TX 66239, United States"
     },
     "destinationAddress" : {
-      "streetAddress" : "135 Spruce Ct",
+      "streetAddress" : "321 Pine Blvd",
       "city" : "Tri-State Area",
       "state" : "IL",
-      "postalCode" : "76054",
+      "postalCode" : "96239",
       "country" : "United States",
-      "fullAddress" : "135 Spruce Ct, Tri-State Area, IL 76054, United States"
+      "fullAddress" : "321 Pine Blvd, Tri-State Area, IL 96239, United States"
     },
     "dimension" : {
-      "length" : 33.26439736763858,
-      "width" : 21.38753654603849,
-      "height" : 10.699015551908385
+      "length" : 16.213639039641905,
+      "width" : 22.73196335375782,
+      "height" : 5.314491038028892
     },
-    "weightKg" : 4.551470976570829,
-    "status" : "SHIPPED",
-    "createdDate" : 1749216084699,
-    "updatedDate" : 1749734484699,
+    "weightKg" : 3.7372539714588244,
+    "status" : "FAILED",
+    "createdDate" : 1749222690293,
+    "updatedDate" : 1749913890293,
     "senderName" : "Sender 3",
     "senderPhoneNumber" : "123-456-1002",
     "recipientName" : "Recipient 3",
     "recipientPhoneNumber" : "987-654-2002"
   },
-  "562bff90-8fe5-4410-adee-3968ccba2839" : {
-    "id" : "562bff90-8fe5-4410-adee-3968ccba2839",
-    "trackingNumber" : "DOM87204",
+  "fc33df6d-fb93-4f5c-9f12-55fdd234de00" : {
+    "id" : "fc33df6d-fb93-4f5c-9f12-55fdd234de00",
+    "trackingNumber" : "DOM72654",
     "sourceAddress" : {
-      "streetAddress" : "456 Elm Ave",
+      "streetAddress" : "987 Cedar Ln",
       "city" : "Danville",
-      "state" : "GA",
-      "postalCode" : "58454",
+      "state" : "CA",
+      "postalCode" : "59464",
       "country" : "United States",
-      "fullAddress" : "456 Elm Ave, Danville, GA 58454, United States"
+      "fullAddress" : "987 Cedar Ln, Danville, CA 59464, United States"
     },
     "destinationAddress" : {
-      "streetAddress" : "246 Birch Way",
+      "streetAddress" : "654 Maple Dr",
       "city" : "Tri-State Area",
-      "state" : "TX",
-      "postalCode" : "34920",
+      "state" : "IL",
+      "postalCode" : "49241",
       "country" : "United States",
-      "fullAddress" : "246 Birch Way, Tri-State Area, TX 34920, United States"
+      "fullAddress" : "654 Maple Dr, Tri-State Area, IL 49241, United States"
     },
     "dimension" : {
-      "length" : 25.977809864190277,
-      "width" : 22.59316036803991,
-      "height" : 14.59653979257656
+      "length" : 27.988261983134137,
+      "width" : 23.749619278419036,
+      "height" : 6.962542854624911
     },
-    "weightKg" : 0.5980497060749452,
-    "status" : "SHIPPED",
-    "createdDate" : 1749216084697,
-    "updatedDate" : 1749734484697,
+    "weightKg" : 1.4039946423482665,
+    "status" : "PROCESSING",
+    "createdDate" : 1749222690295,
+    "updatedDate" : 1749741090295,
+    "senderName" : "Sender 4",
+    "senderPhoneNumber" : "123-456-1003",
+    "recipientName" : "Recipient 4",
+    "recipientPhoneNumber" : "987-654-2003"
+  },
+  "f6635ee7-e7e2-414e-a332-7fc8025fab26" : {
+    "id" : "f6635ee7-e7e2-414e-a332-7fc8025fab26",
+    "trackingNumber" : "DOM57025",
+    "sourceAddress" : {
+      "streetAddress" : "135 Spruce Ct",
+      "city" : "Danville",
+      "state" : "NY",
+      "postalCode" : "17570",
+      "country" : "United States",
+      "fullAddress" : "135 Spruce Ct, Danville, NY 17570, United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "456 Elm Ave",
+      "city" : "Tri-State Area",
+      "state" : "IL",
+      "postalCode" : "75483",
+      "country" : "United States",
+      "fullAddress" : "456 Elm Ave, Tri-State Area, IL 75483, United States"
+    },
+    "dimension" : {
+      "length" : 15.5022864007398,
+      "width" : 14.367316957324714,
+      "height" : 10.187480166924509
+    },
+    "weightKg" : 4.180011158020244,
+    "status" : "WAITING_CONFIRMATION",
+    "createdDate" : 1749222690285,
+    "updatedDate" : 1749913890285,
     "senderName" : "Sender 1",
     "senderPhoneNumber" : "123-456-1000",
     "recipientName" : "Recipient 1",
     "recipientPhoneNumber" : "987-654-2000"
   },
-  "6e522343-1248-4498-aefb-2905d8519d89" : {
-    "id" : "6e522343-1248-4498-aefb-2905d8519d89",
-    "trackingNumber" : "INT36825",
+  "a752cf3f-d2fb-4136-91cb-95e9813954ba" : {
+    "id" : "a752cf3f-d2fb-4136-91cb-95e9813954ba",
+    "trackingNumber" : "DOM99514",
     "sourceAddress" : {
-      "streetAddress" : "321 Pine Blvd",
+      "streetAddress" : "456 Elm Ave",
       "city" : "Danville",
       "state" : "PA",
-      "postalCode" : "83136",
+      "postalCode" : "02762",
       "country" : "United States",
-      "fullAddress" : "321 Pine Blvd, Danville, PA 83136, United States"
+      "fullAddress" : "456 Elm Ave, Danville, PA 02762, United States"
     },
     "destinationAddress" : {
-      "streetAddress" : "321 Pine Blvd",
-      "city" : "Germany",
-      "state" : "TX",
-      "postalCode" : "20569",
+      "streetAddress" : "654 Maple Dr",
+      "city" : "Tri-State Area",
+      "state" : "CA",
+      "postalCode" : "95254",
       "country" : "United States",
-      "fullAddress" : "321 Pine Blvd, Germany, TX 20569, United States"
+      "fullAddress" : "654 Maple Dr, Tri-State Area, CA 95254, United States"
     },
     "dimension" : {
-      "length" : 47.07396041214595,
-      "width" : 26.409868540242286,
-      "height" : 20.96483238932536
+      "length" : 16.2043906486358,
+      "width" : 21.930900942407533,
+      "height" : 10.054619690291602
     },
-    "weightKg" : 6.715267887662193,
-    "status" : "PROCESSING",
-    "createdDate" : 1749216084703,
-    "updatedDate" : 1750425684703,
+    "weightKg" : 3.480338431004317,
+    "status" : "FAILED",
+    "createdDate" : 1749222690297,
+    "updatedDate" : 1749481890297,
+    "senderName" : "Sender 5",
+    "senderPhoneNumber" : "123-456-1004",
+    "recipientName" : "Recipient 5",
+    "recipientPhoneNumber" : "987-654-2004"
+  },
+  "26dc5aea-4dd6-4b35-ab9d-107cff9d9cce" : {
+    "id" : "26dc5aea-4dd6-4b35-ab9d-107cff9d9cce",
+    "trackingNumber" : "INT14815",
+    "sourceAddress" : {
+      "streetAddress" : "987 Cedar Ln",
+      "city" : "Danville",
+      "state" : "IL",
+      "postalCode" : "63414",
+      "country" : "United States",
+      "fullAddress" : "987 Cedar Ln, Danville, IL 63414, United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "987 Cedar Ln",
+      "city" : "Japan",
+      "state" : "OH",
+      "postalCode" : "76230",
+      "country" : "United States",
+      "fullAddress" : "987 Cedar Ln, Japan, OH 76230, United States"
+    },
+    "dimension" : {
+      "length" : 40.52420410559279,
+      "width" : 19.2017782687289,
+      "height" : 10.03636009214572
+    },
+    "weightKg" : 2.499577115709869,
+    "status" : "WAITING_COURIER",
+    "createdDate" : 1749222690308,
+    "updatedDate" : 1750432290308,
     "senderName" : "Int Sender 3",
     "senderPhoneNumber" : "123-789-3002",
     "recipientName" : "Int Recipient 3",
     "recipientPhoneNumber" : "789-123-4002",
     "customsInformation" : {
-      "taxCode" : "CTF-TAX-09933",
+      "taxCode" : "CTF-TAX-37522",
       "taxDocumentPath" : "docs/customs/doc_3.pdf"
     }
-  },
-  "bd59fa95-ad1f-42a8-83fe-bc4507cbc9dd" : {
-    "id" : "bd59fa95-ad1f-42a8-83fe-bc4507cbc9dd",
-    "trackingNumber" : "DOM59171",
-    "sourceAddress" : {
-      "streetAddress" : "123 Main St",
-      "city" : "Danville",
-      "state" : "CA",
-      "postalCode" : "50814",
-      "country" : "United States",
-      "fullAddress" : "123 Main St, Danville, CA 50814, United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "246 Birch Way",
-      "city" : "Tri-State Area",
-      "state" : "FL",
-      "postalCode" : "80263",
-      "country" : "United States",
-      "fullAddress" : "246 Birch Way, Tri-State Area, FL 80263, United States"
-    },
-    "dimension" : {
-      "length" : 29.099250354466825,
-      "width" : 10.698384838716601,
-      "height" : 8.320998925681092
-    },
-    "weightKg" : 4.222532612314647,
-    "status" : "SHIPPED",
-    "createdDate" : 1749216084698,
-    "updatedDate" : 1749907284698,
-    "senderName" : "Sender 2",
-    "senderPhoneNumber" : "123-456-1001",
-    "recipientName" : "Recipient 2",
-    "recipientPhoneNumber" : "987-654-2001"
   }
 }
