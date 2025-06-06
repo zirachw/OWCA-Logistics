@@ -55,14 +55,14 @@ public class MainController {
     private void setupScrollBehavior() {
         // Set minimum sizes for the sidebar and content area
         sidebar.setMinWidth(COLLAPSED_WIDTH);
-        contentArea.setMinWidth(300); // Minimum width for content area
+        contentArea.setMinWidth(900); // Minimum width for content area
         contentArea.setMinHeight(400); // Minimum height for content area
 
         // Ensure the BorderPane has minimum dimensions
         if (sidebar.getParent() != null && sidebar.getParent().getParent() != null) {
             Node borderPane = sidebar.getParent().getParent();
             if (borderPane instanceof javafx.scene.layout.BorderPane) {
-                ((javafx.scene.layout.BorderPane) borderPane).setMinWidth(COLLAPSED_WIDTH + 300);
+                ((javafx.scene.layout.BorderPane) borderPane).setMinWidth(COLLAPSED_WIDTH + 900);
                 ((javafx.scene.layout.BorderPane) borderPane).setMinHeight(400);
             }
         }
