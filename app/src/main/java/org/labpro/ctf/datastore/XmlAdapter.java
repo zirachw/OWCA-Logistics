@@ -1,11 +1,14 @@
 package org.labpro.ctf.datastore;
 
+import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
+import org.labpro.ctf.model.Identifiable;
+
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
-import org.labpro.ctf.model.Identifiable;
 
 public class XmlAdapter<T extends Identifiable> implements DataStoreAdapter<T> {
     private final File file;
@@ -15,6 +18,16 @@ public class XmlAdapter<T extends Identifiable> implements DataStoreAdapter<T> {
     public XmlAdapter(String filePath, Class<T> clazz) {
         this.file = new File(filePath);
         this.xmlMapper = new XmlMapper();
+
+        // Register the Java 8 date/time module
+        xmlMapper.registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule());
+        
+        // Register custom serializers/deserializers
+        SimpleModule pathModule = new SimpleModule();
+        pathModule.addSerializer(Path.class, new PathSerializer());
+        pathModule.addDeserializer(Path.class, new PathDeserializer());
+        xmlMapper.registerModule(pathModule);
+
         this.clazz = clazz;
     }
 
