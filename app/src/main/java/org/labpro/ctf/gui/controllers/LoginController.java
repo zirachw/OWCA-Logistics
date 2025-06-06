@@ -10,7 +10,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import org.labpro.ctf.model.user.User;
 import org.labpro.ctf.services.AuthService;
+import org.labpro.ctf.state.AppState;
 
 public class LoginController {
 
@@ -19,13 +21,18 @@ public class LoginController {
     @FXML private Label errorLabel;
 
     private AuthService authService = new AuthService();
+    private AppState appState = AppState.getInstance();
 
     @FXML
     private void handleLogin(ActionEvent event) {
         String user = usernameField.getText();
         String pass = passwordField.getText();
 
-        if (authService.authenticate(user, pass)) {
+        User authenticatedUser = authService.createDummyAdminUser();
+
+        if (authenticatedUser != null) {
+            appState.setCurrentUser(authenticatedUser);
+
             try {
                 // sementara buat admin, nanti tambah logic buat ke menu kurir
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));

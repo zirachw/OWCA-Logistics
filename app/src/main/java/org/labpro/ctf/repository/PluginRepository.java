@@ -1,4 +1,4 @@
-package org.labpro.ctf.repositories;
+package org.labpro.ctf.repository;
 
 /** ONLY FOR TESTING */
 public interface PluginRepository {

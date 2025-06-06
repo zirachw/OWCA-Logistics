@@ -6,10 +6,30 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.labpro.ctf.datastore.DataStorageFactory;
+import org.labpro.ctf.datastore.DataStoreAdapter;
+import org.labpro.ctf.model.parcel.Parcel;
+import org.labpro.ctf.model.shipment.Shipment;
+import org.labpro.ctf.model.user.User;
+import org.labpro.ctf.state.AppState;
 
 public class MainApp extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
+        AppState appState = AppState.getInstance();
+
+        // TODO: Benerin path-nya
+        DataStoreAdapter<Shipment> shipmentAdapter =
+                DataStorageFactory.createJsonAdapter("data/shipments.json", Shipment.class);
+        DataStoreAdapter<User> userAdapter =
+                DataStorageFactory.createJsonAdapter("data/users.json", User.class);
+        DataStoreAdapter<Parcel> parcelAdapter =
+                DataStorageFactory.createJsonAdapter("data/parcels.json", Parcel.class);
+
+        // Initialize repositories
+        appState.initializeRepositories(shipmentAdapter, userAdapter, parcelAdapter);
+
+        // Set up the UI
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
         Parent root = loader.load();
@@ -17,7 +37,7 @@ public class MainApp extends Application {
         Scene scene = new Scene(root, 1000, 600);
         scene.getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
 
-        primaryStage.setTitle("MyApp - Login");
+        primaryStage.setTitle("CTF - Login");
         primaryStage.setScene(scene);
         primaryStage.centerOnScreen();
         primaryStage.show();

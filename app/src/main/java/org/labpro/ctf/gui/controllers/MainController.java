@@ -15,8 +15,8 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.javafx.FontIcon;
 import org.labpro.ctf.gui.components.ClockWidget;
 import org.labpro.ctf.plugins.AppPlugin;
-import org.labpro.ctf.repositories.PluginRepository;
-import org.labpro.ctf.repositories.RepositoryImplementation;
+import org.labpro.ctf.repository.PluginRepository;
+import org.labpro.ctf.repository.PluginRepositoryImplementation;
 
 public class MainController {
     @FXML private VBox sidebar;
@@ -35,7 +35,7 @@ public class MainController {
     private ScreenController screenController;
     private ClockWidget clockWidget;
 
-    private PluginRepository sharedRepository = new RepositoryImplementation();
+    private PluginRepository sharedRepository = new PluginRepositoryImplementation();
 
     private static final String ICON_EXPANDED = "mdi2b-backburger";
     private static final String ICON_COLLAPSED = "mdi2f-forwardburger";

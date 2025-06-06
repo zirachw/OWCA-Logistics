@@ -1,7 +1,8 @@
 package org.labpro.ctf.sampleplugin;
 
 import org.labpro.ctf.plugins.AppPlugin;
-import org.labpro.ctf.repositories.PluginRepository;
+import org.labpro.ctf.repository.PluginRepository;
+
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.Button;

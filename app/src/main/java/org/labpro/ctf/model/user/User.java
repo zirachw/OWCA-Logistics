@@ -14,13 +14,13 @@ public class User implements Identifiable {
     private Path profilePicturePath;
     private LocalDate birthDate;
 
+    public User() {
+        // Default constructor for deserialization
+    }
+
     User(String id, String name) {
         this.id = id;
         this.name = name;
-    }
-
-    public boolean comparePassword(String plainTextPassword) {
-        return this.passwordHash.equals(Hash.encrypt(plainTextPassword));
     }
 
     public void setName(String name) {
@@ -31,8 +31,11 @@ public class User implements Identifiable {
         this.username = username;
     }
 
-    public void setPassword(String password) {
-        this.passwordHash = Hash.encrypt(password);
+    // Add a setter for password that handles hashing
+    public void setPassword(String plainTextPassword) {
+        if (plainTextPassword != null) {
+            this.passwordHash = Hash.encrypt(plainTextPassword);
+        }
     }
 
     public void setGender(Gender gender) {
@@ -73,5 +76,20 @@ public class User implements Identifiable {
 
     public String getId() {
         return this.id;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
+    public boolean comparePassword(String plainTextPassword) {
+        if (this.passwordHash == null || plainTextPassword == null) {
+            return false;
+        }
+        return this.passwordHash.equals(Hash.encrypt(plainTextPassword));
     }
 }
