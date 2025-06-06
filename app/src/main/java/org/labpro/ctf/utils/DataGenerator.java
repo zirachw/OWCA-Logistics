@@ -3,6 +3,8 @@ package org.labpro.ctf.utils;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 import org.labpro.ctf.model.Address;
@@ -31,14 +33,14 @@ public class DataGenerator {
             generateUsers(userRepository);
         }
 
-        // Generate shipments if repository is empty
-        if (shipmentRepository.getAll().isEmpty()) {
-            generateShipments(shipmentRepository);
-        }
-
         // Generate parcels if repository is empty
         if (parcelRepository.getAll().isEmpty()) {
             generateParcels(parcelRepository);
+        }
+
+        // Generate shipments if repository is empty
+        if (shipmentRepository.getAll().isEmpty()) {
+            generateShipments(shipmentRepository, parcelRepository);
         }
 
         // Save all data to storage
@@ -83,11 +85,27 @@ public class DataGenerator {
         repository.save(courier2);
     }
 
-    private static void generateShipments(ShipmentRepository repository) {
+    private static void generateShipments(
+            ShipmentRepository repository, ParcelRepository parcelRepository) {
+        Map<String, Parcel> allParcels = parcelRepository.getAll();
+
         // Create domestic shipments
         for (int i = 0; i < 5; i++) {
             Address source = createRandomAddress("Danville");
             Address destination = createRandomAddress("Tri-State Area");
+
+            // Assign 1-3 parcels to each shipment
+            Map<String, Parcel> shipmentParcels = new HashMap<>();
+            int parcelCount = 1 + random.nextInt(3);
+            int added = 0;
+
+            for (Parcel parcel : allParcels.values()) {
+                if (added >= parcelCount) break;
+                if (random.nextBoolean()) { // Randomly select parcels
+                    shipmentParcels.put(parcel.getId(), parcel);
+                    added++;
+                }
+            }
 
             DomesticShipment shipment =
                     new DomesticShipment(
@@ -95,10 +113,7 @@ public class DataGenerator {
                             "DOM" + String.format("%05d", random.nextInt(100000)),
                             source,
                             destination,
-                            15 + random.nextDouble() * 20, // length
-                            10 + random.nextDouble() * 15, // width
-                            5 + random.nextDouble() * 10, // height
-                            0.5 + random.nextDouble() * 5, // weight
+                            shipmentParcels,
                             getRandomStatus(),
                             new Date(), // creation date
                             addDays(new Date(), random.nextInt(10)), // estimated delivery
@@ -115,6 +130,19 @@ public class DataGenerator {
             Address source = createRandomAddress("Danville");
             Address destination = createRandomAddress(getRandomCountry());
 
+            // Assign 1-3 parcels to each shipment
+            Map<String, Parcel> shipmentParcels = new HashMap<>();
+            int parcelCount = 1 + random.nextInt(3);
+            int added = 0;
+
+            for (Parcel parcel : allParcels.values()) {
+                if (added >= parcelCount) break;
+                if (random.nextBoolean()) { // Randomly select parcels
+                    shipmentParcels.put(parcel.getId(), parcel);
+                    added++;
+                }
+            }
+
             // Updated to match current CustomsInformation class structure
             CustomsInformation customs =
                     new CustomsInformation(
@@ -128,10 +156,7 @@ public class DataGenerator {
                             "INT" + String.format("%05d", random.nextInt(100000)),
                             source,
                             destination,
-                            20 + random.nextDouble() * 30, // length
-                            15 + random.nextDouble() * 20, // width
-                            10 + random.nextDouble() * 15, // height
-                            1 + random.nextDouble() * 10, // weight
+                            shipmentParcels,
                             getRandomStatus(),
                             new Date(), // creation date
                             addDays(new Date(), 5 + random.nextInt(20)), // estimated delivery
