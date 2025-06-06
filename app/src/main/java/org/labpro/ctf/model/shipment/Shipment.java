@@ -20,6 +20,9 @@ public abstract class Shipment implements Identifiable {
     private String recipientName;
     private String recipientPhoneNumber;
 
+    // Default constructor buat deserialization
+    public Shipment() {}
+
     public Shipment(
             String id,
             String trackingNumber,

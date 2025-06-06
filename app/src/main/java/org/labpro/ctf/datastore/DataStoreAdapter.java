@@ -25,14 +25,4 @@ public interface DataStoreAdapter<T extends Identifiable> {
      * @param entities the map of entities to save, keyed by their ID
      */
     void saveAll(Map<String, T> entities);
-
-    /** Clears all data from the store. */
-    void clear();
-
-    /**
-     * Gets the current size of the data store.
-     *
-     * @return the number of entities in the store
-     */
-    int size();
 }
