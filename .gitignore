@@ -78,8 +78,3 @@ jacoco.exec
 # Spotless / Formatter
 # ------------------------
 spotless/**
-
-# ------------------------
-# Data Files
-# ------------------------
-data/
