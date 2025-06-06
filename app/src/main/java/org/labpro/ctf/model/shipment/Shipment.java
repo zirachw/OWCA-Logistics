@@ -1,10 +1,13 @@
 package org.labpro.ctf.model.shipment;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.labpro.ctf.datastore.ParcelMapSerializer;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.Identifiable;
 import org.labpro.ctf.model.parcel.Parcel;
@@ -21,7 +24,11 @@ public abstract class Shipment implements Identifiable {
     private String senderPhoneNumber;
     private String recipientName;
     private String recipientPhoneNumber;
+
+    @JsonSerialize(using = ParcelMapSerializer.class)
+    @JsonProperty("parcelID")
     private Map<String, Parcel> parcels;
+
     private List<LogStatus> logStatusList;
 
     // Default constructor for deserialization
