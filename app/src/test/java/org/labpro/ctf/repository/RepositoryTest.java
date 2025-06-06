@@ -55,6 +55,8 @@ class RepositoryTest {
         shipmentAdapter =
                 DataStorageFactory.createAdapter(
                         shipmentFilePath, Shipment.class, StorageFormat.JSON);
+        parcelAdapter =
+                DataStorageFactory.createAdapter(parcelFilePath, Parcel.class, StorageFormat.JSON);
 
         // Create repositories
         userRepository = new UserRepository(userAdapter);
