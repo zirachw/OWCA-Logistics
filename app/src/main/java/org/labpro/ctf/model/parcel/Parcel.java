@@ -14,6 +14,15 @@ public class Parcel implements Identifiable {
     private double weight; // dalam gram yh
     private String type;
 
+    // Default constructor buat JSON serialization/deserialization
+    public Parcel() {
+        this.id = "";
+        this.status = UNREGISTERED;
+        this.dimension = new Dimension();
+        this.weight = 0.0;
+        this.type = "";
+    }
+
     public Parcel(
             String id,
             boolean status,

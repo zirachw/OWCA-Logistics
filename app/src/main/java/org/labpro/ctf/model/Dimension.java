@@ -9,6 +9,13 @@ public class Dimension {
     private double width; // in centimeters
     private double height; // in centimeters
 
+    // Defaul Const untuk JSON serialization/deserialization
+    public Dimension() {
+        this.length = 0;
+        this.width = 0;
+        this.height = 0;
+    }
+
     /**
      * Constructor with individual dimensions
      *

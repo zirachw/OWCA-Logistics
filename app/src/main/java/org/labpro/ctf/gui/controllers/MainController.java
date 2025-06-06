@@ -43,10 +43,29 @@ public class MainController {
         sidebar.setPrefWidth(EXPANDED_WIDTH);
         screenController = new ScreenController(contentArea);
 
+        // Set minimum sizes to ensure scroll bars appear when needed
+        setupScrollBehavior();
+
         loadBuiltInPages();
         loadPluginPagesAtStartup();
 
         screenController.setScreen("shipment");
+    }
+
+    private void setupScrollBehavior() {
+        // Set minimum sizes for the sidebar and content area
+        sidebar.setMinWidth(COLLAPSED_WIDTH);
+        contentArea.setMinWidth(300); // Minimum width for content area
+        contentArea.setMinHeight(400); // Minimum height for content area
+
+        // Ensure the BorderPane has minimum dimensions
+        if (sidebar.getParent() != null && sidebar.getParent().getParent() != null) {
+            Node borderPane = sidebar.getParent().getParent();
+            if (borderPane instanceof javafx.scene.layout.BorderPane) {
+                ((javafx.scene.layout.BorderPane) borderPane).setMinWidth(COLLAPSED_WIDTH + 300);
+                ((javafx.scene.layout.BorderPane) borderPane).setMinHeight(400);
+            }
+        }
     }
 
     private void loadBuiltInPages() {
@@ -97,7 +116,7 @@ public class MainController {
         // Pass in our repository so the plugin can communicate with us
         plugin.setRepository(sharedRepository);
 
-        // Now get the plugin’s view
+        // Now get the plugin's view
         Node pluginView = plugin.getView();
         if (pluginName == null || pluginView == null) {
             System.err.println("Plugin " + plugin + " returned null name or view; skipping.");
