@@ -1,7 +1,9 @@
 package org.labpro.ctf.model.shipment;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.Identifiable;
@@ -12,7 +14,6 @@ public abstract class Shipment implements Identifiable {
     private String trackingNumber;
     private Address sourceAddress;
     private Address destinationAddress;
-    private Map<String, Parcel> parcels; // Map of parcels by ID instead of list of IDs
     private ShipmentStatus status;
     private Date createdDate;
     private Date updatedDate;
@@ -20,6 +21,8 @@ public abstract class Shipment implements Identifiable {
     private String senderPhoneNumber;
     private String recipientName;
     private String recipientPhoneNumber;
+    private Map<String, Parcel> parcels;
+    private List<LogStatus> logStatusList;
 
     // Default constructor for deserialization
     public Shipment() {
@@ -43,7 +46,6 @@ public abstract class Shipment implements Identifiable {
         this.trackingNumber = trackingNumber;
         this.sourceAddress = sourceAddress;
         this.destinationAddress = destinationAddress;
-        this.parcels = parcels != null ? parcels : new HashMap<>();
         this.status = status;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
@@ -51,6 +53,8 @@ public abstract class Shipment implements Identifiable {
         this.senderPhoneNumber = senderPhoneNumber;
         this.recipientName = recipientName;
         this.recipientPhoneNumber = recipientPhoneNumber;
+        this.parcels = parcels != null ? parcels : new HashMap<>();
+        this.logStatusList = logStatusList != null ? logStatusList : new ArrayList<>();
     }
 
     public void setId(String id) {
@@ -113,6 +117,34 @@ public abstract class Shipment implements Identifiable {
         return trackingNumber;
     }
 
+    public ShipmentStatus getStatus() {
+        return status;
+    }
+
+    public Date getCreatedDate() {
+        return createdDate;
+    }
+
+    public Date getUpdatedDate() {
+        return updatedDate;
+    }
+
+    public String getSenderName() {
+        return senderName;
+    }
+
+    public String getSenderPhoneNumber() {
+        return senderPhoneNumber;
+    }
+
+    public String getRecipientName() {
+        return recipientName;
+    }
+
+    public String getRecipientPhoneNumber() {
+        return recipientPhoneNumber;
+    }
+
     public Map<String, Parcel> getParcels() {
         return parcels;
     }
@@ -140,31 +172,10 @@ public abstract class Shipment implements Identifiable {
         return this.parcels != null ? this.parcels.get(parcelId) : null;
     }
 
-    public ShipmentStatus getStatus() {
-        return status;
-    }
-
-    public Date getCreatedDate() {
-        return createdDate;
-    }
-
-    public Date getUpdatedDate() {
-        return updatedDate;
-    }
-
-    public String getSenderName() {
-        return senderName;
-    }
-
-    public String getSenderPhoneNumber() {
-        return senderPhoneNumber;
-    }
-
-    public String getRecipientName() {
-        return recipientName;
-    }
-
-    public String getRecipientPhoneNumber() {
-        return recipientPhoneNumber;
+    public List<LogStatus> getLogStatusList() {
+        if (logStatusList == null) {
+            logStatusList = new ArrayList<>();
+        }
+        return logStatusList;
     }
 }
