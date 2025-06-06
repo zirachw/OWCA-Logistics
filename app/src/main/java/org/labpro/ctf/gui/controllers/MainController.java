@@ -13,9 +13,10 @@ import javafx.scene.control.Separator;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.javafx.FontIcon;
+import org.labpro.ctf.gui.components.ClockWidget;
 import org.labpro.ctf.plugins.AppPlugin;
-import org.labpro.ctf.repositories.PluginRepository;
-import org.labpro.ctf.repositories.RepositoryImplementation;
+import org.labpro.ctf.repository.PluginRepository;
+import org.labpro.ctf.repository.PluginRepositoryImplementation;
 
 public class MainController {
     @FXML private VBox sidebar;
@@ -32,8 +33,9 @@ public class MainController {
     private static final double COLLAPSED_WIDTH = 60;
 
     private ScreenController screenController;
+    private ClockWidget clockWidget;
 
-    private PluginRepository sharedRepository = new RepositoryImplementation();
+    private PluginRepository sharedRepository = new PluginRepositoryImplementation();
 
     private static final String ICON_EXPANDED = "mdi2b-backburger";
     private static final String ICON_COLLAPSED = "mdi2f-forwardburger";
@@ -46,10 +48,28 @@ public class MainController {
         // Set minimum sizes to ensure scroll bars appear when needed
         setupScrollBehavior();
 
+        // Initialize clock widget
+        initializeClockWidget();
+
         loadBuiltInPages();
         loadPluginPagesAtStartup();
 
         screenController.setScreen("shipment");
+    }
+
+    /** clock widget initialization */
+    private void initializeClockWidget() {
+        clockWidget = new ClockWidget();
+
+        int insertIndex = findClockInsertPosition();
+
+        if (insertIndex >= 0) {
+            sidebar.getChildren().add(insertIndex, clockWidget);
+        }
+    }
+
+    private int findClockInsertPosition() {
+        return 1;
     }
 
     private void setupScrollBehavior() {
@@ -157,6 +177,11 @@ public class MainController {
             sidebar.setPrefWidth(COLLAPSED_WIDTH);
             sidebar.getStyleClass().setAll("sidebar-collapsed");
 
+            // Update clock widget for collapsed mode
+            if (clockWidget != null) {
+                clockWidget.setCollapsedMode(true);
+            }
+
             // Hide all texts
             Stream.of(btnCourier, btnParcel, btnShipment, btnSettings, btnLogout)
                     .forEach(b -> b.setText(""));
@@ -184,6 +209,11 @@ public class MainController {
             // Expand
             sidebar.setPrefWidth(EXPANDED_WIDTH);
             sidebar.getStyleClass().setAll("sidebar-expanded");
+
+            // Update clock widget for expanded mode
+            if (clockWidget != null) {
+                clockWidget.setCollapsedMode(false);
+            }
 
             // Restore built-ins
             btnCourier.setText("Courier");
@@ -240,10 +270,21 @@ public class MainController {
     @FXML
     private void handleLogout() {
         try {
+            // Cleanup clock widget before logging out
+            if (clockWidget != null) {
+                clockWidget.cleanup();
+            }
+
             Parent loginRoot = FXMLLoader.load(getClass().getResource("/fxml/login.fxml"));
             sidebar.getScene().setRoot(loginRoot);
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    public void cleanup() {
+        if (clockWidget != null) {
+            clockWidget.cleanup();
         }
     }
 }

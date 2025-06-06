@@ -33,7 +33,6 @@
     -fx-background-color: transparent;
 }
 
-
 .page-header {
     -fx-font-size: 24px;
 }
@@ -59,3 +58,61 @@
     -fx-background-color: transparent;
 }
 
+/* Clock Widget Styles */
+.clock-widget {
+    -fx-background-color: -color-neutral-subtle;
+    -fx-background-radius: 3px;
+    -fx-border-color: -color-border-default;
+    -fx-border-radius: 3px;
+    -fx-border-width: 0.5px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 1, 0, 0, 0.5);
+}
+
+.clock-time {
+    -fx-font-family: "Courier New", "Consolas", "Monaco", monospace;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-fg-default;
+}
+
+.clock-date {
+    -fx-font-family: "Courier New", "Consolas", "Monaco", monospace;
+    -fx-text-fill: -color-fg-muted;
+}
+
+/* Clock Widget (collapsed sidebar) */
+.sidebar-collapsed .clock-widget {
+    -fx-padding: 3 2 3 2;
+}
+
+.sidebar-collapsed .clock-time {
+    -fx-font-size: 10px;
+}
+
+.sidebar-collapsed .clock-date {
+    -fx-font-size: 8px;
+}
+
+/* Clock Widget (expanded sidebear) */
+.sidebar-expanded .clock-widget {
+    -fx-padding: 5 5 5 5;
+}
+
+.sidebar-expanded .clock-time {
+    -fx-font-size: 14px;
+}
+
+.sidebar-expanded .clock-date {
+    -fx-font-size: 10px;
+}
+
+/* Dark theme adjustments */
+.theme-dark .clock-widget {
+    -fx-background-color: derive(-color-neutral-subtle, -10%);
+    -fx-border-color: derive(-color-border-default, 20%);
+}
+
+/* Hover effect for clock widget */
+.clock-widget:hover {
+    -fx-background-color: derive(-color-neutral-subtle, 5%);
+    -fx-border-color: derive(-color-border-default, 10%);
+}

@@ -1,11 +1,17 @@
 package org.labpro.ctf.model.shipment;
 
 import java.util.Date;
+import org.labpro.ctf.model.Address;
+import org.labpro.ctf.model.Dimension;
+import org.labpro.ctf.model.Identifiable;
 
-public abstract class Shipment {
+public abstract class Shipment implements Identifiable {
     private String id;
     private String trackingNumber;
-    private String destination;
+    private Address sourceAddress;
+    private Address destinationAddress;
+    private Dimension dimension;
+    private double weightKg; // Added missing field
     private ShipmentStatus status;
     private Date createdDate;
     private Date updatedDate;
@@ -14,10 +20,18 @@ public abstract class Shipment {
     private String recipientName;
     private String recipientPhoneNumber;
 
+    // Default constructor buat deserialization
+    public Shipment() {}
+
     public Shipment(
             String id,
             String trackingNumber,
-            String destination,
+            Address sourceAddress,
+            Address destinationAddress,
+            double length,
+            double width,
+            double height,
+            double weight,
             ShipmentStatus status,
             Date createdDate,
             Date updatedDate,
@@ -27,7 +41,10 @@ public abstract class Shipment {
             String recipientPhoneNumber) {
         this.id = id;
         this.trackingNumber = trackingNumber;
-        this.destination = destination;
+        this.sourceAddress = sourceAddress;
+        this.destinationAddress = destinationAddress;
+        this.dimension = new Dimension(length, width, height);
+        this.weightKg = weight;
         this.status = status;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
@@ -45,8 +62,20 @@ public abstract class Shipment {
         this.trackingNumber = trackingNumber;
     }
 
-    public void setDestination(String destination) {
-        this.destination = destination;
+    public Address getSourceAddress() {
+        return sourceAddress;
+    }
+
+    public void setSourceAddress(Address sourceAddress) {
+        this.sourceAddress = sourceAddress;
+    }
+
+    public Address getDestinationAddress() {
+        return destinationAddress;
+    }
+
+    public void setDestinationAddress(Address destinationAddress) {
+        this.destinationAddress = destinationAddress;
     }
 
     public void setStatus(ShipmentStatus status) {
@@ -85,8 +114,23 @@ public abstract class Shipment {
         return trackingNumber;
     }
 
-    public String getDestination() {
-        return destination;
+    public Dimension getDimension() {
+        return dimension;
+    }
+
+    public void setDimension(Dimension dimension) {
+        this.dimension = dimension;
+    }
+
+    public double getWeightKg() {
+        return weightKg;
+    }
+
+    public void setWeightKg(double weightKg) {
+        if (weightKg <= 0) {
+            throw new IllegalArgumentException("Weight must be greater than zero");
+        }
+        this.weightKg = weightKg;
     }
 
     public ShipmentStatus getStatus() {
