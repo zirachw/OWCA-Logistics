@@ -1,7 +1,9 @@
 package org.labpro.ctf.model.shipment;
 
 import java.util.Date;
+import java.util.Map;
 import org.labpro.ctf.model.Address;
+import org.labpro.ctf.model.parcel.Parcel;
 
 public class DomesticShipment extends Shipment {
 
@@ -10,10 +12,7 @@ public class DomesticShipment extends Shipment {
             String trackingNumber,
             Address sourceAddress,
             Address destinationAddress,
-            double length,
-            double width,
-            double height,
-            double weight,
+            Map<String, Parcel> parcels,
             ShipmentStatus status,
             Date createdDate,
             Date updatedDate,
@@ -26,10 +25,7 @@ public class DomesticShipment extends Shipment {
                 trackingNumber,
                 sourceAddress,
                 destinationAddress,
-                length,
-                width,
-                height,
-                weight,
+                parcels,
                 status,
                 createdDate,
                 updatedDate,

@@ -1,112 +1,112 @@
 {
-  "037cdcc5-c3ff-45a0-baf2-e184d83acf26" : {
-    "id" : "037cdcc5-c3ff-45a0-baf2-e184d83acf26",
-    "status" : false,
-    "dimension" : {
-      "length" : 22.70648712292902,
-      "width" : 15.34408978149829,
-      "height" : 4.996238750712764
-    },
-    "weight" : 1172.7385085606356,
-    "type" : "Document"
-  },
-  "ceaa7407-fa86-4dda-9c19-43f8d7cca90b" : {
-    "id" : "ceaa7407-fa86-4dda-9c19-43f8d7cca90b",
-    "status" : false,
-    "dimension" : {
-      "length" : 14.527146122437587,
-      "width" : 18.251995501106833,
-      "height" : 2.256446868387501
-    },
-    "weight" : 4015.4175410433963,
-    "type" : "Document"
-  },
-  "46bcba2d-0438-4ccb-aae3-809e31da38c1" : {
-    "id" : "46bcba2d-0438-4ccb-aae3-809e31da38c1",
+  "ad33a904-7662-4a90-a5d4-575b55e1af89" : {
+    "id" : "ad33a904-7662-4a90-a5d4-575b55e1af89",
     "status" : true,
     "dimension" : {
-      "length" : 9.120000450519445,
-      "width" : 5.06490366804645,
-      "height" : 10.372275648020167
+      "length" : 10.933675783330427,
+      "width" : 11.28847336138275,
+      "height" : 3.5511743435261263
     },
-    "weight" : 447.0744986808394,
+    "weight" : 688.982489799027,
     "type" : "Document"
   },
-  "2b2ea90e-cd06-4fa7-a3ae-a72b9749e434" : {
-    "id" : "2b2ea90e-cd06-4fa7-a3ae-a72b9749e434",
-    "status" : true,
+  "e38ab0f5-117c-46a8-b9f2-b57a9f44a851" : {
+    "id" : "e38ab0f5-117c-46a8-b9f2-b57a9f44a851",
+    "status" : false,
     "dimension" : {
-      "length" : 28.605447501730513,
-      "width" : 12.962238453497811,
-      "height" : 2.994073417619684
+      "length" : 11.802282385869294,
+      "width" : 19.655196414197846,
+      "height" : 8.232859576609764
     },
-    "weight" : 1112.658169723571,
+    "weight" : 1959.1211439147198,
     "type" : "Envelope"
   },
-  "a3ef79a5-258f-4c18-a1ab-03c08f13c7fe" : {
-    "id" : "a3ef79a5-258f-4c18-a1ab-03c08f13c7fe",
-    "status" : false,
-    "dimension" : {
-      "length" : 9.248993963337632,
-      "width" : 8.365088729379522,
-      "height" : 3.5929509916507465
-    },
-    "weight" : 167.7070000937774,
-    "type" : "Box"
-  },
-  "335cf57c-a6c8-4b40-b37e-cee131c4eab2" : {
-    "id" : "335cf57c-a6c8-4b40-b37e-cee131c4eab2",
+  "0c2e690b-64aa-4136-99b1-9ec46c32d3b9" : {
+    "id" : "0c2e690b-64aa-4136-99b1-9ec46c32d3b9",
     "status" : true,
     "dimension" : {
-      "length" : 22.68071565223294,
-      "width" : 10.111998511091139,
-      "height" : 5.556284807254322
+      "length" : 29.598307620097852,
+      "width" : 9.500707795039713,
+      "height" : 5.949105753249162
     },
-    "weight" : 1640.46373106135,
+    "weight" : 2880.3592016424973,
     "type" : "Crate"
   },
-  "a54ba8e0-280a-44b0-b212-7fc223d8a356" : {
-    "id" : "a54ba8e0-280a-44b0-b212-7fc223d8a356",
+  "f394470f-f894-41be-a81f-1be7389e3c04" : {
+    "id" : "f394470f-f894-41be-a81f-1be7389e3c04",
     "status" : true,
     "dimension" : {
-      "length" : 5.876983398961862,
-      "width" : 12.844794571337314,
-      "height" : 5.848776655142821
+      "length" : 14.733626916601457,
+      "width" : 9.0021007605921,
+      "height" : 6.445803348273941
     },
-    "weight" : 3041.31616547704,
+    "weight" : 3914.7587737054555,
     "type" : "Box"
   },
-  "8866f16e-c6c4-4e7b-9e7c-c9f44e64604a" : {
-    "id" : "8866f16e-c6c4-4e7b-9e7c-c9f44e64604a",
-    "status" : true,
+  "152bf61b-fbcb-47c6-bc8d-703df258e276" : {
+    "id" : "152bf61b-fbcb-47c6-bc8d-703df258e276",
+    "status" : false,
     "dimension" : {
-      "length" : 14.386259271389804,
-      "width" : 13.443778596153614,
-      "height" : 6.895559980699373
+      "length" : 15.720823423149964,
+      "width" : 6.556325456060102,
+      "height" : 9.656016364337006
     },
-    "weight" : 4219.168805118852,
-    "type" : "Box"
+    "weight" : 3518.9533154923324,
+    "type" : "Package"
   },
-  "5080db84-e7d5-47f7-89cb-36ea190d7319" : {
-    "id" : "5080db84-e7d5-47f7-89cb-36ea190d7319",
-    "status" : true,
+  "44b509d4-4986-4fd0-ba1e-01f2152db6ee" : {
+    "id" : "44b509d4-4986-4fd0-ba1e-01f2152db6ee",
+    "status" : false,
     "dimension" : {
-      "length" : 23.61721040612117,
-      "width" : 9.291451835355865,
-      "height" : 6.742697377320635
+      "length" : 19.101699535830107,
+      "width" : 19.465129305042588,
+      "height" : 2.456524777695684
     },
-    "weight" : 2681.894658545802,
-    "type" : "Box"
+    "weight" : 4507.021239236525,
+    "type" : "Crate"
   },
-  "1b170830-7a9a-4e74-b3fc-a2582c76e3e5" : {
-    "id" : "1b170830-7a9a-4e74-b3fc-a2582c76e3e5",
+  "a2b568e5-da16-4491-b338-6ed44d8bc7a7" : {
+    "id" : "a2b568e5-da16-4491-b338-6ed44d8bc7a7",
+    "status" : false,
+    "dimension" : {
+      "length" : 15.850962070098266,
+      "width" : 18.984299337085616,
+      "height" : 6.668099421988816
+    },
+    "weight" : 450.7471819010544,
+    "type" : "Envelope"
+  },
+  "572bd2ed-990a-48ab-8677-c2db17c18362" : {
+    "id" : "572bd2ed-990a-48ab-8677-c2db17c18362",
+    "status" : false,
+    "dimension" : {
+      "length" : 15.860317567028895,
+      "width" : 10.172794283327484,
+      "height" : 6.83101666679719
+    },
+    "weight" : 4529.754356502535,
+    "type" : "Crate"
+  },
+  "62ba15e3-ebd8-4e02-bbc9-ab72125c8149" : {
+    "id" : "62ba15e3-ebd8-4e02-bbc9-ab72125c8149",
+    "status" : false,
+    "dimension" : {
+      "length" : 27.96934825246244,
+      "width" : 16.205226485002356,
+      "height" : 8.714176988924184
+    },
+    "weight" : 2972.2169228627176,
+    "type" : "Package"
+  },
+  "c9c5a6b6-ca68-44a4-83bd-5c600fe93777" : {
+    "id" : "c9c5a6b6-ca68-44a4-83bd-5c600fe93777",
     "status" : true,
     "dimension" : {
-      "length" : 13.66123038869584,
-      "width" : 13.367438424564119,
-      "height" : 7.193196713011709
+      "length" : 19.822948445081515,
+      "width" : 14.993101041495823,
+      "height" : 4.353126114440322
     },
-    "weight" : 200.6486087615982,
-    "type" : "Document"
+    "weight" : 4161.885117476311,
+    "type" : "Crate"
   }
 }

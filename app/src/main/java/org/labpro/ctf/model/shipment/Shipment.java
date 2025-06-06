@@ -1,17 +1,18 @@
 package org.labpro.ctf.model.shipment;
 
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import org.labpro.ctf.model.Address;
-import org.labpro.ctf.model.Dimension;
 import org.labpro.ctf.model.Identifiable;
+import org.labpro.ctf.model.parcel.Parcel;
 
 public abstract class Shipment implements Identifiable {
     private String id;
     private String trackingNumber;
     private Address sourceAddress;
     private Address destinationAddress;
-    private Dimension dimension;
-    private double weightKg; // Added missing field
+    private Map<String, Parcel> parcels; // Map of parcels by ID instead of list of IDs
     private ShipmentStatus status;
     private Date createdDate;
     private Date updatedDate;
@@ -20,18 +21,17 @@ public abstract class Shipment implements Identifiable {
     private String recipientName;
     private String recipientPhoneNumber;
 
-    // Default constructor buat deserialization
-    public Shipment() {}
+    // Default constructor for deserialization
+    public Shipment() {
+        this.parcels = new HashMap<>();
+    }
 
     public Shipment(
             String id,
             String trackingNumber,
             Address sourceAddress,
             Address destinationAddress,
-            double length,
-            double width,
-            double height,
-            double weight,
+            Map<String, Parcel> parcels,
             ShipmentStatus status,
             Date createdDate,
             Date updatedDate,
@@ -43,8 +43,7 @@ public abstract class Shipment implements Identifiable {
         this.trackingNumber = trackingNumber;
         this.sourceAddress = sourceAddress;
         this.destinationAddress = destinationAddress;
-        this.dimension = new Dimension(length, width, height);
-        this.weightKg = weight;
+        this.parcels = parcels != null ? parcels : new HashMap<>();
         this.status = status;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
@@ -114,23 +113,31 @@ public abstract class Shipment implements Identifiable {
         return trackingNumber;
     }
 
-    public Dimension getDimension() {
-        return dimension;
+    public Map<String, Parcel> getParcels() {
+        return parcels;
     }
 
-    public void setDimension(Dimension dimension) {
-        this.dimension = dimension;
+    public void setParcels(Map<String, Parcel> parcels) {
+        this.parcels = parcels != null ? parcels : new HashMap<>();
     }
 
-    public double getWeightKg() {
-        return weightKg;
-    }
-
-    public void setWeightKg(double weightKg) {
-        if (weightKg <= 0) {
-            throw new IllegalArgumentException("Weight must be greater than zero");
+    public void addParcel(Parcel parcel) {
+        if (this.parcels == null) {
+            this.parcels = new HashMap<>();
         }
-        this.weightKg = weightKg;
+        if (parcel != null) {
+            this.parcels.put(parcel.getId(), parcel);
+        }
+    }
+
+    public void removeParcel(String parcelId) {
+        if (this.parcels != null) {
+            this.parcels.remove(parcelId);
+        }
+    }
+
+    public Parcel getParcel(String parcelId) {
+        return this.parcels != null ? this.parcels.get(parcelId) : null;
     }
 
     public ShipmentStatus getStatus() {
