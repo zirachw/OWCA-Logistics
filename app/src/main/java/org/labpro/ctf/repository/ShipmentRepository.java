@@ -3,6 +3,7 @@ package org.labpro.ctf.repository;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import org.labpro.ctf.datastore.DataStoreAdapter;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
@@ -17,8 +18,9 @@ public class ShipmentRepository extends AbstractRepository<Shipment> {
      *
      * @param adapter the data store adapter for persisting shipments
      */
-    public ShipmentRepository(DataStoreAdapter<Shipment> adapter) {
+    public ShipmentRepository(DataStoreAdapter<Shipment> adapter, ParcelRepository parcelRepo) {
         super(adapter);
+        this.parcelRepository = parcelRepo;
     }
 
     /**
@@ -125,5 +127,27 @@ public class ShipmentRepository extends AbstractRepository<Shipment> {
     void setParcelRepository(ParcelRepository parcelRepository) {
         assert parcelRepository != null : "ParcelRepository must not be null";
         this.parcelRepository = parcelRepository;
+    }
+
+    @Override
+    public void loadAllAsMap() {
+        super.loadAllAsMap();
+
+        assert this.parcelRepository != null : "ParcelRepository must be set before loading!";
+
+        Map<String, Parcel> allParcels = parcelRepository.getAll();
+        for (Shipment shipment : this.getAll().values()) {
+            System.out.println("Loading parcels for shipment: " + shipment);
+            List<String> parcelIdsToLink =
+                    shipment.getParcels().keySet().stream()
+                            .filter(parcelId -> allParcels.containsKey(parcelId))
+                            .toList();
+            for (String parcelId : parcelIdsToLink) {
+                Parcel parcelToLink = allParcels.get(parcelId);
+                if (parcelToLink != null) {
+                    shipment.addParcel(parcelToLink);
+                }
+            }
+        }
     }
 }

@@ -7,6 +7,9 @@ public class LogStatus {
     private ShipmentStatus status;
     private String message;
 
+    // Default constructor for deserialization
+    public LogStatus() {}
+
     public LogStatus(LocalDateTime timestamp, ShipmentStatus status, String message) {
         this.timestamp = timestamp;
         this.status = status;

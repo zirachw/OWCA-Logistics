@@ -1,11 +1,18 @@
 package org.labpro.ctf.model.shipment;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import java.util.Date;
 import java.util.Map;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.parcel.Parcel;
 
+@JsonTypeName(value = "Domestic", include = JsonTypeInfo.As.PROPERTY)
 public class DomesticShipment extends Shipment {
+
+    // Default constructor for deserialization
+    public DomesticShipment() {
+        super();
+    }
 
     public DomesticShipment(
             String id,

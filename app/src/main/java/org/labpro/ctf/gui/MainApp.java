@@ -44,9 +44,10 @@ public class MainApp extends Application {
         appState.getParcelRepository().saveAllFromMap();
 
         // INI BUAT LOAD DATA DARI FILE (BIKIN ERROR)
-        // appState.getUserRepository().saveAllFromMap();
-        // appState.getShipmentRepository().saveAllFromMap();
-        // appState.getParcelRepository().saveAllFromMap();
+        appState.getUserRepository().loadAllAsMap();
+        appState.getParcelRepository().loadAllAsMap();
+        // System.out.println("Loaded parcel: " + appState.getParcelRepository().getAll());
+        // appState.getShipmentRepository().loadAllAsMap();
 
         // Set up the UI
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());

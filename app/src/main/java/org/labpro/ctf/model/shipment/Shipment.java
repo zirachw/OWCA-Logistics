@@ -1,6 +1,9 @@
 package org.labpro.ctf.model.shipment;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.JsonTypeInfo.As;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.ArrayList;
 import java.util.Date;
@@ -12,6 +15,11 @@ import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.Identifiable;
 import org.labpro.ctf.model.parcel.Parcel;
 
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = As.PROPERTY, property = "type")
+@JsonSubTypes({
+    @JsonSubTypes.Type(value = DomesticShipment.class, name = "Domestic"),
+    @JsonSubTypes.Type(value = InternationalShipment.class, name = "International")
+})
 public abstract class Shipment implements Identifiable {
     private String id;
     private String trackingNumber;
@@ -27,6 +35,7 @@ public abstract class Shipment implements Identifiable {
 
     @JsonSerialize(using = ParcelMapSerializer.class)
     @JsonProperty("parcelID")
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE, include = As.PROPERTY)
     private Map<String, Parcel> parcels;
 
     private List<LogStatus> logStatusList;
@@ -34,6 +43,7 @@ public abstract class Shipment implements Identifiable {
     // Default constructor for deserialization
     public Shipment() {
         this.parcels = new HashMap<>();
+        this.logStatusList = new ArrayList<>();
     }
 
     public Shipment(
@@ -185,4 +195,20 @@ public abstract class Shipment implements Identifiable {
         }
         return logStatusList;
     }
+
+    // Only for deserialization purpose
+    // @JsonProperty("parcelID")
+    // public void setParcelDs(List<String> parcelIDs) {
+    //     if (this.parcels == null) {
+    //         this.parcels = new HashMap<>();
+    //     }
+
+    //     this.parcels.clear();
+
+    //     if (parcelIDs != null) {
+    //         for (String id : parcelIDs) {
+    //             this.parcels.put(id, null);
+    //         }
+    //     }
+    // }
 }

@@ -4,6 +4,12 @@ public class CustomsInformation {
     private String taxCode;
     private String taxDocumentPath;
 
+    // Default const untuk deserialisasi
+    public CustomsInformation() {
+        this.taxCode = "";
+        this.taxDocumentPath = "";
+    }
+
     /**
      * @param taxCode Kode pajak (misalnya, “PPN2025-CTF”)
      * @param taxDocumentPath Path ke file PDF dokumen pajak (contoh: "/data/pajak/inv123.pdf")

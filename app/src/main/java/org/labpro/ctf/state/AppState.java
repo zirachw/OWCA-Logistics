@@ -51,9 +51,9 @@ public class AppState {
             DataStoreAdapter<User> userAdapter,
             DataStoreAdapter<Parcel> parcelAdapter) {
 
-        this.shipmentRepository = new ShipmentRepository(shipmentAdapter);
         this.userRepository = new UserRepository(userAdapter);
         this.parcelRepository = new ParcelRepository(parcelAdapter);
+        this.shipmentRepository = new ShipmentRepository(shipmentAdapter, parcelRepository);
     }
 
     // Getters for repositories
