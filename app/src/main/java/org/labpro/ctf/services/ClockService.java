@@ -6,9 +6,7 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javafx.application.Platform;
 
-/**
- * Manage clock.
- */
+/** Manage clock. */
 public class ClockService implements Runnable {
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final DateTimeFormatter DATE_FORMATTER =
@@ -33,18 +31,14 @@ public class ClockService implements Runnable {
         this.updateIntervalMs = updateIntervalMs;
     }
 
-    /**
-     * Interface for listeners to receive clock updates.
-     */
+    /** Interface for listeners to receive clock updates. */
     public interface ClockUpdateListener {
         void onTimeUpdate(String time, String date);
 
         void onClockError(Exception error);
     }
 
-    /**
-     * Adding a listener to receive clock updates.
-     */
+    /** Adding a listener to receive clock updates. */
     public void addListener(ClockUpdateListener listener) {
         if (listener != null) {
             listeners.add(listener);
@@ -61,8 +55,7 @@ public class ClockService implements Runnable {
         if (!running) {
             running = true;
             clockThread = new Thread(this, "ClockService-Thread");
-            clockThread.setDaemon(
-                    true);
+            clockThread.setDaemon(true);
             clockThread.start();
         }
     }

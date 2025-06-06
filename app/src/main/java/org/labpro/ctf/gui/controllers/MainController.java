@@ -57,9 +57,7 @@ public class MainController {
         screenController.setScreen("shipment");
     }
 
-    /**
-     * clock widget initialization
-     */
+    /** clock widget initialization */
     private void initializeClockWidget() {
         clockWidget = new ClockWidget();
 
@@ -283,7 +281,7 @@ public class MainController {
             e.printStackTrace();
         }
     }
-    
+
     public void cleanup() {
         if (clockWidget != null) {
             clockWidget.cleanup();

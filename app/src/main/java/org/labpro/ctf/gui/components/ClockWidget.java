@@ -6,9 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import org.labpro.ctf.services.ClockService;
 
-/**
- * Widget to show clock in sidebar.
- */
+/** Widget to show clock in sidebar. */
 public class ClockWidget extends VBox implements ClockService.ClockUpdateListener {
     private final Label timeLabel;
     private final Label dateLabel;
@@ -19,9 +17,7 @@ public class ClockWidget extends VBox implements ClockService.ClockUpdateListene
         this(new ClockService());
     }
 
-    /**
-     * Constructor
-     */
+    /** Constructor */
     public ClockWidget(ClockService clockService) {
         this.clockService = clockService;
 
