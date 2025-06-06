@@ -12,6 +12,7 @@ import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.user.User;
 import org.labpro.ctf.state.AppState;
+import org.labpro.ctf.utils.DataGenerator;
 
 public class MainApp extends Application {
     @Override
@@ -28,6 +29,21 @@ public class MainApp extends Application {
 
         // Initialize repositories
         appState.initializeRepositories(shipmentAdapter, userAdapter, parcelAdapter);
+
+        DataGenerator.generateDummyData(
+                appState.getUserRepository(),
+                appState.getShipmentRepository(),
+                appState.getParcelRepository());
+
+        // INI BUAT SAVE DATA KE FILE
+        appState.getUserRepository().saveAllFromMap();
+        appState.getShipmentRepository().saveAllFromMap();
+        appState.getParcelRepository().saveAllFromMap();
+
+        // INI BUAT LOAD DATA DARI FILE (BIKIN ERROR)
+        // appState.getUserRepository().saveAllFromMap();
+        // appState.getShipmentRepository().saveAllFromMap();
+        // appState.getParcelRepository().saveAllFromMap();
 
         // Set up the UI
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
