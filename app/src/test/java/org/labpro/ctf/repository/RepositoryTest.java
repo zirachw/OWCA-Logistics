@@ -282,7 +282,9 @@ class RepositoryTest {
         shipmentRepository.save(shipment);
 
         // Add the parcel to the shipment
-        shipmentRepository.addParcelToShipment(shipment.getId(), parcel);
+        Shipment shipment1 = shipmentRepository.getById(shipment.getId());
+        shipment1.addParcel(parcel);
+        shipmentRepository.update(shipment1);
 
         // Verify the parcel was added
         Shipment updatedShipment = shipmentRepository.getById(shipment.getId());

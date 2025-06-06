@@ -14,6 +14,7 @@ import org.labpro.ctf.datastore.ParcelMapSerializer;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.Identifiable;
 import org.labpro.ctf.model.parcel.Parcel;
+import org.labpro.ctf.model.user.Courier;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = As.PROPERTY, property = "type")
 @JsonSubTypes({
@@ -39,6 +40,8 @@ public abstract class Shipment implements Identifiable {
     private Map<String, Parcel> parcels;
 
     private List<LogStatus> logStatusList;
+    private Courier assignedCourier;
+    private String assignedCourierName;
 
     // Default constructor for deserialization
     public Shipment() {
@@ -211,4 +214,21 @@ public abstract class Shipment implements Identifiable {
     //         }
     //     }
     // }
+
+    public Courier getAssignedCourier() {
+        return assignedCourier;
+    }
+
+    public void setAssignedCourier(Courier assignedCourier) {
+        try {
+            if (assignedCourier == null) {
+                throw new IllegalArgumentException("Assigned courier cannot be null");
+            }
+        } catch (IllegalArgumentException e) {
+            System.err.println(e.getMessage());
+            return;
+        }
+        this.assignedCourier = assignedCourier;
+        this.assignedCourierName = assignedCourier.getName();
+    }
 }

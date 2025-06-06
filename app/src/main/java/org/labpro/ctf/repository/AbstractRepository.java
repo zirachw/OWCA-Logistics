@@ -59,9 +59,7 @@ public abstract class AbstractRepository<T extends Identifiable> implements Repo
         assert entity != null : "Entity to update must not be null";
         String id = entity.getId();
         assert id != null : "Entity ID must not be null";
-
         assert entityMap.containsKey(id) : "Cannot update: no entity with ID " + id + " found";
-
         entityMap.put(id, entity);
     }
 

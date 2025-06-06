@@ -13,6 +13,8 @@ import org.labpro.ctf.model.user.User;
  */
 public class UserRepository extends AbstractRepository<User> {
 
+    private ShipmentRepository shipmentRepository;
+
     /**
      * Creates a new UserRepository with the given data store adapter.
      *
@@ -21,6 +23,15 @@ public class UserRepository extends AbstractRepository<User> {
     public UserRepository(DataStoreAdapter<User> adapter) {
         super(adapter);
         loadAllAsMap();
+    }
+
+    /**
+     * Sets the shipment repository for handling referential integrity.
+     *
+     * @param shipmentRepository the repository to use for shipment operations
+     */
+    public void setShipmentRepository(ShipmentRepository shipmentRepository) {
+        this.shipmentRepository = shipmentRepository;
     }
 
     /**
@@ -72,5 +83,22 @@ public class UserRepository extends AbstractRepository<User> {
         }
 
         return couriers;
+    }
+
+    /**
+     * Override delete method to handle constraints when a courier is deleted. - For shipments with
+     * this courier that aren't at destination, mark as FAILED (Constraint #2)
+     */
+    @Override
+    public void deleteById(String id) {
+        User user = getById(id);
+
+        // If deleting a courier, handle shipment constraints
+        if (user instanceof Courier && shipmentRepository != null) {
+            shipmentRepository.handleCourierDeletion(id);
+        }
+
+        // Proceed with normal deletion
+        super.deleteById(id);
     }
 }
