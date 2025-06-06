@@ -6,7 +6,7 @@ import java.util.Map;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.parcel.Parcel;
 
-@JsonTypeName(value = "International", include = JsonTypeInfo.As.PROPERTY)
+@JsonTypeName("International")
 public class InternationalShipment extends Shipment {
     private CustomsInformation customsInformation;
 

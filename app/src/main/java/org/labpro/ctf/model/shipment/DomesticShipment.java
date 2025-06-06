@@ -6,7 +6,7 @@ import java.util.Map;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.parcel.Parcel;
 
-@JsonTypeName(value = "Domestic", include = JsonTypeInfo.As.PROPERTY)
+@JsonTypeName("Domestic")
 public class DomesticShipment extends Shipment {
 
     // Default constructor for deserialization
