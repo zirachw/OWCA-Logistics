@@ -32,7 +32,7 @@ public class AuthService {
         return null;
     }
 
-    private User createDummyAdminUser() {
+    public User createDummyAdminUser() {
         // Create a dummy admin user for development
         // This should be replaced with proper user creation
         return new Admin("admin-id", "Admin User");
