@@ -3,7 +3,6 @@ package org.labpro.ctf.state;
 import java.util.ArrayList;
 import java.util.List;
 import org.labpro.ctf.datastore.DataStoreAdapter;
-import org.labpro.ctf.datastore.InMemoryDataStoreAdapter;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.user.Admin;
@@ -70,9 +69,9 @@ public class AppState {
             DataStoreAdapter<User> userAdapter,
             DataStoreAdapter<Parcel> parcelAdapter) {
 
-        this.userAdapter = new InMemoryDataStoreAdapter<>();
-        this.parcelAdapter = new InMemoryDataStoreAdapter<>();
-        this.shipmentAdapter = new InMemoryDataStoreAdapter<>();
+        this.userAdapter = userAdapter;
+        this.parcelAdapter = parcelAdapter;
+        this.shipmentAdapter = shipmentAdapter;
 
         this.userRepo = new UserRepository(userAdapter);
         this.parcelRepo = new ParcelRepository(parcelAdapter);
