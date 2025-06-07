@@ -7,11 +7,10 @@ import atlantafx.base.theme.Styles;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Date;
-import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -32,13 +31,18 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.javafx.FontIcon;
 import org.labpro.ctf.model.Address;
+import org.labpro.ctf.model.impl.ShipmentSearcherImpl;
 import org.labpro.ctf.model.parcel.Parcel;
+import org.labpro.ctf.model.search.SearchCriteria;
 import org.labpro.ctf.model.shipment.*;
+import org.labpro.ctf.state.AppState;
 
 public class ShipmentController {
 
     private static final int ROWS_PER_PAGE = 10;
     private static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd-MM-yyyy");
+
+    private AppState appState = AppState.getInstance();
 
     @FXML private ModalPane modalPane;
     @FXML private CustomTextField searchField;
@@ -95,24 +99,23 @@ public class ShipmentController {
 
         typeFilter.setOnAction(
                 e -> {
-                    String chosenType = typeFilter.getValue();
-                    System.out.println("Chosen type: " + chosenType);
+                    applyFilter(
+                            searchField.getText(), typeFilter.getValue(), statusFilter.getValue());
                 });
 
         statusFilter.setOnAction(
                 e -> {
-                    String chosenStatus = statusFilter.getValue();
-                    System.out.println("Chosen status: " + chosenStatus);
+                    applyFilter(
+                            searchField.getText(), typeFilter.getValue(), statusFilter.getValue());
                 });
 
         searchField.setOnAction(
                 e -> {
-                    System.out.println("Entered message: " + searchField.getText());
+                    applyFilter(
+                            searchField.getText(), typeFilter.getValue(), statusFilter.getValue());
                 });
 
-        // load (dummy) data
-        loadDummyData();
-
+        allShipments.addAll(appState.getShipmentRepository().getAll().values());
         // set up table columns
         colTracking.setCellValueFactory(new PropertyValueFactory<>("trackingNumber"));
         colDestination.setCellValueFactory(new PropertyValueFactory<>("destinationAddress"));
@@ -260,16 +263,7 @@ public class ShipmentController {
                                                             == ButtonData.YES) {
                                                 // remove from master list
                                                 allShipments.remove(s);
-
-                                                // recompute pagination & refresh
-                                                int oldIndex = pagination.getCurrentPageIndex();
-                                                setupPagination(); // updates pageCount and factory
-                                                // make sure we’re not past the last page:
-                                                int newPageIndex =
-                                                        Math.min(
-                                                                oldIndex,
-                                                                pagination.getPageCount() - 1);
-                                                pagination.setCurrentPageIndex(newPageIndex);
+                                                refreshTable();
                                             }
                                         });
                                 btnDelete.getStyleClass().addAll(Styles.BUTTON_ICON, Styles.FLAT);
@@ -410,40 +404,54 @@ public class ShipmentController {
         };
     }
 
-    private void loadDummyData() {
-        // simulate 95 shipments
-        List<Shipment> dummy =
-                IntStream.rangeClosed(1, 95)
-                        .mapToObj(
-                                i ->
-                                        new DomesticShipment(
-                                                "ID" + i,
-                                                "SPX" + (694000000 + i),
-                                                new Address(
-                                                        "Jl. Sadang Serang",
-                                                        "Bandung",
-                                                        "Jawa Barat",
-                                                        "43211",
-                                                        "Indonesia"),
-                                                new Address(
-                                                        "Jl. Sekeloa No. " + i,
-                                                        "Bandung",
-                                                        "Jawa Barat",
-                                                        "43211",
-                                                        "Indonesia"),
-                                                1,
-                                                1,
-                                                1,
-                                                1,
-                                                ShipmentStatus.values()[
-                                                        i % ShipmentStatus.values().length],
-                                                new Date(),
-                                                new Date(),
-                                                "Sender",
-                                                "1234",
-                                                "Recipient",
-                                                "5678"))
-                        .collect(Collectors.toList());
-        allShipments.addAll(dummy);
+    private ShipmentStatus getShipmentStatus(String status) {
+        if (status == null) {
+            return null; // or a default status
+        }
+        return switch (status) {
+            case "Waiting Confirmation" -> ShipmentStatus.WAITING_CONFIRMATION;
+            case "Processing" -> ShipmentStatus.PROCESSING;
+            case "Waiting Courier" -> ShipmentStatus.WAITING_COURIER;
+            case "Shipped" -> ShipmentStatus.SHIPPED;
+            case "Arrived At Destination" -> ShipmentStatus.ARRIVED_AT_DESTINATION;
+            case "Failed" -> ShipmentStatus.FAILED;
+            default -> null;
+        };
+    }
+
+    private void refreshTable() {
+        // recompute pagination & refresh
+        int oldIndex = pagination.getCurrentPageIndex();
+        setupPagination(); // updates pageCount and factory
+        // make sure we’re not past the last page:
+        int newPageIndex = Math.min(oldIndex, pagination.getPageCount() - 1);
+        pagination.setCurrentPageIndex(newPageIndex);
+    }
+
+    private void applyFilter(String prompt, String shipmentType, String shipmentStatus) {
+
+        ShipmentStatus curStatusFilter = getShipmentStatus(statusFilter.getValue());
+        Collection<Shipment> allShipmentsTemp = appState.getShipmentRepository().getAll().values();
+
+        ShipmentSearcherImpl<Shipment> searcher = new ShipmentSearcherImpl<>(allShipmentsTemp);
+
+        SearchCriteria.Builder searchBuilder = new SearchCriteria.Builder();
+
+        if (!prompt.equals("")) {
+            searchBuilder.withTextQuery(prompt);
+        }
+        if (curStatusFilter != null) {
+            searchBuilder.withStatusFilter(curStatusFilter);
+        }
+        if (shipmentType != null
+                && (shipmentType == "Domestic" || shipmentType == "International")) {
+            searchBuilder.withShipmentTypeFilter(shipmentType);
+        }
+
+        SearchCriteria criteria = searchBuilder.build();
+        Collection<? extends Shipment> results = searcher.search(criteria);
+        allShipments.setAll(results);
+
+        refreshTable();
     }
 }
