@@ -1,0 +1,197 @@
+package org.labpro.ctf.services;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.nio.file.Path;
+import java.util.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.labpro.ctf.datastore.InMemoryDataStoreAdapter;
+import org.labpro.ctf.model.shipment.DomesticShipment;
+import org.labpro.ctf.model.shipment.Shipment;
+import org.labpro.ctf.model.shipment.ShipmentStatus;
+import org.labpro.ctf.model.user.Admin;
+import org.labpro.ctf.model.user.Courier;
+import org.labpro.ctf.repository.ParcelRepository;
+import org.labpro.ctf.repository.ShipmentRepository;
+import org.labpro.ctf.repository.UserRepository;
+
+class CourierServiceTest {
+
+    private CourierService courierService;
+    private ShipmentService shipmentService;
+    private UserService userService;
+
+    @BeforeEach
+    void setUp(@TempDir Path tempDir) {
+        var userAdapter = new InMemoryDataStoreAdapter<org.labpro.ctf.model.user.User>();
+        var parcelAdapter = new InMemoryDataStoreAdapter<org.labpro.ctf.model.parcel.Parcel>();
+        var shipmentAdapter = new InMemoryDataStoreAdapter<Shipment>();
+
+        var userRepo = new UserRepository(userAdapter);
+        var parcelRepo = new ParcelRepository(parcelAdapter);
+        var shipmentRepo = new ShipmentRepository(shipmentAdapter, parcelRepo);
+        shipmentRepo.setParcelRepository(parcelRepo);
+
+        userService = new UserService(userRepo);
+        courierService = new CourierService(userRepo, shipmentRepo);
+        shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
+
+        // load empty
+        userRepo.loadAllAsMap();
+        parcelRepo.loadAllAsMap();
+        shipmentRepo.loadAllAsMap();
+    }
+
+    private String generateId() {
+        return UUID.randomUUID().toString();
+    }
+
+    private DomesticShipment makeShipment(String tn) {
+        return new DomesticShipment(
+                generateId(),
+                tn,
+                null,
+                null,
+                new HashMap<>(),
+                ShipmentStatus.PROCESSING,
+                new Date(),
+                new Date(),
+                "Sndr",
+                "000",
+                "Rcpt",
+                "111");
+    }
+
+    @Test
+    void testGetAllCouriersEmptyAndAfterCreate() {
+        assertTrue(courierService.getAllCouriersAsList().isEmpty());
+        assertTrue(courierService.getAllCouriersAsMap().isEmpty());
+
+        Courier c1 = new Courier(generateId(), "C1");
+        c1.setUsername("u1");
+        c1.setPassword("p");
+        Admin a1 = new Admin(generateId(), "A1");
+        a1.setUsername("u2");
+        a1.setPassword("p");
+        courierService.createCourier(c1);
+        userService.createUser(a1); // go through UserService so it lands in repo
+
+        List<Courier> list = courierService.getAllCouriersAsList();
+        assertEquals(1, list.size());
+        assertEquals(c1.getId(), list.get(0).getId());
+
+        Map<String, Courier> map = courierService.getAllCouriersAsMap();
+        assertEquals(1, map.size());
+        assertTrue(map.containsKey(c1.getId()));
+    }
+
+    @Test
+    void testGetCourierByIdValidationAndLookup() {
+        assertThrows(IllegalArgumentException.class, () -> courierService.getCourierById(null));
+        assertNull(courierService.getCourierById("no"));
+
+        Courier c = new Courier(generateId(), "C2");
+        c.setUsername("u2");
+        c.setPassword("p");
+        courierService.createCourier(c);
+        Courier fetched = courierService.getCourierById(c.getId());
+        assertNotNull(fetched);
+        assertEquals("C2", fetched.getName());
+    }
+
+    @Test
+    void testCreateCourierValidationAndDuplicate() {
+        assertThrows(IllegalArgumentException.class, () -> courierService.createCourier(null));
+        Courier bad = new Courier(null, "X");
+        assertThrows(IllegalArgumentException.class, () -> courierService.createCourier(bad));
+
+        Courier c = new Courier(generateId(), "C3");
+        c.setUsername("u3");
+        c.setPassword("p");
+        courierService.createCourier(c);
+        assertThrows(IllegalStateException.class, () -> courierService.createCourier(c));
+    }
+
+    @Test
+    void testUpdateCourierValidationAndNonexistent() {
+        assertThrows(IllegalArgumentException.class, () -> courierService.updateCourier(null));
+        Courier bad = new Courier(null, "X");
+        assertThrows(IllegalArgumentException.class, () -> courierService.updateCourier(bad));
+
+        Courier c = new Courier(generateId(), "C4");
+        c.setUsername("u4");
+        c.setPassword("p");
+        assertThrows(IllegalStateException.class, () -> courierService.updateCourier(c));
+
+        courierService.createCourier(c);
+        c.setName("NewName");
+        courierService.updateCourier(c);
+        Courier u = courierService.getCourierById(c.getId());
+        assertEquals("NewName", u.getName());
+    }
+
+    @Test
+    void testDeleteCourierValidationAndCascade() {
+        assertThrows(IllegalArgumentException.class, () -> courierService.deleteCourier(null));
+
+        Courier c = new Courier(generateId(), "C5");
+        c.setUsername("u5");
+        c.setPassword("p");
+        courierService.createCourier(c);
+
+        // shipment in-flight
+        DomesticShipment s1 = makeShipment("S1");
+        s1.setAssignedCourier(c);
+        shipmentService.createShipment(s1);
+
+        // shipment arrived
+        DomesticShipment s2 = makeShipment("S2");
+        s2.setAssignedCourier(c);
+        s2.setStatus(ShipmentStatus.ARRIVED_AT_DESTINATION);
+        shipmentService.createShipment(s2);
+
+        courierService.deleteCourier(c.getId());
+
+        Shipment after1 = shipmentService.getShipmentById(s1.getId());
+        assertEquals(ShipmentStatus.FAILED, after1.getStatus());
+        assertNull(after1.getAssignedCourier());
+        assertEquals("C5", after1.getAssignedCourierName());
+
+        // arrived shipment unchanged
+        Shipment after2 = shipmentService.getShipmentById(s2.getId());
+        assertEquals(ShipmentStatus.ARRIVED_AT_DESTINATION, after2.getStatus());
+        assertEquals("C5", after2.getAssignedCourierName());
+    }
+
+    @Test
+    void testGetShipmentsByCourierValidationAndFilter() {
+        assertThrows(
+                IllegalArgumentException.class, () -> courierService.getShipmentsByCourier(null));
+
+        Courier c1 = new Courier(generateId(), "C6");
+        c1.setUsername("u6");
+        c1.setPassword("p");
+        Courier c2 = new Courier(generateId(), "C7");
+        c2.setUsername("u7");
+        c2.setPassword("p");
+        courierService.createCourier(c1);
+        courierService.createCourier(c2);
+
+        DomesticShipment s1 = makeShipment("T1");
+        s1.setAssignedCourier(c1);
+        DomesticShipment s2 = makeShipment("T2");
+        s2.setAssignedCourier(c2);
+        shipmentService.createShipment(s1);
+        shipmentService.createShipment(s2);
+
+        List<Shipment> list1 = courierService.getShipmentsByCourier(c1.getId());
+        assertEquals(1, list1.size());
+        assertEquals(s1.getId(), list1.get(0).getId());
+
+        List<Shipment> list2 = courierService.getShipmentsByCourier(c2.getId());
+        assertEquals(1, list2.size());
+        assertEquals(s2.getId(), list2.get(0).getId());
+    }
+}

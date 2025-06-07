@@ -118,7 +118,12 @@ public class CourierService {
         }
         shipmentRepo.loadAllAsMap();
         return shipmentRepo.getAll().values().stream()
-                .filter(s -> courierId.equals(s.getId()))
+                .filter(
+                        s -> {
+                            // only include if there's an assignedCourier and its ID matches
+                            return s.getAssignedCourier() != null
+                                    && courierId.equals(s.getAssignedCourier().getId());
+                        })
                 .collect(Collectors.toList());
     }
 }

@@ -283,6 +283,26 @@ class ServiceTest {
         assertEquals("C1", s2.getAssignedCourierName());
     }
 
+    @Test
+    void testCourierServiceGetShipmentsByCourier() {
+        Courier c = new Courier(generateId(), "C2");
+        c.setUsername("c2");
+        c.setPassword("pw");
+        userService.createUser(c);
+
+        DomesticShipment s1 = makeShipment("T1");
+        s1.setAssignedCourier(c);
+        shipmentService.createShipment(s1);
+
+        DomesticShipment s2 = makeShipment("T2");
+        // not assigned
+        shipmentService.createShipment(s2);
+
+        List<Shipment> list = courierService.getShipmentsByCourier(c.getId());
+        assertEquals(1, list.size());
+        assertEquals(s1.getId(), list.get(0).getId());
+    }
+
     // ---- helpers ----
 
     private String generateId() {
