@@ -13,6 +13,7 @@ import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.DomesticShipment;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.shipment.ShipmentStatus;
+import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.repository.ParcelRepository;
 import org.labpro.ctf.repository.ShipmentRepository;
 
@@ -121,7 +122,13 @@ class ParcelServiceTest {
         Optional<Shipment> none = parcelService.findShipmentForParcel(p.getId());
         assertFalse(none.isPresent());
 
+        // Create dummy Courier
+        Courier c1 = new Courier(UUID.randomUUID().toString(), "C1");
+        c1.setUsername("u1");
+        c1.setPassword("p");
+
         DomesticShipment s = makeShipment();
+        s.setAssignedCourier(c1);
         shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p.getId());
         Optional<Shipment> opt = parcelService.findShipmentForParcel(p.getId());
