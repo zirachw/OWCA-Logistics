@@ -29,7 +29,6 @@ public class ShipmentRepository extends AbstractRepository<Shipment> {
 
         Map<String, Parcel> allParcels = parcelRepository.getAll();
         for (Shipment shipment : this.getAll().values()) {
-            System.out.println("Loading parcels for shipment: " + shipment);
             List<String> parcelIdsToLink =
                     shipment.getParcels().keySet().stream()
                             .filter(parcelId -> allParcels.containsKey(parcelId))

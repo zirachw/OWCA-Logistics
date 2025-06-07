@@ -16,40 +16,33 @@ import org.labpro.ctf.model.shipment.ShipmentStatus;
 import org.labpro.ctf.model.user.Admin;
 import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.model.user.Gender;
-import org.labpro.ctf.repository.ParcelRepository;
-import org.labpro.ctf.repository.ShipmentRepository;
-import org.labpro.ctf.repository.UserRepository;
+import org.labpro.ctf.services.ParcelService;
+import org.labpro.ctf.services.ShipmentService;
+import org.labpro.ctf.services.UserService;
 
 public class DataGenerator {
     private static final Random random = new Random();
 
     public static void generateDummyData(
-            UserRepository userRepository,
-            ShipmentRepository shipmentRepository,
-            ParcelRepository parcelRepository) {
+            UserService userService, ShipmentService shipmentService, ParcelService parcelService) {
 
         // Generate users if repository is empty
-        if (userRepository.getAll().isEmpty()) {
-            generateUsers(userRepository);
+        if (userService.getAllUsersAsList().isEmpty()) {
+            generateUsers(userService);
         }
 
         // Generate parcels if repository is empty
-        if (parcelRepository.getAll().isEmpty()) {
-            generateParcels(parcelRepository);
+        if (parcelService.getAllParcelsAsList().isEmpty()) {
+            generateParcels(parcelService);
         }
 
         // Generate shipments if repository is empty
-        if (shipmentRepository.getAll().isEmpty()) {
-            generateShipments(shipmentRepository, parcelRepository);
+        if (shipmentService.getAllShipmentsAsList().isEmpty()) {
+            generateShipments(shipmentService, parcelService);
         }
-
-        // Save all data to storage
-        userRepository.saveAllFromMap();
-        shipmentRepository.saveAllFromMap();
-        parcelRepository.saveAllFromMap();
     }
 
-    private static void generateUsers(UserRepository repository) {
+    private static void generateUsers(UserService userService) {
         // Create admin users
         Admin admin1 = new Admin(generateId(), "Perry Platypus");
         admin1.setUsername("perry");
@@ -57,7 +50,7 @@ public class DataGenerator {
         admin1.setGender(Gender.MALE);
         admin1.setBirthDate(LocalDate.of(2000, 3, 15));
         admin1.setProfilePicturePath(Paths.get("profiles/perry.png"));
-        repository.save(admin1);
+        userService.createUser(admin1);
 
         Admin admin2 = new Admin(generateId(), "Major Monogram");
         admin2.setUsername("monogram");
@@ -65,7 +58,7 @@ public class DataGenerator {
         admin2.setGender(Gender.MALE);
         admin2.setBirthDate(LocalDate.of(1970, 8, 22));
         admin2.setProfilePicturePath(Paths.get("profiles/monogram.png"));
-        repository.save(admin2);
+        userService.createUser(admin2);
 
         // Create courier users
         Courier courier1 = new Courier(generateId(), "Heinz Doofenshmirtz");
@@ -74,7 +67,7 @@ public class DataGenerator {
         courier1.setGender(Gender.MALE);
         courier1.setBirthDate(LocalDate.of(1975, 6, 10));
         courier1.setProfilePicturePath(Paths.get("profiles/doof.png"));
-        repository.save(courier1);
+        userService.createUser(courier1);
 
         Courier courier2 = new Courier(generateId(), "Candace Flynn");
         courier2.setUsername("candace");
@@ -82,30 +75,17 @@ public class DataGenerator {
         courier2.setGender(Gender.FEMALE);
         courier2.setBirthDate(LocalDate.of(1995, 7, 11));
         courier2.setProfilePicturePath(Paths.get("profiles/candace.png"));
-        repository.save(courier2);
+        userService.createUser(courier2);
     }
 
     private static void generateShipments(
-            ShipmentRepository repository, ParcelRepository parcelRepository) {
-        Map<String, Parcel> allParcels = parcelRepository.getAll();
+            ShipmentService shipmentService, ParcelService parcelService) {
+        Map<String, Parcel> allParcels = parcelService.getAllParcelsAsMap();
 
         // Create domestic shipments
         for (int i = 0; i < 5; i++) {
             Address source = createRandomAddress("Danville");
             Address destination = createRandomAddress("Tri-State Area");
-
-            // Assign 1-3 parcels to each shipment
-            Map<String, Parcel> shipmentParcels = new HashMap<>();
-            int parcelCount = 1 + random.nextInt(3);
-            int added = 0;
-
-            for (Parcel parcel : allParcels.values()) {
-                if (added >= parcelCount) break;
-                if (random.nextBoolean()) { // Randomly select parcels
-                    shipmentParcels.put(parcel.getId(), parcel);
-                    added++;
-                }
-            }
 
             DomesticShipment shipment =
                     new DomesticShipment(
@@ -113,7 +93,7 @@ public class DataGenerator {
                             "DOM" + String.format("%05d", random.nextInt(100000)),
                             source,
                             destination,
-                            shipmentParcels,
+                            new HashMap<>(),
                             getRandomStatus(),
                             new Date(), // creation date
                             addDays(new Date(), random.nextInt(10)), // estimated delivery
@@ -122,26 +102,25 @@ public class DataGenerator {
                             "Recipient " + (i + 1),
                             "987-654-" + (2000 + i));
 
-            repository.save(shipment);
-        }
-
-        // Create international shipments
-        for (int i = 0; i < 3; i++) {
-            Address source = createRandomAddress("Danville");
-            Address destination = createRandomAddress(getRandomCountry());
+            shipmentService.createShipment(shipment);
 
             // Assign 1-3 parcels to each shipment
-            Map<String, Parcel> shipmentParcels = new HashMap<>();
             int parcelCount = 1 + random.nextInt(3);
             int added = 0;
 
             for (Parcel parcel : allParcels.values()) {
                 if (added >= parcelCount) break;
                 if (random.nextBoolean()) { // Randomly select parcels
-                    shipmentParcels.put(parcel.getId(), parcel);
+                    shipmentService.addParcelToShipment(shipment.getId(), parcel.getId());
                     added++;
                 }
             }
+        }
+
+        // Create international shipments
+        for (int i = 0; i < 3; i++) {
+            Address source = createRandomAddress("Danville");
+            Address destination = createRandomAddress(getRandomCountry());
 
             // Updated to match current CustomsInformation class structure
             CustomsInformation customs =
@@ -156,7 +135,7 @@ public class DataGenerator {
                             "INT" + String.format("%05d", random.nextInt(100000)),
                             source,
                             destination,
-                            shipmentParcels,
+                            new HashMap<>(),
                             getRandomStatus(),
                             new Date(), // creation date
                             addDays(new Date(), 5 + random.nextInt(20)), // estimated delivery
@@ -166,11 +145,23 @@ public class DataGenerator {
                             "789-123-" + (4000 + i),
                             customs);
 
-            repository.save(shipment);
+            shipmentService.createShipment(shipment);
+
+            // Assign 1-3 parcels to each shipment
+            int parcelCount = 1 + random.nextInt(3);
+            int added = 0;
+
+            for (Parcel parcel : allParcels.values()) {
+                if (added >= parcelCount) break;
+                if (random.nextBoolean()) { // Randomly select parcels
+                    shipmentService.addParcelToShipment(shipment.getId(), parcel.getId());
+                    added++;
+                }
+            }
         }
     }
 
-    private static void generateParcels(ParcelRepository repository) {
+    private static void generateParcels(ParcelService parcelService) {
         String[] parcelTypes = {"Document", "Package", "Box", "Envelope", "Crate"};
 
         for (int i = 0; i < 10; i++) {
@@ -184,7 +175,7 @@ public class DataGenerator {
                             100 + random.nextDouble() * 5000, // weight in grams
                             parcelTypes[random.nextInt(parcelTypes.length)]);
 
-            repository.save(parcel);
+            parcelService.createParcel(parcel);
         }
     }
 
