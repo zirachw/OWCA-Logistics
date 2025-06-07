@@ -1,17 +1,31 @@
 package org.labpro.ctf.model.shipment;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.JsonTypeInfo.As;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.labpro.ctf.datastore.ParcelMapSerializer;
 import org.labpro.ctf.model.Address;
-import org.labpro.ctf.model.Dimension;
 import org.labpro.ctf.model.Identifiable;
+import org.labpro.ctf.model.parcel.Parcel;
+import org.labpro.ctf.model.user.Courier;
 
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = As.PROPERTY, property = "type")
+@JsonSubTypes({
+    @JsonSubTypes.Type(value = DomesticShipment.class, name = "Domestic"),
+    @JsonSubTypes.Type(value = InternationalShipment.class, name = "International")
+})
 public abstract class Shipment implements Identifiable {
     private String id;
     private String trackingNumber;
     private Address sourceAddress;
     private Address destinationAddress;
-    private Dimension dimension;
-    private double weightKg; // Added missing field
     private ShipmentStatus status;
     private Date createdDate;
     private Date updatedDate;
@@ -20,18 +34,27 @@ public abstract class Shipment implements Identifiable {
     private String recipientName;
     private String recipientPhoneNumber;
 
-    // Default constructor buat deserialization
-    public Shipment() {}
+    @JsonSerialize(using = ParcelMapSerializer.class)
+    @JsonProperty("parcelID")
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE, include = As.PROPERTY)
+    private Map<String, Parcel> parcels;
+
+    private List<LogStatus> logStatusList;
+    private Courier assignedCourier;
+    private String assignedCourierName;
+
+    // Default constructor for deserialization
+    public Shipment() {
+        this.parcels = new HashMap<>();
+        this.logStatusList = new ArrayList<>();
+    }
 
     public Shipment(
             String id,
             String trackingNumber,
             Address sourceAddress,
             Address destinationAddress,
-            double length,
-            double width,
-            double height,
-            double weight,
+            Map<String, Parcel> parcels,
             ShipmentStatus status,
             Date createdDate,
             Date updatedDate,
@@ -43,8 +66,6 @@ public abstract class Shipment implements Identifiable {
         this.trackingNumber = trackingNumber;
         this.sourceAddress = sourceAddress;
         this.destinationAddress = destinationAddress;
-        this.dimension = new Dimension(length, width, height);
-        this.weightKg = weight;
         this.status = status;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
@@ -52,6 +73,8 @@ public abstract class Shipment implements Identifiable {
         this.senderPhoneNumber = senderPhoneNumber;
         this.recipientName = recipientName;
         this.recipientPhoneNumber = recipientPhoneNumber;
+        this.parcels = parcels != null ? parcels : new HashMap<>();
+        this.logStatusList = logStatusList != null ? logStatusList : new ArrayList<>();
     }
 
     public void setId(String id) {
@@ -114,25 +137,6 @@ public abstract class Shipment implements Identifiable {
         return trackingNumber;
     }
 
-    public Dimension getDimension() {
-        return dimension;
-    }
-
-    public void setDimension(Dimension dimension) {
-        this.dimension = dimension;
-    }
-
-    public double getWeightKg() {
-        return weightKg;
-    }
-
-    public void setWeightKg(double weightKg) {
-        if (weightKg <= 0) {
-            throw new IllegalArgumentException("Weight must be greater than zero");
-        }
-        this.weightKg = weightKg;
-    }
-
     public ShipmentStatus getStatus() {
         return status;
     }
@@ -159,5 +163,72 @@ public abstract class Shipment implements Identifiable {
 
     public String getRecipientPhoneNumber() {
         return recipientPhoneNumber;
+    }
+
+    public Map<String, Parcel> getParcels() {
+        return parcels;
+    }
+
+    public void setParcels(Map<String, Parcel> parcels) {
+        this.parcels = parcels != null ? parcels : new HashMap<>();
+    }
+
+    public void addParcel(Parcel parcel) {
+        if (this.parcels == null) {
+            this.parcels = new HashMap<>();
+        }
+        if (parcel != null) {
+            this.parcels.put(parcel.getId(), parcel);
+        }
+    }
+
+    public void removeParcel(String parcelId) {
+        if (this.parcels != null) {
+            this.parcels.remove(parcelId);
+        }
+    }
+
+    public Parcel getParcel(String parcelId) {
+        return this.parcels != null ? this.parcels.get(parcelId) : null;
+    }
+
+    public List<LogStatus> getLogStatusList() {
+        if (logStatusList == null) {
+            logStatusList = new ArrayList<>();
+        }
+        return logStatusList;
+    }
+
+    // Only for deserialization purpose
+    // @JsonProperty("parcelID")
+    // public void setParcelDs(List<String> parcelIDs) {
+    //     if (this.parcels == null) {
+    //         this.parcels = new HashMap<>();
+    //     }
+
+    //     this.parcels.clear();
+
+    //     if (parcelIDs != null) {
+    //         for (String id : parcelIDs) {
+    //             this.parcels.put(id, null);
+    //         }
+    //     }
+    // }
+
+    public Courier getAssignedCourier() {
+        return assignedCourier;
+    }
+
+    public void setAssignedCourier(Courier assignedCourier) {
+        try {
+            if (assignedCourier == null) {
+                throw new IllegalArgumentException("Assigned courier cannot be null");
+            }
+        } catch (IllegalArgumentException e) {
+            System.err.println(e.getMessage());
+            return;
+        }
+        this.assignedCourier = assignedCourier;
+        this.assignedCourierName = assignedCourier.getName();
     }
 }

@@ -51,9 +51,14 @@ public class AppState {
             DataStoreAdapter<User> userAdapter,
             DataStoreAdapter<Parcel> parcelAdapter) {
 
-        this.shipmentRepository = new ShipmentRepository(shipmentAdapter);
         this.userRepository = new UserRepository(userAdapter);
         this.parcelRepository = new ParcelRepository(parcelAdapter);
+        this.shipmentRepository = new ShipmentRepository(shipmentAdapter, parcelRepository);
+
+        // Set up cross-references between repositories
+        this.shipmentRepository.setParcelRepository(this.parcelRepository);
+        this.userRepository.setShipmentRepository(this.shipmentRepository);
+        this.parcelRepository.setShipmentRepository(this.shipmentRepository);
     }
 
     // Getters for repositories

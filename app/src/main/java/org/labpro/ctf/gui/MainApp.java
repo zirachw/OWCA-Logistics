@@ -8,10 +8,12 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.labpro.ctf.datastore.DataStorageFactory;
 import org.labpro.ctf.datastore.DataStoreAdapter;
+import org.labpro.ctf.datastore.StorageFormat;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.user.User;
 import org.labpro.ctf.state.AppState;
+import org.labpro.ctf.utils.DataGenerator;
 
 public class MainApp extends Application {
     @Override
@@ -20,14 +22,32 @@ public class MainApp extends Application {
 
         // TODO: Benerin path-nya
         DataStoreAdapter<Shipment> shipmentAdapter =
-                DataStorageFactory.createJsonAdapter("data/shipments.json", Shipment.class);
+                DataStorageFactory.createAdapter(
+                        "data/shipments.json", Shipment.class, StorageFormat.JSON);
         DataStoreAdapter<User> userAdapter =
-                DataStorageFactory.createJsonAdapter("data/users.json", User.class);
+                DataStorageFactory.createAdapter("data/users.json", User.class, StorageFormat.JSON);
         DataStoreAdapter<Parcel> parcelAdapter =
-                DataStorageFactory.createJsonAdapter("data/parcels.json", Parcel.class);
+                DataStorageFactory.createAdapter(
+                        "data/parcels.json", Parcel.class, StorageFormat.JSON);
 
         // Initialize repositories
         appState.initializeRepositories(shipmentAdapter, userAdapter, parcelAdapter);
+
+        DataGenerator.generateDummyData(
+                appState.getUserRepository(),
+                appState.getShipmentRepository(),
+                appState.getParcelRepository());
+
+        // INI BUAT SAVE DATA KE FILE
+        appState.getUserRepository().saveAllFromMap();
+        appState.getShipmentRepository().saveAllFromMap();
+        appState.getParcelRepository().saveAllFromMap();
+
+        // INI BUAT LOAD DATA DARI FILE (BIKIN ERROR)
+        appState.getUserRepository().loadAllAsMap();
+        appState.getParcelRepository().loadAllAsMap();
+        // System.out.println("Loaded parcel: " + appState.getParcelRepository().getAll());
+        // appState.getShipmentRepository().loadAllAsMap();
 
         // Set up the UI
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
