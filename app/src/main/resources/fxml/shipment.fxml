@@ -16,7 +16,6 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-
 <StackPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.labpro.ctf.gui.controllers.ShipmentController">
    <children>
       <ModalPane fx:id="modalPane" opacity="0.0" />
@@ -58,16 +57,16 @@
       </top>
       
       <center>
-          <VBox spacing="8">
+          <VBox maxWidth="1056.0" spacing="8" BorderPane.alignment="TOP_LEFT">
               <padding>
                   <Insets top="16.0" />
               </padding>
               <children>
-                  <TableView fx:id="tableView" maxHeight="440.0" maxWidth="1086.0" prefHeight="400.0" prefWidth="1070.0" VBox.vgrow="ALWAYS">
+                  <TableView fx:id="tableView" maxHeight="440.0" maxWidth="1056.0" prefHeight="400.0" prefWidth="1040.0" VBox.vgrow="ALWAYS">
                       <columns>
                           <TableColumn fx:id="colTracking" prefWidth="160.0" text="Tracking Number" />
-                          <TableColumn fx:id="colDestination" prefWidth="270.0" text="Destination" />
-                          <TableColumn fx:id="colType" prefWidth="120.0" text="Type" />
+                          <TableColumn fx:id="colDestination" prefWidth="250.0" text="Destination" />
+                          <TableColumn fx:id="colType" prefWidth="110.0" text="Type" />
                           <TableColumn fx:id="colStatus" prefWidth="180.0" text="Status" />
                           <TableColumn fx:id="colCreated" prefWidth="120.0" text="Date Created" />
                           <TableColumn fx:id="colUpdated" prefWidth="120.0" text="Date Edited" />

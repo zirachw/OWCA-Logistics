@@ -40,7 +40,7 @@ public class LoginController {
 
                 MainController mainCtrl = loader.getController();
 
-                Scene mainScene = new Scene(mainRoot, 1000, 600);
+                Scene mainScene = new Scene(mainRoot, 1280, 720);
                 mainScene
                         .getStylesheets()
                         .add(getClass().getResource("/css/styles.css").toExternalForm());

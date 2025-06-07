@@ -72,8 +72,7 @@ public class ParcelController {
                     System.out.println("Entered message: " + searchField.getText());
                 });
 
-        // load (dummy) data
-        allParcels.addAll(appState.getParcelRepository().getAll().values());
+        allParcels.addAll(appState.getParcelService().getAllParcelsAsList());
 
         // set up table columns
         colParcelId.setCellValueFactory(new PropertyValueFactory<>("id"));

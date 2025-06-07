@@ -9,10 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -33,11 +30,14 @@ import javafx.scene.shape.Circle;
 import org.kordamp.ikonli.javafx.FontIcon;
 import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.model.user.Gender;
+import org.labpro.ctf.state.AppState;
 
 public class CourierController {
 
     private static final int ROWS_PER_PAGE = 10;
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+    private AppState appState = AppState.getInstance();
 
     @FXML private ModalPane modalPane;
     @FXML private CustomTextField searchField;
@@ -79,8 +79,7 @@ public class CourierController {
                     System.out.println("Entered message: " + searchField.getText());
                 });
 
-        // load (dummy) data
-        loadDummyData();
+        allCouriers.addAll(appState.getCourierService().getAllCouriersAsList());
 
         // set up table columns
         colPhoto.setCellValueFactory(new PropertyValueFactory<>("profilePicturePath"));
@@ -313,24 +312,5 @@ public class CourierController {
             case OTHER ->
                     "-fx-background-color: -color-bg-subtle; -fx-text-fill: -color-fg-default; -fx-padding: 3 6; -fx-background-radius: 4;";
         };
-    }
-
-    private void loadDummyData() {
-        // simulate 95 Courier
-        List<Courier> dummy =
-                IntStream.rangeClosed(1, 95)
-                        .mapToObj(
-                                i -> {
-                                    Courier newCourier = new Courier();
-                                    newCourier.setName("Jajang " + i);
-                                    newCourier.setGender(Gender.MALE);
-                                    newCourier.setId("" + i);
-                                    newCourier.setBirthDate(LocalDate.of(2005, 7, (i) % 24 + 1));
-                                    newCourier.setProfilePicturePath(
-                                            Path.of("path/to/profile" + i + ".jpg"));
-                                    return newCourier;
-                                })
-                        .collect(Collectors.toList());
-        allCouriers.addAll(dummy);
     }
 }

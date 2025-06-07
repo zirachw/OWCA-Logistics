@@ -82,6 +82,22 @@ public class ShipmentController {
 
         createBtn.setStyle("-fx-background-color: -color-success-subtle;");
 
+        createBtn.setOnAction(
+                e -> {
+                    Dialog<Void> dialog = new Dialog<>();
+                    dialog.setTitle("Add Shipment");
+
+                    ButtonType closeButtonType =
+                            new ButtonType("Close", ButtonBar.ButtonData.CANCEL_CLOSE);
+                    dialog.getDialogPane().getButtonTypes().add(closeButtonType);
+
+                    VBox content = new VBox(10);
+                    content.setPadding(new Insets(10));
+
+                    dialog.getDialogPane().setContent(content);
+                    dialog.showAndWait();
+                });
+
         // populate filters
         typeFilter.getItems().addAll("All", "Domestic", "International");
         statusFilter
@@ -115,7 +131,7 @@ public class ShipmentController {
                             searchField.getText(), typeFilter.getValue(), statusFilter.getValue());
                 });
 
-        allShipments.addAll(appState.getShipmentRepository().getAll().values());
+        allShipments.addAll(appState.getShipmentService().getAllShipmentsAsList());
         // set up table columns
         colTracking.setCellValueFactory(new PropertyValueFactory<>("trackingNumber"));
         colDestination.setCellValueFactory(new PropertyValueFactory<>("destinationAddress"));
@@ -303,10 +319,8 @@ public class ShipmentController {
                                     infoGrid.add(new Label("Status"), 0, 0);
                                     infoGrid.add(new Label(s.getStatus().name()), 1, 0);
                                     // row 1
-                                    /*
-                                    infoGrid.add(new Label("Kurir"),       0, 1);
-                                    infoGrid.add(new Label(s.getCourierName()), 1, 1);
-                                    */
+                                    infoGrid.add(new Label("Kurir"), 0, 1);
+                                    infoGrid.add(new Label(s.getAssignedCourierName()), 1, 1);
                                     // row 2
                                     infoGrid.add(new Label("Pengirim"), 0, 2);
                                     infoGrid.add(new Label(s.getSourceAddress().toString()), 1, 2);
@@ -431,7 +445,8 @@ public class ShipmentController {
     private void applyFilter(String prompt, String shipmentType, String shipmentStatus) {
 
         ShipmentStatus curStatusFilter = getShipmentStatus(statusFilter.getValue());
-        Collection<Shipment> allShipmentsTemp = appState.getShipmentRepository().getAll().values();
+        Collection<Shipment> allShipmentsTemp =
+                appState.getShipmentService().getAllShipmentsAsList();
 
         ShipmentSearcherImpl<Shipment> searcher = new ShipmentSearcherImpl<>(allShipmentsTemp);
 
