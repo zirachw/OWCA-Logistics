@@ -1,7 +1,12 @@
 package org.labpro.ctf.gui.controllers;
 
+import atlantafx.base.controls.CustomTextField;
+import atlantafx.base.controls.ModalPane;
+import atlantafx.base.layout.ModalBox;
 import atlantafx.base.theme.Styles;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -11,15 +16,23 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseButton;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.javafx.FontIcon;
+import org.labpro.ctf.model.Address;
+import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.*;
 
 public class ShipmentController {
@@ -27,13 +40,14 @@ public class ShipmentController {
     private static final int ROWS_PER_PAGE = 10;
     private static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd-MM-yyyy");
 
-    @FXML private TextField searchField;
+    @FXML private ModalPane modalPane;
+    @FXML private CustomTextField searchField;
     @FXML private Button createBtn;
     @FXML private ComboBox<String> typeFilter;
     @FXML private ComboBox<String> statusFilter;
     @FXML private TableView<Shipment> tableView;
     @FXML private TableColumn<Shipment, String> colTracking;
-    @FXML private TableColumn<Shipment, String> colDestination;
+    @FXML private TableColumn<Shipment, Address> colDestination;
     @FXML private TableColumn<Shipment, String> colType;
     @FXML private TableColumn<Shipment, ShipmentStatus> colStatus;
     @FXML private TableColumn<Shipment, Date> colCreated;
@@ -58,6 +72,8 @@ public class ShipmentController {
 
     @FXML
     private void initialize() {
+        searchField.setLeft(new FontIcon("mdi2m-magnify"));
+
         createBtn.getStyleClass().addAll(Styles.BUTTON_OUTLINED, Styles.SUCCESS);
 
         createBtn.setStyle("-fx-background-color: -color-success-subtle;");
@@ -68,21 +84,48 @@ public class ShipmentController {
                 .getItems()
                 .addAll(
                         "All",
-                        "WAITING_CONFIRMATION",
-                        "PROCESSING",
-                        "WAITING_COURIER",
-                        "SHIPPED",
-                        "ARRIVED_AT_DESTINATION",
-                        "FAILED");
+                        "Waiting Confirmation",
+                        "Processing",
+                        "Waiting Courier",
+                        "Shipped",
+                        "Arrived At Destination",
+                        "Failed");
         // typeFilter.getSelectionModel().selectFirst();
         // statusFilter.getSelectionModel().selectFirst();
+
+        typeFilter.setOnAction(
+                e -> {
+                    String chosenType = typeFilter.getValue();
+                    System.out.println("Chosen type: " + chosenType);
+                });
+
+        statusFilter.setOnAction(
+                e -> {
+                    String chosenStatus = statusFilter.getValue();
+                    System.out.println("Chosen status: " + chosenStatus);
+                });
+
+        searchField.setOnAction(
+                e -> {
+                    System.out.println("Entered message: " + searchField.getText());
+                });
 
         // load (dummy) data
         loadDummyData();
 
         // set up table columns
         colTracking.setCellValueFactory(new PropertyValueFactory<>("trackingNumber"));
-        colDestination.setCellValueFactory(new PropertyValueFactory<>("destination"));
+        colDestination.setCellValueFactory(new PropertyValueFactory<>("destinationAddress"));
+        colDestination.setCellFactory(
+                col ->
+                        new TableCell<Shipment, Address>() {
+                            @Override
+                            protected void updateItem(Address address, boolean empty) {
+                                super.updateItem(address, empty);
+                                setText((empty || address == null) ? null : address.toString());
+                            }
+                        });
+
         colType.setCellValueFactory(
                 cellData -> {
                     Shipment s = cellData.getValue();
@@ -124,7 +167,22 @@ public class ShipmentController {
                                     setText(null);
                                     setGraphic(null);
                                 } else {
-                                    Label badge = new Label(status.name().replace('_', ' '));
+                                    Label badge =
+                                            new Label(
+                                                    Arrays.stream(status.name().split("_"))
+                                                            .map(
+                                                                    word -> {
+                                                                        String lower =
+                                                                                word.toLowerCase();
+                                                                        return Character
+                                                                                        .toUpperCase(
+                                                                                                lower
+                                                                                                        .charAt(
+                                                                                                                0))
+                                                                                + lower.substring(
+                                                                                        1);
+                                                                    })
+                                                            .collect(Collectors.joining(" ")));
                                     badge.setStyle(getBadgeStyle(status));
                                     setGraphic(badge);
                                 }
@@ -145,9 +203,34 @@ public class ShipmentController {
                                 btnEdit.setOnAction(
                                         e -> {
                                             Shipment s = getTableView().getItems().get(getIndex());
+
+                                            Dialog<Void> dialog = new Dialog<>();
+                                            dialog.setTitle("Edit Shipment");
+
+                                            ButtonType closeButtonType =
+                                                    new ButtonType(
+                                                            "Close",
+                                                            ButtonBar.ButtonData.CANCEL_CLOSE);
+                                            dialog.getDialogPane()
+                                                    .getButtonTypes()
+                                                    .add(closeButtonType);
+
+                                            VBox content = new VBox(10);
+                                            content.setPadding(new Insets(10));
+                                            content.getChildren()
+                                                    .add(
+                                                            new Label(
+                                                                    "Editing Shipment: "
+                                                                            + s
+                                                                                    .getTrackingNumber()));
+
+                                            dialog.getDialogPane().setContent(content);
+                                            dialog.showAndWait();
+
                                             System.out.println(
                                                     "Edit clicked: " + s.getTrackingNumber());
                                         });
+
                                 btnEdit.getStyleClass().addAll(Styles.BUTTON_ICON, Styles.FLAT);
                                 btnDelete.setOnAction(
                                         e -> {
@@ -208,8 +291,92 @@ public class ShipmentController {
                                 if (!row.isEmpty()
                                         && ev.getButton() == MouseButton.PRIMARY
                                         && ev.getClickCount() == 1) {
+                                    // inside your row-click handler
                                     Shipment s = row.getItem();
-                                    System.out.println("Row clicked: " + s.getTrackingNumber());
+                                    ModalBox modalBox = new ModalBox("#modalPane");
+
+                                    Label title =
+                                            new Label(
+                                                    "Tracking Pengiriman: "
+                                                            + s.getTrackingNumber());
+                                    title.getStyleClass().add("page-header");
+
+                                    GridPane infoGrid = new GridPane();
+                                    infoGrid.setHgap(8);
+                                    infoGrid.setVgap(8);
+
+                                    // row 0
+                                    infoGrid.add(new Label("Status"), 0, 0);
+                                    infoGrid.add(new Label(s.getStatus().name()), 1, 0);
+                                    // row 1
+                                    /*
+                                    infoGrid.add(new Label("Kurir"),       0, 1);
+                                    infoGrid.add(new Label(s.getCourierName()), 1, 1);
+                                    */
+                                    // row 2
+                                    infoGrid.add(new Label("Pengirim"), 0, 2);
+                                    infoGrid.add(new Label(s.getSourceAddress().toString()), 1, 2);
+                                    // row 3
+                                    infoGrid.add(new Label("Penerima"), 0, 3);
+                                    infoGrid.add(
+                                            new Label(s.getDestinationAddress().toString()), 1, 3);
+
+                                    Label parcelLabel = new Label("List Parcel");
+                                    TableView<Parcel> parcelTable = new TableView<>();
+                                    parcelTable.setColumnResizePolicy(
+                                            TableView.CONSTRAINED_RESIZE_POLICY);
+                                    TableColumn<Parcel, String> colId =
+                                            new TableColumn<>("ID Parcel");
+                                    TableColumn<Parcel, String> colDimensi =
+                                            new TableColumn<>("Dimensi");
+                                    TableColumn<Parcel, String> colBerat =
+                                            new TableColumn<>("Berat");
+                                    TableColumn<Parcel, String> colJenis =
+                                            new TableColumn<>("Jenis Barang");
+
+                                    parcelTable
+                                            .getColumns()
+                                            .addAll(colId, colDimensi, colBerat, colJenis);
+
+                                    VBox parcelBox = new VBox(4, parcelLabel, parcelTable);
+                                    parcelBox.setPrefWidth(400);
+                                    VBox.setVgrow(parcelTable, Priority.ALWAYS);
+
+                                    Label logLabel = new Label("Log Status");
+                                    TableView<Shipment> logTable = new TableView<>();
+                                    logTable.setColumnResizePolicy(
+                                            TableView.CONSTRAINED_RESIZE_POLICY);
+                                    TableColumn<Shipment, LocalDateTime> logDate =
+                                            new TableColumn<>("Datetime");
+                                    TableColumn<Shipment, String> logStatus =
+                                            new TableColumn<>("Status");
+                                    TableColumn<Shipment, String> logPesan =
+                                            new TableColumn<>("Pesan");
+
+                                    logTable.getColumns().addAll(logDate, logStatus, logPesan);
+
+                                    VBox logBox = new VBox(4, logLabel, logTable);
+                                    logBox.setPrefWidth(400);
+                                    VBox.setVgrow(logTable, Priority.ALWAYS);
+
+                                    HBox tablesHBox = new HBox(16, parcelBox, logBox);
+                                    tablesHBox.setAlignment(Pos.TOP_LEFT);
+                                    HBox.setHgrow(parcelBox, Priority.ALWAYS);
+                                    HBox.setHgrow(logBox, Priority.ALWAYS);
+
+                                    VBox content = new VBox(16, title, infoGrid, tablesHBox);
+                                    content.setPadding(new Insets(16));
+                                    content.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+
+                                    VBox.setVgrow(tablesHBox, Priority.ALWAYS);
+
+                                    modalBox.addContent(content);
+                                    AnchorPane.setTopAnchor(content, 0d);
+                                    AnchorPane.setRightAnchor(content, 0d);
+                                    AnchorPane.setBottomAnchor(content, 0d);
+                                    AnchorPane.setLeftAnchor(content, 0d);
+
+                                    modalPane.show(modalBox);
                                 }
                             });
                     return row;
@@ -252,7 +419,22 @@ public class ShipmentController {
                                         new DomesticShipment(
                                                 "ID" + i,
                                                 "SPX" + (694000000 + i),
-                                                "Jl. Sekeloa No. " + i,
+                                                new Address(
+                                                        "Jl. Sadang Serang",
+                                                        "Bandung",
+                                                        "Jawa Barat",
+                                                        "43211",
+                                                        "Indonesia"),
+                                                new Address(
+                                                        "Jl. Sekeloa No. " + i,
+                                                        "Bandung",
+                                                        "Jawa Barat",
+                                                        "43211",
+                                                        "Indonesia"),
+                                                1,
+                                                1,
+                                                1,
+                                                1,
                                                 ShipmentStatus.values()[
                                                         i % ShipmentStatus.values().length],
                                                 new Date(),
