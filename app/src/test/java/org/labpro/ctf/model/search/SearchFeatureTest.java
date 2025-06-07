@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.impl.ShipmentSearcherImpl;
+import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.search.factory.SearchStrategyFactory;
 import org.labpro.ctf.model.search.strategies.*;
 import org.labpro.ctf.model.shipment.*;
@@ -42,10 +43,7 @@ class SearchFeatureTest {
                         "SPX001",
                         jakartaAddress,
                         bandungAddress,
-                        30.0,
-                        20.0,
-                        10.0,
-                        2.5,
+                        new HashMap<String, Parcel>(),
                         ShipmentStatus.SHIPPED,
                         yesterday,
                         today,
@@ -60,10 +58,7 @@ class SearchFeatureTest {
                         "SPX002",
                         bandungAddress,
                         surabayaAddress,
-                        25.0,
-                        15.0,
-                        8.0,
-                        1.8,
+                        new HashMap<String, Parcel>(),
                         ShipmentStatus.WAITING_CONFIRMATION,
                         yesterday,
                         today,
@@ -79,10 +74,7 @@ class SearchFeatureTest {
                         "SPX003",
                         jakartaAddress,
                         singaporeAddress,
-                        40.0,
-                        30.0,
-                        20.0,
-                        5.0,
+                        new HashMap<String, Parcel>(),
                         ShipmentStatus.PROCESSING,
                         yesterday,
                         today,
@@ -99,10 +91,7 @@ class SearchFeatureTest {
                         "SPX004",
                         bandungAddress,
                         singaporeAddress,
-                        35.0,
-                        25.0,
-                        15.0,
-                        3.2,
+                        new HashMap<String, Parcel>(),
                         ShipmentStatus.ARRIVED_AT_DESTINATION,
                         yesterday,
                         today,
@@ -624,10 +613,7 @@ class SearchFeatureTest {
                             "SPX005",
                             new Address("Test St", "", "", "", ""),
                             new Address("Test St 2", "", "", "", ""),
-                            10.0,
-                            10.0,
-                            10.0,
-                            1.0,
+                            new HashMap<String, Parcel>(),
                             ShipmentStatus.SHIPPED,
                             new Date(),
                             new Date(),
@@ -811,8 +797,7 @@ class SearchFeatureTest {
         void testShipmentsWithNullFields() {
             Shipment shipmentWithNulls =
                     new DomesticShipment(
-                            null, null, null, null, 10.0, 10.0, 10.0, 1.0, null, null, null, null,
-                            null, null, null);
+                            null, null, null, null, null, null, null, null, null, null, null, null);
 
             List<Shipment> shipmentsWithNulls = Arrays.asList(shipmentWithNulls);
             ShipmentSearcherImpl<Shipment> searcher =
