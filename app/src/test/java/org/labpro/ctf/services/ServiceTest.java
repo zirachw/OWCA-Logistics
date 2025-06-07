@@ -8,8 +8,9 @@ import java.time.LocalDate;
 import java.util.*;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.io.TempDir;
+import org.labpro.ctf.datastore.DataStorageFactory;
 import org.labpro.ctf.datastore.DataStoreAdapter;
-import org.labpro.ctf.datastore.InMemoryDataStoreAdapter;
+import org.labpro.ctf.datastore.StorageFormat;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.DomesticShipment;
@@ -51,9 +52,11 @@ class ServiceTest {
         shipmentFile = tempDir.resolve("shipments_test.json").toString();
         parcelFile = tempDir.resolve("parcels_test.json").toString();
 
-        userAdapter = new InMemoryDataStoreAdapter<>();
-        parcelAdapter = new InMemoryDataStoreAdapter<>();
-        shipmentAdapter = new InMemoryDataStoreAdapter<>();
+        userAdapter = DataStorageFactory.createAdapter(userFile, User.class, StorageFormat.JSON);
+        parcelAdapter =
+                DataStorageFactory.createAdapter(parcelFile, Parcel.class, StorageFormat.JSON);
+        shipmentAdapter =
+                DataStorageFactory.createAdapter(shipmentFile, Shipment.class, StorageFormat.JSON);
 
         userRepo = new UserRepository(userAdapter);
         parcelRepo = new ParcelRepository(parcelAdapter);

@@ -7,7 +7,8 @@ import java.util.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.labpro.ctf.datastore.InMemoryDataStoreAdapter;
+import org.labpro.ctf.datastore.DataStorageFactory;
+import org.labpro.ctf.datastore.StorageFormat;
 import org.labpro.ctf.model.shipment.DomesticShipment;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.shipment.ShipmentStatus;
@@ -25,9 +26,18 @@ class CourierServiceTest {
 
     @BeforeEach
     void setUp(@TempDir Path tempDir) {
-        var userAdapter = new InMemoryDataStoreAdapter<org.labpro.ctf.model.user.User>();
-        var parcelAdapter = new InMemoryDataStoreAdapter<org.labpro.ctf.model.parcel.Parcel>();
-        var shipmentAdapter = new InMemoryDataStoreAdapter<Shipment>();
+        String userFile = tempDir.resolve("users_test.json").toString();
+        String parcelFile = tempDir.resolve("parcels_test.json").toString();
+        String shipmentFile = tempDir.resolve("shipments_test.json").toString();
+
+        var userAdapter =
+                DataStorageFactory.createAdapter(
+                        userFile, org.labpro.ctf.model.user.User.class, StorageFormat.JSON);
+        var parcelAdapter =
+                DataStorageFactory.createAdapter(
+                        parcelFile, org.labpro.ctf.model.parcel.Parcel.class, StorageFormat.JSON);
+        var shipmentAdapter =
+                DataStorageFactory.createAdapter(shipmentFile, Shipment.class, StorageFormat.JSON);
 
         var userRepo = new UserRepository(userAdapter);
         var parcelRepo = new ParcelRepository(parcelAdapter);

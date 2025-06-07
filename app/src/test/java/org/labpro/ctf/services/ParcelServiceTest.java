@@ -7,7 +7,8 @@ import java.util.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
-import org.labpro.ctf.datastore.InMemoryDataStoreAdapter;
+import org.labpro.ctf.datastore.DataStorageFactory;
+import org.labpro.ctf.datastore.StorageFormat;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.DomesticShipment;
 import org.labpro.ctf.model.shipment.Shipment;
@@ -22,9 +23,14 @@ class ParcelServiceTest {
 
     @BeforeEach
     void setUp(@TempDir Path tempDir) {
-        // In-memory adapters for isolation
-        var parcelAdapter = new InMemoryDataStoreAdapter<Parcel>();
-        var shipmentAdapter = new InMemoryDataStoreAdapter<Shipment>();
+        // Use factory to create JSON file adapters
+        String parcelFile = tempDir.resolve("parcels_test.json").toString();
+        String shipmentFile = tempDir.resolve("shipments_test.json").toString();
+
+        var parcelAdapter =
+                DataStorageFactory.createAdapter(parcelFile, Parcel.class, StorageFormat.JSON);
+        var shipmentAdapter =
+                DataStorageFactory.createAdapter(shipmentFile, Shipment.class, StorageFormat.JSON);
 
         var parcelRepo = new ParcelRepository(parcelAdapter);
         var shipmentRepo = new ShipmentRepository(shipmentAdapter, parcelRepo);
