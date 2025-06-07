@@ -56,7 +56,11 @@ public class MainController {
         loadBuiltInPages();
         loadPluginPagesAtStartup();
 
-        screenController.setScreen("shipment");
+        if (appState.isAdmin()) {
+            screenController.setScreen("shipment");
+        } else {
+            screenController.setScreen("courierDashboard");
+        }
     }
 
     /** clock widget initialization */
@@ -92,6 +96,14 @@ public class MainController {
 
     private void loadBuiltInPages() {
         try {
+            // ─ Courier Dashboard page ─
+            FXMLLoader courierDashboardLoader =
+                    new FXMLLoader(getClass().getResource("/fxml/courierDashboard.fxml"));
+            Parent courierDashboardRoot = courierDashboardLoader.load();
+            CourierController courierDashboardCtrl = courierDashboardLoader.getController();
+            courierDashboardCtrl.setParentController(this);
+            screenController.addScreen("courierDashboard", courierDashboardRoot);
+
             // ─ Courier page ─
             FXMLLoader courierLoader = new FXMLLoader(getClass().getResource("/fxml/courier.fxml"));
             Parent courierRoot = courierLoader.load();

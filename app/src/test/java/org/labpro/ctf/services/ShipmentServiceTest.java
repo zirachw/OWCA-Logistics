@@ -14,6 +14,7 @@ import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.DomesticShipment;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.shipment.ShipmentStatus;
+import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.repository.ParcelRepository;
 import org.labpro.ctf.repository.ShipmentRepository;
 
@@ -72,8 +73,14 @@ class ShipmentServiceTest {
 
     @Test
     void testGetAllShipmentsAfterCreate() {
-        var s1 = makeShipment("T1");
-        var s2 = makeShipment("T2");
+        Courier c = new Courier(UUID.randomUUID().toString(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
+        Shipment s1 = makeShipment("T1");
+        Shipment s2 = makeShipment("T2");
+        s1.setAssignedCourier(c);
+        s2.setAssignedCourier(c);
         shipmentService.createShipment(s1);
         shipmentService.createShipment(s2);
 
@@ -99,8 +106,14 @@ class ShipmentServiceTest {
 
     @Test
     void testGetShipmentByIdSuccess() {
-        var s = makeShipment("ABC");
+        Courier c = new Courier(UUID.randomUUID().toString(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
+        Shipment s = makeShipment("ABC");
+        s.setAssignedCourier(c);
         shipmentService.createShipment(s);
+
         Shipment fetched = shipmentService.getShipmentById(s.getId());
         assertNotNull(fetched);
         assertEquals("ABC", fetched.getTrackingNumber());
@@ -111,14 +124,20 @@ class ShipmentServiceTest {
     @Test
     void testCreateShipmentValidation() {
         assertThrows(IllegalArgumentException.class, () -> shipmentService.createShipment(null));
-        var s = makeShipment("X");
+        Shipment s = makeShipment("X");
         s.setId(null);
         assertThrows(IllegalArgumentException.class, () -> shipmentService.createShipment(s));
     }
 
     @Test
     void testCreateDuplicateShipmentThrows() {
-        var s = makeShipment("DUP");
+        Courier c = new Courier(UUID.randomUUID().toString(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
+        Shipment s = makeShipment("DUP");
+        s.setAssignedCourier(c);
+
         shipmentService.createShipment(s);
         assertThrows(IllegalStateException.class, () -> shipmentService.createShipment(s));
     }
@@ -128,23 +147,30 @@ class ShipmentServiceTest {
     @Test
     void testUpdateShipmentValidation() {
         assertThrows(IllegalArgumentException.class, () -> shipmentService.updateShipment(null));
-        var s = makeShipment("U1");
+        Shipment s = makeShipment("U1");
         s.setId(null);
         assertThrows(IllegalArgumentException.class, () -> shipmentService.updateShipment(s));
     }
 
     @Test
     void testUpdateNonexistentShipmentThrows() {
-        var s = makeShipment("U2");
+        Shipment s = makeShipment("U2");
         assertThrows(IllegalStateException.class, () -> shipmentService.updateShipment(s));
     }
 
     @Test
     void testUpdateShipmentSuccess() {
-        var s = makeShipment("UPD");
+        Courier c = new Courier(UUID.randomUUID().toString(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
+        Shipment s = makeShipment("UPD");
+        s.setAssignedCourier(c);
+
         shipmentService.createShipment(s);
         s.setTrackingNumber("UPDATED");
         shipmentService.updateShipment(s);
+
         Shipment f = shipmentService.getShipmentById(s.getId());
         assertEquals("UPDATED", f.getTrackingNumber());
     }
@@ -158,13 +184,22 @@ class ShipmentServiceTest {
 
     @Test
     void testDeleteShipmentUnregistersParcels() {
-        var p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 50, "T");
+        Parcel p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 50, "T");
         parcelService.createParcel(p);
-        var s = makeShipment("DEL");
+
+        Courier c = new Courier(UUID.randomUUID().toString(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
+        Shipment s = makeShipment("DEL");
+        s.setAssignedCourier(c);
+
         shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p.getId());
+
         shipmentService.deleteShipment(s.getId());
         assertNull(shipmentService.getShipmentById(s.getId()));
+
         Parcel p2 = parcelService.getParcelById(p.getId());
         assertFalse(p2.getStatus());
     }
@@ -188,12 +223,17 @@ class ShipmentServiceTest {
 
     @Test
     void testAddParcelNotFoundThrows() {
-        var s = makeShipment("A");
+        Courier c = new Courier(UUID.randomUUID().toString(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
+        Shipment s = makeShipment("A");
+        s.setAssignedCourier(c);
         shipmentService.createShipment(s);
         assertThrows(
                 IllegalArgumentException.class,
                 () -> shipmentService.addParcelToShipment(s.getId(), "no"));
-        var p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 50, "T");
+        Parcel p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 50, "T");
         parcelService.createParcel(p);
         assertThrows(
                 IllegalArgumentException.class,
@@ -202,11 +242,17 @@ class ShipmentServiceTest {
 
     @Test
     void testAddParcelSuccess() {
-        var p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 50, "T");
+        Parcel p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 50, "T");
         parcelService.createParcel(p);
-        var s = makeShipment("ADD");
-        shipmentService.createShipment(s);
 
+        Courier c = new Courier(UUID.randomUUID().toString(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
+        Shipment s = makeShipment("ADD");
+        s.setAssignedCourier(c);
+
+        shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p.getId());
 
         Parcel p2 = parcelService.getParcelById(p.getId());
@@ -230,20 +276,34 @@ class ShipmentServiceTest {
 
     @Test
     void testRemoveParcelReturnsFalseIfNotPresent() {
-        var s = makeShipment("R");
+        Courier c = new Courier(UUID.randomUUID().toString(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
+        Shipment s = makeShipment("R");
+        s.setAssignedCourier(c);
         shipmentService.createShipment(s);
-        var p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 50, "T");
+
+        Parcel p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 50, "T");
         parcelService.createParcel(p);
         assertFalse(shipmentService.removeParcelFromShipment(s.getId(), p.getId()));
     }
 
     @Test
     void testRemoveParcelSuccess() {
-        var p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 50, "T");
+        Courier c = new Courier(UUID.randomUUID().toString(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
+        Parcel p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 50, "T");
         parcelService.createParcel(p);
-        var s = makeShipment("R2");
+
+        Shipment s = makeShipment("R2");
+        s.setAssignedCourier(c);
+
         shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p.getId());
+
         boolean removed = shipmentService.removeParcelFromShipment(s.getId(), p.getId());
         assertTrue(removed);
         assertFalse(parcelService.getParcelById(p.getId()).getStatus());
@@ -273,8 +333,14 @@ class ShipmentServiceTest {
 
     @Test
     void testFindByTrackingNumber() {
-        var s = makeShipment("FIND");
+        Courier c = new Courier(UUID.randomUUID().toString(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
+        Shipment s = makeShipment("FIND");
+        s.setAssignedCourier(c);
         shipmentService.createShipment(s);
+
         Shipment f1 = shipmentService.findByTrackingNumber("FIND");
         assertEquals(s.getId(), f1.getId());
         Shipment f2 = shipmentService.findByTrackingNumber("NONE");
@@ -291,16 +357,25 @@ class ShipmentServiceTest {
 
     @Test
     void testCalculateTotalWeight() {
-        var p1 = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 30, "T");
+        Parcel p1 = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 30, "T");
         parcelService.createParcel(p1);
-        var p2 = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 70, "T");
+        Parcel p2 = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 70, "T");
         parcelService.createParcel(p2);
-        var s = makeShipment("WT");
+
+        Courier c = new Courier(UUID.randomUUID().toString(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
+        Shipment s = makeShipment("WT");
+        s.setAssignedCourier(c);
+
         shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p1.getId());
         shipmentService.addParcelToShipment(s.getId(), p2.getId());
+
         double total = shipmentService.calculateTotalWeight(s.getId());
         assertEquals(100, total);
+
         // unknown shipment
         assertEquals(0.0, shipmentService.calculateTotalWeight("no"));
     }
