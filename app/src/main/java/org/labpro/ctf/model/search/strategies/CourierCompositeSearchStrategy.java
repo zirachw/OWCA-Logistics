@@ -45,21 +45,17 @@ public class CourierCompositeSearchStrategy implements CourierSearchStrategy {
 
     @Override
     public boolean isApplicable(CourierSearchCriteria criteria) {
-        // Composite strategy is always applicable
         return true;
     }
 
-    /** Add custom strategy (for extensibility) */
     public void addStrategy(CourierSearchStrategy strategy) {
         this.strategies.add(strategy);
     }
 
-    /** Remove strategy (for extensibility) */
     public void removeStrategy(CourierSearchStrategy strategy) {
         this.strategies.remove(strategy);
     }
 
-    /** Get current strategies */
     public List<CourierSearchStrategy> getStrategies() {
         return new ArrayList<>(strategies);
     }

@@ -45,21 +45,17 @@ public class ParcelCompositeSearchStrategy implements ParcelSearchStrategy {
 
     @Override
     public boolean isApplicable(ParcelSearchCriteria criteria) {
-        // Composite strategy is always applicable
         return true;
     }
 
-    /** Add custom strategy (for extensibility) */
     public void addStrategy(ParcelSearchStrategy strategy) {
         this.strategies.add(strategy);
     }
 
-    /** Remove strategy (for extensibility) */
     public void removeStrategy(ParcelSearchStrategy strategy) {
         this.strategies.remove(strategy);
     }
 
-    /** Get current strategies */
     public List<ParcelSearchStrategy> getStrategies() {
         return new ArrayList<>(strategies);
     }

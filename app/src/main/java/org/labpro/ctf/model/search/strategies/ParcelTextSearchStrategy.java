@@ -33,29 +33,24 @@ public class ParcelTextSearchStrategy implements ParcelSearchStrategy {
     }
 
     private boolean matchesTextQuery(Parcel parcel, String query) {
-        // Search in ID
         if (searchInField(parcel.getId(), query)) {
             return true;
         }
 
-        // Search in status
         String status = parcel.getStatus() ? "registered" : "unregistered";
         if (status.contains(query)) {
             return true;
         }
 
-        // Search in type
         if (searchInField(parcel.getType(), query)) {
             return true;
         }
 
-        // Search in weight
         String weightStr = String.valueOf(parcel.getWeight());
         if (weightStr.contains(query)) {
             return true;
         }
 
-        // Search in dimensions
         if (parcel.getDimension() != null) {
             String dimensionStr = parcel.getDimension().toString().toLowerCase();
             if (dimensionStr.contains(query)) {

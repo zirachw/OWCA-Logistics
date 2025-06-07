@@ -36,28 +36,23 @@ public class CourierTextSearchStrategy implements CourierSearchStrategy {
     }
 
     private boolean matchesTextQuery(Courier courier, String query) {
-        // Search in name
         if (searchInField(courier.getName(), query)) {
             return true;
         }
 
-        // Search in username
         if (searchInField(courier.getUsername(), query)) {
             return true;
         }
 
-        // Search in ID
         if (searchInField(courier.getId(), query)) {
             return true;
         }
 
-        // Search in gender
         if (courier.getGender() != null
                 && courier.getGender().toString().toLowerCase().contains(query)) {
             return true;
         }
 
-        // Search in birth date
         if (courier.getBirthDate() != null) {
             String dateStr = DATE_FORMAT.format(courier.getBirthDate()).toLowerCase();
             if (dateStr.contains(query)) {
