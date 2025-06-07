@@ -7,6 +7,7 @@ import java.util.Map;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.shipment.ShipmentStatus;
+import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.repository.ParcelRepository;
 import org.labpro.ctf.repository.ShipmentRepository;
 
@@ -60,6 +61,8 @@ public class ShipmentService {
             throw new IllegalStateException(
                     "Shipment with ID=" + shipment.getId() + " already exists");
         }
+
+        shipment.getAssignedCourier().enableNotification();
         shipmentRepo.save(shipment);
         shipmentRepo.saveAllFromMap();
     }
@@ -182,6 +185,22 @@ public class ShipmentService {
             shipmentRepo.saveAllFromMap();
         }
         return contained;
+    }
+
+    public void assignCourierToShipment(String shipmentId, Courier courier) {
+        if (shipmentId == null || courier == null) {
+            throw new IllegalArgumentException("shipmentId and courier must not be null");
+        }
+        shipmentRepo.loadAllAsMap();
+        Shipment s = shipmentRepo.getById(shipmentId);
+        if (s == null) {
+            throw new IllegalArgumentException("Shipment not found: " + shipmentId);
+        }
+
+        s.setAssignedCourier(courier);
+        courier.enableNotification();
+        shipmentRepo.update(s);
+        shipmentRepo.saveAllFromMap();
     }
 
     /** Retrieve all parcels associated with a shipment. */
