@@ -220,15 +220,13 @@ public abstract class Shipment implements Identifiable {
     }
 
     public void setAssignedCourier(Courier assignedCourier) {
-        try {
-            if (assignedCourier == null) {
-                throw new IllegalArgumentException("Assigned courier cannot be null");
-            }
-        } catch (IllegalArgumentException e) {
-            System.err.println(e.getMessage());
-            return;
-        }
         this.assignedCourier = assignedCourier;
-        this.assignedCourierName = assignedCourier.getName();
+        if (assignedCourier != null) {
+            this.assignedCourierName = assignedCourier.getName();
+        }
+    }
+
+    public String getAssignedCourierName() {
+        return assignedCourierName;
     }
 }

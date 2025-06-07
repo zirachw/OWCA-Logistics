@@ -3,6 +3,7 @@ package org.labpro.ctf.state;
 import java.util.ArrayList;
 import java.util.List;
 import org.labpro.ctf.datastore.DataStoreAdapter;
+import org.labpro.ctf.datastore.InMemoryDataStoreAdapter;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.user.Admin;
@@ -10,9 +11,14 @@ import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.model.user.User;
 import org.labpro.ctf.plugins.AppPlugin;
 import org.labpro.ctf.repository.ParcelRepository;
-import org.labpro.ctf.repository.PluginRepository;
 import org.labpro.ctf.repository.ShipmentRepository;
 import org.labpro.ctf.repository.UserRepository;
+import org.labpro.ctf.repository.plugin.PluginRepository;
+import org.labpro.ctf.services.AuthService;
+import org.labpro.ctf.services.CourierService;
+import org.labpro.ctf.services.ParcelService;
+import org.labpro.ctf.services.ShipmentService;
+import org.labpro.ctf.services.UserService;
 
 /** Singleton class that manages application state and repositories. */
 public class AppState {
@@ -20,11 +26,24 @@ public class AppState {
     // Singleton instance
     private static AppState instance;
 
-    // Repositories
-    private ShipmentRepository shipmentRepository;
-    private UserRepository userRepository;
-    private ParcelRepository parcelRepository;
+    private DataStoreAdapter<User> userAdapter;
+    private DataStoreAdapter<Shipment> shipmentAdapter;
+    private DataStoreAdapter<Parcel> parcelAdapter;
+
+    private UserRepository userRepo;
+    private ParcelRepository parcelRepo;
+    private ShipmentRepository shipmentRepo;
     private PluginRepository pluginRepository;
+
+    private UserService userService;
+    private AuthService authService;
+    private ParcelService parcelService;
+    private ShipmentService shipmentService;
+    private CourierService courierService;
+
+    private String userFile;
+    private String shipmentFile;
+    private String parcelFile;
 
     // Application state
     private User currentUser;
@@ -51,27 +70,45 @@ public class AppState {
             DataStoreAdapter<User> userAdapter,
             DataStoreAdapter<Parcel> parcelAdapter) {
 
-        this.userRepository = new UserRepository(userAdapter);
-        this.parcelRepository = new ParcelRepository(parcelAdapter);
-        this.shipmentRepository = new ShipmentRepository(shipmentAdapter, parcelRepository);
+        this.userAdapter = new InMemoryDataStoreAdapter<>();
+        this.parcelAdapter = new InMemoryDataStoreAdapter<>();
+        this.shipmentAdapter = new InMemoryDataStoreAdapter<>();
 
-        // Set up cross-references between repositories
-        this.shipmentRepository.setParcelRepository(this.parcelRepository);
-        this.userRepository.setShipmentRepository(this.shipmentRepository);
-        this.parcelRepository.setShipmentRepository(this.shipmentRepository);
+        this.userRepo = new UserRepository(userAdapter);
+        this.parcelRepo = new ParcelRepository(parcelAdapter);
+        this.shipmentRepo = new ShipmentRepository(shipmentAdapter, parcelRepo);
+        this.shipmentRepo.setParcelRepository(parcelRepo);
+
+        this.userService = new UserService(userRepo);
+        this.authService = new AuthService(userService);
+        this.parcelService = new ParcelService(parcelRepo, shipmentRepo);
+        this.shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
+        courierService = new CourierService(userRepo, shipmentRepo);
+
+        this.userRepo.loadAllAsMap();
+        this.parcelRepo.loadAllAsMap();
+        this.shipmentRepo.loadAllAsMap();
     }
 
     // Getters for repositories
-    public ShipmentRepository getShipmentRepository() {
-        return shipmentRepository;
+    public ShipmentService getShipmentService() {
+        return shipmentService;
     }
 
-    public UserRepository getUserRepository() {
-        return userRepository;
+    public UserService getUserService() {
+        return userService;
     }
 
-    public ParcelRepository getParcelRepository() {
-        return parcelRepository;
+    public ParcelService getParcelService() {
+        return parcelService;
+    }
+
+    public AuthService getAuthService() {
+        return authService;
+    }
+
+    public CourierService getCourierService() {
+        return courierService;
     }
 
     public PluginRepository getPluginRepository() {
