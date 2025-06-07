@@ -12,7 +12,6 @@ import org.labpro.ctf.plugins.AppPlugin;
 import org.labpro.ctf.repository.ParcelRepository;
 import org.labpro.ctf.repository.ShipmentRepository;
 import org.labpro.ctf.repository.UserRepository;
-import org.labpro.ctf.repository.plugin.PluginRepository;
 import org.labpro.ctf.services.AuthService;
 import org.labpro.ctf.services.CourierService;
 import org.labpro.ctf.services.ParcelService;
@@ -24,11 +23,6 @@ public class AppState {
 
     // Singleton instance
     private static AppState instance;
-
-    private UserRepository userRepo;
-    private ParcelRepository parcelRepo;
-    private ShipmentRepository shipmentRepo;
-    private PluginRepository pluginRepository;
 
     private UserService userService;
     private AuthService authService;
@@ -61,62 +55,51 @@ public class AppState {
             DataStoreAdapter<User> userAdapter,
             DataStoreAdapter<Parcel> parcelAdapter) {
 
-        this.userRepo = new UserRepository(userAdapter);
-        this.parcelRepo = new ParcelRepository(parcelAdapter);
-        this.shipmentRepo = new ShipmentRepository(shipmentAdapter, parcelRepo);
-        this.shipmentRepo.setParcelRepository(parcelRepo);
+        UserRepository userRepo = new UserRepository(userAdapter);
+        ParcelRepository parcelRepo = new ParcelRepository(parcelAdapter);
+        ShipmentRepository shipmentRepo = new ShipmentRepository(shipmentAdapter, parcelRepo);
+
+        shipmentRepo.setParcelRepository(parcelRepo);
 
         this.userService = new UserService(userRepo);
         this.authService = new AuthService(userService);
         this.shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
         this.parcelService = new ParcelService(parcelRepo, shipmentService);
-        courierService = new CourierService(userRepo, shipmentService);
-
-        this.userRepo.loadAllAsMap();
-        this.parcelRepo.loadAllAsMap();
-        this.shipmentRepo.loadAllAsMap();
+        this.courierService = new CourierService(userRepo, shipmentService);
     }
 
     // Getters for repositories
     public ShipmentService getShipmentService() {
-        return shipmentService;
+        return this.shipmentService;
     }
 
     public UserService getUserService() {
-        return userService;
+        return this.userService;
     }
 
     public ParcelService getParcelService() {
-        return parcelService;
+        return this.parcelService;
     }
 
     public AuthService getAuthService() {
-        return authService;
+        return this.authService;
     }
 
     public CourierService getCourierService() {
-        return courierService;
-    }
-
-    public PluginRepository getPluginRepository() {
-        return pluginRepository;
-    }
-
-    public void setPluginRepository(PluginRepository pluginRepository) {
-        this.pluginRepository = pluginRepository;
+        return this.courierService;
     }
 
     // User role checks
     public boolean isAdmin() {
-        return authenticated && currentUser instanceof Admin;
+        return this.authenticated && this.currentUser instanceof Admin;
     }
 
     public boolean isCourier() {
-        return authenticated && currentUser instanceof Courier;
+        return this.authenticated && this.currentUser instanceof Courier;
     }
 
     public User getCurrentUser() {
-        return currentUser;
+        return this.currentUser;
     }
 
     public void setCurrentUser(User user) {
@@ -125,7 +108,7 @@ public class AppState {
     }
 
     public boolean isAuthenticated() {
-        return authenticated;
+        return this.authenticated;
     }
 
     public void setAuthenticated(boolean authenticated) {
@@ -133,7 +116,7 @@ public class AppState {
     }
 
     public String getCurrentTheme() {
-        return currentTheme;
+        return this.currentTheme;
     }
 
     public void setCurrentTheme(String theme) {
@@ -141,14 +124,11 @@ public class AppState {
     }
 
     public List<AppPlugin> getLoadedPlugins() {
-        return loadedPlugins;
+        return this.loadedPlugins;
     }
 
     public void addPlugin(AppPlugin plugin) {
-        loadedPlugins.add(plugin);
-        if (pluginRepository != null) {
-            plugin.setRepository(pluginRepository);
-        }
+        this.loadedPlugins.add(plugin);
     }
 
     public static void reset() {

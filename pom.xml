@@ -32,8 +32,8 @@
 </build>
 
 <modules>
-    <module>plugin-api</module>
     <module>app</module>
-    <module>sample-plugin</module>
+    <module>plugin-demo</module>
+    <module>plugin-analytics</module>
 </modules>
 </project>
