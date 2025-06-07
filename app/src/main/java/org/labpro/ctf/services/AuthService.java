@@ -1,40 +1,41 @@
 package org.labpro.ctf.services;
 
-import org.labpro.ctf.model.user.*;
-import org.labpro.ctf.repository.UserRepository;
+import org.labpro.ctf.model.user.Admin;
+import org.labpro.ctf.model.user.User;
 
 public class AuthService {
-    private UserRepository userRepository;
 
-    public AuthService() {
-        // Default constructor for backward compatibility
+    private UserService userService;
+
+    public AuthService(UserService userService) {
+        this.userService = userService;
     }
 
-    public AuthService(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    /** For backward compatibility (no repo/service injected) */
+    public AuthService() {}
+
+    public void setUserService(UserService userService) {
+        this.userService = userService;
     }
 
-    public void setUserRepository(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
-
+    /**
+     * @return the authenticated User, or null if credentials fail
+     */
     public User authenticate(String username, String password) {
-        if (userRepository == null) {
+        if (userService == null) {
             return "admin".equals(username) && "password".equals(password)
                     ? createDummyAdminUser()
                     : null;
         }
 
-        User user = userRepository.findByUsername(username);
-        if (user != null && user.comparePassword(password)) {
-            return user;
+        User u = userService.findByUsername(username);
+        if (u != null && u.comparePassword(password)) {
+            return u;
         }
         return null;
     }
 
     public User createDummyAdminUser() {
-        // Create a dummy admin user for development
-        // This should be replaced with proper user creation
         return new Admin("admin-id", "Admin User");
     }
 }

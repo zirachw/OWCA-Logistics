@@ -11,10 +11,9 @@ public class Parcel implements Identifiable {
     private String id;
     private boolean status;
     private Dimension dimension;
-    private double weight; // dalam gram yh
+    private double weight;
     private String type;
 
-    // Default constructor buat JSON serialization/deserialization
     public Parcel() {
         this.id = "";
         this.status = UNREGISTERED;

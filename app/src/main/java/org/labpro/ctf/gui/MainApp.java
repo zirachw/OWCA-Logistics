@@ -20,7 +20,6 @@ public class MainApp extends Application {
     public void start(Stage primaryStage) throws Exception {
         AppState appState = AppState.getInstance();
 
-        // TODO: Benerin path-nya
         DataStoreAdapter<Shipment> shipmentAdapter =
                 DataStorageFactory.createAdapter(
                         "data/shipments.json", Shipment.class, StorageFormat.JSON);
@@ -30,26 +29,13 @@ public class MainApp extends Application {
                 DataStorageFactory.createAdapter(
                         "data/parcels.json", Parcel.class, StorageFormat.JSON);
 
-        // Initialize repositories
         appState.initializeRepositories(shipmentAdapter, userAdapter, parcelAdapter);
 
         DataGenerator.generateDummyData(
-                appState.getUserRepository(),
-                appState.getShipmentRepository(),
-                appState.getParcelRepository());
+                appState.getUserService(),
+                appState.getShipmentService(),
+                appState.getParcelService());
 
-        // INI BUAT SAVE DATA KE FILE
-        appState.getUserRepository().saveAllFromMap();
-        appState.getShipmentRepository().saveAllFromMap();
-        appState.getParcelRepository().saveAllFromMap();
-
-        // INI BUAT LOAD DATA DARI FILE (BIKIN ERROR)
-        appState.getUserRepository().loadAllAsMap();
-        appState.getParcelRepository().loadAllAsMap();
-        // System.out.println("Loaded parcel: " + appState.getParcelRepository().getAll());
-        // appState.getShipmentRepository().loadAllAsMap();
-
-        // Set up the UI
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
         Parent root = loader.load();

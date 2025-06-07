@@ -66,8 +66,6 @@ public abstract class AbstractRepository<T extends Identifiable> implements Repo
     @Override
     public void deleteById(String id) {
         assert id != null : "ID must not be null";
-
-        T removed = entityMap.remove(id);
-        assert removed != null : "Cannot delete: no entity with ID " + id + " found";
+        entityMap.remove(id);
     }
 }

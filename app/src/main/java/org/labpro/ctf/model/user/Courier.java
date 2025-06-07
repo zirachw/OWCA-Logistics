@@ -1,13 +1,39 @@
 package org.labpro.ctf.model.user;
 
-public class Courier extends User {
-    // TODO: add things related shipment and possibly notification later (subscription maybe)
+import com.fasterxml.jackson.annotation.JsonTypeName;
+import java.util.Objects;
 
+@JsonTypeName("COURIER")
+public class Courier extends User {
     public Courier() {
         super();
     }
 
+    public Courier(Courier other) {
+        super(other);
+    }
+
     public Courier(String id, String name) {
         super(id, name);
+    }
+
+    @Override
+    public String getUserType() {
+        return "COURIER";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+
+        Courier courier = (Courier) o;
+        return getId().equals(courier.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), getId());
     }
 }

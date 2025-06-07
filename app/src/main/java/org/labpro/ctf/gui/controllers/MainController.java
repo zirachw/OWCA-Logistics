@@ -15,8 +15,8 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.javafx.FontIcon;
 import org.labpro.ctf.gui.components.ClockWidget;
 import org.labpro.ctf.plugins.AppPlugin;
-import org.labpro.ctf.repository.PluginRepository;
-import org.labpro.ctf.repository.PluginRepositoryImplementation;
+import org.labpro.ctf.repository.plugin.PluginRepository;
+import org.labpro.ctf.repository.plugin.PluginRepositoryImplementation;
 
 public class MainController {
     @FXML private VBox sidebar;
