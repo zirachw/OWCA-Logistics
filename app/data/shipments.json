@@ -53,7 +53,16 @@
     "recipientName" : "Int Recipient 1",
     "recipientPhoneNumber" : "789-123-4000",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourier" : {
+    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
+    "name" : "Heinz Doofenshmirtz",
+    "username" : "doof",
+    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
+    "gender" : "MALE",
+    "profilePicturePath" : "profiles/doof.png",
+    "birthDate" : [ 1975, 6, 10 ],
+    "userType" : "COURIER"
+    },
     "customsInformation" : {
       "taxCode" : "CTF-TAX-94531",
       "taxDocumentPath" : "docs/customs/doc_1.pdf"
@@ -86,7 +95,16 @@
     "recipientName" : "Int Recipient 2",
     "recipientPhoneNumber" : "789-123-4001",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourier" : {
+    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
+    "name" : "Heinz Doofenshmirtz",
+    "username" : "doof",
+    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
+    "gender" : "MALE",
+    "profilePicturePath" : "profiles/doof.png",
+    "birthDate" : [ 1975, 6, 10 ],
+    "userType" : "COURIER"
+    },
     "customsInformation" : {
       "taxCode" : "CTF-TAX-98842",
       "taxDocumentPath" : "docs/customs/doc_2.pdf"
@@ -119,7 +137,16 @@
     "recipientName" : "Recipient 1",
     "recipientPhoneNumber" : "987-654-2000",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourier" : {
+    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
+    "name" : "Heinz Doofenshmirtz",
+    "username" : "doof",
+    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
+    "gender" : "MALE",
+    "profilePicturePath" : "profiles/doof.png",
+    "birthDate" : [ 1975, 6, 10 ],
+    "userType" : "COURIER"
+    },
     "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc", "139b67c9-490a-4dca-900f-ed1682938372" ],
     "shipmentType" : "DOMESTIC"
   },
@@ -148,7 +175,16 @@
     "recipientName" : "Recipient 2",
     "recipientPhoneNumber" : "987-654-2001",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourier" : {
+    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
+    "name" : "Heinz Doofenshmirtz",
+    "username" : "doof",
+    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
+    "gender" : "MALE",
+    "profilePicturePath" : "profiles/doof.png",
+    "birthDate" : [ 1975, 6, 10 ],
+    "userType" : "COURIER"
+    },
     "parcelID" : [ "d68dcba6-2ded-4032-b3fa-9412d3f3ef4b", "6838af86-3d77-4d7f-b54e-80e639235423" ],
     "shipmentType" : "DOMESTIC"
   },
@@ -177,7 +213,16 @@
     "recipientName" : "Int Recipient 3",
     "recipientPhoneNumber" : "789-123-4002",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourier" : {
+    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
+    "name" : "Heinz Doofenshmirtz",
+    "username" : "doof",
+    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
+    "gender" : "MALE",
+    "profilePicturePath" : "profiles/doof.png",
+    "birthDate" : [ 1975, 6, 10 ],
+    "userType" : "COURIER"
+    },
     "customsInformation" : {
       "taxCode" : "CTF-TAX-56887",
       "taxDocumentPath" : "docs/customs/doc_3.pdf"
@@ -210,7 +255,16 @@
     "recipientName" : "Recipient 3",
     "recipientPhoneNumber" : "987-654-2002",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourier" : {
+    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
+    "name" : "Heinz Doofenshmirtz",
+    "username" : "doof",
+    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
+    "gender" : "MALE",
+    "profilePicturePath" : "profiles/doof.png",
+    "birthDate" : [ 1975, 6, 10 ],
+    "userType" : "COURIER"
+    },
     "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc" ],
     "shipmentType" : "DOMESTIC"
   },
@@ -239,7 +293,16 @@
     "recipientName" : "Recipient 4",
     "recipientPhoneNumber" : "987-654-2003",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourier" : {
+    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
+    "name" : "Heinz Doofenshmirtz",
+    "username" : "doof",
+    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
+    "gender" : "MALE",
+    "profilePicturePath" : "profiles/doof.png",
+    "birthDate" : [ 1975, 6, 10 ],
+    "userType" : "COURIER"
+    },
     "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc", "df49e63c-28c0-4843-a8de-2b1cc7d83f9f" ],
     "shipmentType" : "DOMESTIC"
   }
