@@ -36,8 +36,8 @@ class ParcelServiceTest {
         var shipmentRepo = new ShipmentRepository(shipmentAdapter, parcelRepo);
         shipmentRepo.setParcelRepository(parcelRepo);
 
-        parcelService = new ParcelService(parcelRepo, shipmentRepo);
         shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
+        parcelService = new ParcelService(parcelRepo, shipmentService);
     }
 
     // Helper to create a minimal shipment

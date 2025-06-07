@@ -7,7 +7,6 @@ import java.util.Optional;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.repository.ParcelRepository;
-import org.labpro.ctf.repository.ShipmentRepository;
 
 /**
  * Business logic around Parcels.
@@ -18,11 +17,11 @@ import org.labpro.ctf.repository.ShipmentRepository;
 public class ParcelService {
 
     private final ParcelRepository parcelRepo;
-    private final ShipmentRepository shipmentRepo;
+    private final ShipmentService shipmentService;
 
-    public ParcelService(ParcelRepository parcelRepo, ShipmentRepository shipmentRepo) {
+    public ParcelService(ParcelRepository parcelRepo, ShipmentService shipmentService) {
         this.parcelRepo = parcelRepo;
-        this.shipmentRepo = shipmentRepo;
+        this.shipmentService = shipmentService;
     }
 
     /**
@@ -78,12 +77,11 @@ public class ParcelService {
 
         // Load current data
         parcelRepo.loadAllAsMap();
-        shipmentRepo.loadAllAsMap();
 
         String parcelId = updatedParcel.getId();
 
         // Enforce “lock once assigned to a courier”
-        for (Shipment s : shipmentRepo.getAll().values()) {
+        for (Shipment s : shipmentService.getAllShipmentsAsMap().values()) {
             if (s.getParcels().containsKey(parcelId) && s.getId() != null) {
                 throw new IllegalStateException(
                         "Cannot update parcel "
@@ -105,7 +103,16 @@ public class ParcelService {
         if (parcelId == null) {
             throw new IllegalArgumentException("parcelId must not be null");
         }
+
         parcelRepo.loadAllAsMap();
+
+        Optional<Shipment> containingShipment = findShipmentForParcel(parcelId);
+        if (containingShipment.isPresent()) {
+            Shipment shipment = containingShipment.get();
+            shipment.removeParcel(parcelId);
+            shipmentService.updateShipment(shipment);
+        }
+
         parcelRepo.deleteById(parcelId);
         parcelRepo.saveAllFromMap();
     }
@@ -120,8 +127,9 @@ public class ParcelService {
         if (parcelId == null) {
             throw new IllegalArgumentException("parcelId must not be null");
         }
-        shipmentRepo.loadAllAsMap();
-        for (Shipment s : shipmentRepo.getAll().values()) {
+
+        // Use shipmentService instead of shipmentRepo
+        for (Shipment s : shipmentService.getAllShipmentsAsMap().values()) {
             if (s.getParcels().containsKey(parcelId)) {
                 return Optional.of(s);
             }

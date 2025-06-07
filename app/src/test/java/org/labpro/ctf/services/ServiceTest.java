@@ -65,9 +65,9 @@ class ServiceTest {
 
         userService = new UserService(userRepo);
         authService = new AuthService(userService);
-        parcelService = new ParcelService(parcelRepo, shipmentRepo);
         shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
-        courierService = new CourierService(userRepo, shipmentRepo);
+        parcelService = new ParcelService(parcelRepo, shipmentService);
+        courierService = new CourierService(userRepo, shipmentService);
 
         // initialize empty stores
         userRepo.loadAllAsMap();
@@ -279,10 +279,12 @@ class ServiceTest {
         // delete courier
         shipmentService.createShipment(s);
         courierService.deleteCourier(c.getId());
-        // shipment should be FAILED and courierId cleared
+        // shipment should be FAILED but courier reference remains
         Shipment s2 = shipmentService.getShipmentById(s.getId());
         assertEquals(ShipmentStatus.FAILED, s2.getStatus());
-        assertNull(s2.getAssignedCourier());
+        // Courier object should still be present
+        assertNotNull(s2.getAssignedCourier());
+        assertEquals(c.getId(), s2.getAssignedCourier().getId());
         assertEquals("C1", s2.getAssignedCourierName());
     }
 

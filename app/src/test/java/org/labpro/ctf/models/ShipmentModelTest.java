@@ -75,7 +75,7 @@ class ShipmentModelTest {
         DomesticShipment ds = new DomesticShipment();
         Courier c = makeCourier("c1", "Courier One");
         ds.setAssignedCourier(c);
-        assertSame(c, ds.getAssignedCourier());
+        assertEquals(c, ds.getAssignedCourier());
         assertEquals("Courier One", ds.getAssignedCourierName());
 
         // unassign should leave name intact

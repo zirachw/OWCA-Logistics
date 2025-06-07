@@ -7,7 +7,6 @@ import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.shipment.ShipmentStatus;
 import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.model.user.User;
-import org.labpro.ctf.repository.ShipmentRepository;
 import org.labpro.ctf.repository.UserRepository;
 
 /**
@@ -19,11 +18,11 @@ import org.labpro.ctf.repository.UserRepository;
 public class CourierService {
 
     private final UserRepository userRepo;
-    private final ShipmentRepository shipmentRepo;
+    private final ShipmentService shipmentService;
 
-    public CourierService(UserRepository userRepo, ShipmentRepository shipmentRepo) {
+    public CourierService(UserRepository userRepo, ShipmentService shipmentService) {
         this.userRepo = userRepo;
-        this.shipmentRepo = shipmentRepo;
+        this.shipmentService = shipmentService;
     }
 
     /** Fetch all users of type Courier */
@@ -75,6 +74,17 @@ public class CourierService {
         if (!userRepo.getAll().containsKey(courier.getId())) {
             throw new IllegalStateException("Cannot update: no user with ID=" + courier.getId());
         }
+
+        String courierId = courier.getId();
+
+        Map<String, Shipment> all = shipmentService.getAllShipmentsAsMap();
+        for (Shipment s : all.values()) {
+            if (courierId.equals(s.getAssignedCourier().getId())) {
+                s.setAssignedCourier(courier);
+                shipmentService.updateShipment(s);
+            }
+        }
+
         userRepo.update(courier);
         userRepo.saveAllFromMap();
     }
@@ -90,40 +100,30 @@ public class CourierService {
 
         // 1) Load users + shipments
         userRepo.loadAllAsMap();
-        shipmentRepo.loadAllAsMap();
-
         // 2) Remove the courier/user record
         userRepo.deleteById(courierId);
+        userRepo.saveAllFromMap();
 
         // 3) Find and update “in-flight” shipments
-        Map<String, Shipment> all = shipmentRepo.getAll();
+        Map<String, Shipment> all = shipmentService.getAllShipmentsAsMap();
         for (Shipment s : all.values()) {
             if (courierId.equals(s.getAssignedCourier().getId())
                     && s.getStatus() != ShipmentStatus.ARRIVED_AT_DESTINATION) {
-                s.setStatus(ShipmentStatus.FAILED);
-                shipmentRepo.update(s);
-                s.setAssignedCourier(null); // Clear the courier reference
+                shipmentService.failShipment(s.getId());
             }
         }
-
-        // 4) Persist changes
-        userRepo.saveAllFromMap();
-        shipmentRepo.saveAllFromMap();
     }
 
-    /** List all shipments currently assigned to this courier. */
     public List<Shipment> getShipmentsByCourier(String courierId) {
         if (courierId == null) {
             throw new IllegalArgumentException("courierId must not be null");
         }
-        shipmentRepo.loadAllAsMap();
-        return shipmentRepo.getAll().values().stream()
+
+        return shipmentService.getAllShipmentsAsList().stream()
                 .filter(
-                        s -> {
-                            // only include if there's an assignedCourier and its ID matches
-                            return s.getAssignedCourier() != null
-                                    && courierId.equals(s.getAssignedCourier().getId());
-                        })
+                        s ->
+                                s.getAssignedCourier() != null
+                                        && courierId.equals(s.getAssignedCourier().getId()))
                 .collect(Collectors.toList());
     }
 }

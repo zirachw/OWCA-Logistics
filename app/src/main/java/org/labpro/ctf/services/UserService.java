@@ -15,12 +15,13 @@ public class UserService {
         this.userRepo = userRepo;
     }
 
-    /** Load and return all Users. */
+    /** Load and return all users as list. */
     public List<User> getAllUsersAsList() {
         userRepo.loadAllAsMap();
         return new ArrayList<>(userRepo.getAll().values());
     }
 
+    /** Load and return all users as map. */
     public Map<String, User> getAllUsersAsMap() {
         userRepo.loadAllAsMap();
         return userRepo.getAll();

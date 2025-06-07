@@ -3,7 +3,7 @@ package org.labpro.ctf.repository;
 import org.labpro.ctf.datastore.DataStoreAdapter;
 import org.labpro.ctf.model.parcel.Parcel;
 
-/** Repository for managing Parcel entities. Note: Parcel model is not yet implemented. */
+/** Repository for managing Parcel entities. */
 public class ParcelRepository extends AbstractRepository<Parcel> {
 
     /**

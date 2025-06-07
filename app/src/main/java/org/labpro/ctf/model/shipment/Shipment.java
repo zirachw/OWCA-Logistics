@@ -214,7 +214,7 @@ public abstract class Shipment implements Identifiable {
     }
 
     public void setAssignedCourier(Courier assignedCourier) {
-        this.assignedCourier = assignedCourier;
+        this.assignedCourier = assignedCourier != null ? new Courier(assignedCourier) : null;
         if (assignedCourier != null) {
             this.assignedCourierName = assignedCourier.getName();
         }

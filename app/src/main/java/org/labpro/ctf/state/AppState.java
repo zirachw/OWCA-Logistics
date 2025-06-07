@@ -80,9 +80,9 @@ public class AppState {
 
         this.userService = new UserService(userRepo);
         this.authService = new AuthService(userService);
-        this.parcelService = new ParcelService(parcelRepo, shipmentRepo);
         this.shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
-        courierService = new CourierService(userRepo, shipmentRepo);
+        this.parcelService = new ParcelService(parcelRepo, shipmentService);
+        courierService = new CourierService(userRepo, shipmentService);
 
         this.userRepo.loadAllAsMap();
         this.parcelRepo.loadAllAsMap();

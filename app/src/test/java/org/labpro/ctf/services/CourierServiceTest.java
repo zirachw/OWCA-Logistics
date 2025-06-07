@@ -45,8 +45,8 @@ class CourierServiceTest {
         shipmentRepo.setParcelRepository(parcelRepo);
 
         userService = new UserService(userRepo);
-        courierService = new CourierService(userRepo, shipmentRepo);
         shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
+        courierService = new CourierService(userRepo, shipmentService);
 
         // load empty
         userRepo.loadAllAsMap();
@@ -166,12 +166,16 @@ class CourierServiceTest {
 
         Shipment after1 = shipmentService.getShipmentById(s1.getId());
         assertEquals(ShipmentStatus.FAILED, after1.getStatus());
-        assertNull(after1.getAssignedCourier());
+        // Courier object should still be present in shipment
+        assertNotNull(after1.getAssignedCourier());
+        assertEquals(c.getId(), after1.getAssignedCourier().getId());
         assertEquals("C5", after1.getAssignedCourierName());
 
         // arrived shipment unchanged
         Shipment after2 = shipmentService.getShipmentById(s2.getId());
         assertEquals(ShipmentStatus.ARRIVED_AT_DESTINATION, after2.getStatus());
+        assertNotNull(after2.getAssignedCourier());
+        assertEquals(c.getId(), after2.getAssignedCourier().getId());
         assertEquals("C5", after2.getAssignedCourierName());
     }
 

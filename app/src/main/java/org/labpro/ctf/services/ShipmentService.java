@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
+import org.labpro.ctf.model.shipment.ShipmentStatus;
 import org.labpro.ctf.repository.ParcelRepository;
 import org.labpro.ctf.repository.ShipmentRepository;
 
@@ -107,6 +108,26 @@ public class ShipmentService {
 
         // Persist both sides
         parcelRepo.saveAllFromMap();
+        shipmentRepo.saveAllFromMap();
+    }
+
+    public void failShipment(String shipmentId) {
+        if (shipmentId == null) {
+            return;
+        }
+
+        shipmentRepo.loadAllAsMap();
+        Shipment s = shipmentRepo.getById(shipmentId);
+        if (s == null) {
+            return;
+        }
+
+        if (s.getStatus() == ShipmentStatus.FAILED) {
+            return;
+        }
+
+        s.setStatus(ShipmentStatus.FAILED);
+        shipmentRepo.update(s);
         shipmentRepo.saveAllFromMap();
     }
 
