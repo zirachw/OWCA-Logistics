@@ -1,0 +1,231 @@
+package org.labpro.ctf.services;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import org.labpro.ctf.model.parcel.Parcel;
+import org.labpro.ctf.model.shipment.Shipment;
+import org.labpro.ctf.model.shipment.ShipmentStatus;
+import org.labpro.ctf.repository.ParcelRepository;
+import org.labpro.ctf.repository.ShipmentRepository;
+
+/** Business logic around Shipments and their Parcels. */
+public class ShipmentService {
+
+    private final ShipmentRepository shipmentRepo;
+    private final ParcelRepository parcelRepo;
+
+    public ShipmentService(ShipmentRepository shipmentRepo, ParcelRepository parcelRepo) {
+        this.shipmentRepo = shipmentRepo;
+        this.parcelRepo = parcelRepo;
+    }
+
+    /**
+     * @return all shipments in the system
+     */
+    public List<Shipment> getAllShipmentsAsList() {
+        shipmentRepo.loadAllAsMap();
+        return new ArrayList<>(shipmentRepo.getAll().values());
+    }
+
+    public Map<String, Shipment> getAllShipmentsAsMap() {
+        shipmentRepo.loadAllAsMap();
+        return shipmentRepo.getAll();
+    }
+
+    /**
+     * @param shipmentId the ID to look up
+     * @return the Shipment, or null if none found
+     */
+    public Shipment getShipmentById(String shipmentId) {
+        if (shipmentId == null) {
+            throw new IllegalArgumentException("shipmentId must not be null");
+        }
+        shipmentRepo.loadAllAsMap();
+        return shipmentRepo.getById(shipmentId);
+    }
+
+    /**
+     * Create a brand-new shipment.
+     *
+     * @param shipment must have non-null ID and not already exist
+     */
+    public void createShipment(Shipment shipment) {
+        if (shipment == null || shipment.getId() == null) {
+            throw new IllegalArgumentException("Shipment and its ID must not be null");
+        }
+        shipmentRepo.loadAllAsMap();
+        if (shipmentRepo.getAll().containsKey(shipment.getId())) {
+            throw new IllegalStateException(
+                    "Shipment with ID=" + shipment.getId() + " already exists");
+        }
+        shipmentRepo.save(shipment);
+        shipmentRepo.saveAllFromMap();
+    }
+
+    /** Update an existing shipment’s details. */
+    public void updateShipment(Shipment shipment) {
+        if (shipment == null || shipment.getId() == null) {
+            throw new IllegalArgumentException("Shipment and its ID must not be null");
+        }
+        shipmentRepo.loadAllAsMap();
+        if (!shipmentRepo.getAll().containsKey(shipment.getId())) {
+            throw new IllegalStateException(
+                    "Cannot update: no shipment with ID=" + shipment.getId());
+        }
+        shipmentRepo.update(shipment);
+        shipmentRepo.saveAllFromMap();
+    }
+
+    /** Delete a shipment – also “unregister” every parcel in it. */
+    public void deleteShipment(String shipmentId) {
+        if (shipmentId == null) {
+            throw new IllegalArgumentException("shipmentId must not be null");
+        }
+        shipmentRepo.loadAllAsMap();
+        parcelRepo.loadAllAsMap();
+
+        Shipment s = shipmentRepo.getById(shipmentId);
+        if (s == null) {
+            return;
+        }
+
+        for (Parcel p : s.getParcels().values()) {
+            p.setStatus(false);
+            parcelRepo.update(p);
+        }
+
+        shipmentRepo.deleteById(shipmentId);
+
+        parcelRepo.saveAllFromMap();
+        shipmentRepo.saveAllFromMap();
+    }
+
+    public void failShipment(String shipmentId) {
+        if (shipmentId == null) {
+            return;
+        }
+
+        shipmentRepo.loadAllAsMap();
+        Shipment s = shipmentRepo.getById(shipmentId);
+        if (s == null) {
+            return;
+        }
+
+        if (s.getStatus() == ShipmentStatus.FAILED) {
+            return;
+        }
+
+        s.setStatus(ShipmentStatus.FAILED);
+        shipmentRepo.update(s);
+        shipmentRepo.saveAllFromMap();
+    }
+
+    /**
+     * Add an existing parcel into an existing shipment. This also marks the parcel as “registered”
+     * (status=true).
+     */
+    public void addParcelToShipment(String shipmentId, String parcelId) {
+        if (shipmentId == null || parcelId == null) {
+            throw new IllegalArgumentException("IDs must not be null");
+        }
+        shipmentRepo.loadAllAsMap();
+        parcelRepo.loadAllAsMap();
+
+        Shipment s = shipmentRepo.getById(shipmentId);
+        Parcel p = parcelRepo.getById(parcelId);
+        if (s == null) {
+            throw new IllegalArgumentException("Shipment not found: " + shipmentId);
+        }
+        if (p == null) {
+            throw new IllegalArgumentException("Parcel not found: " + parcelId);
+        }
+
+        s.addParcel(p);
+        p.setStatus(true);
+
+        shipmentRepo.update(s);
+        parcelRepo.update(p);
+
+        parcelRepo.saveAllFromMap();
+        shipmentRepo.saveAllFromMap();
+    }
+
+    /**
+     * Remove a parcel from a shipment. This also marks the parcel as “unregistered” (status=false).
+     *
+     * @return true if removal succeeded, false otherwise
+     */
+    public boolean removeParcelFromShipment(String shipmentId, String parcelId) {
+        if (shipmentId == null || parcelId == null) {
+            throw new IllegalArgumentException("IDs must not be null");
+        }
+        shipmentRepo.loadAllAsMap();
+        parcelRepo.loadAllAsMap();
+
+        Shipment s = shipmentRepo.getById(shipmentId);
+        Parcel p = parcelRepo.getById(parcelId);
+        if (s == null || p == null) {
+            return false;
+        }
+
+        boolean contained = s.getParcels().containsKey(parcelId);
+        if (contained) {
+            s.removeParcel(parcelId);
+            p.setStatus(false);
+
+            shipmentRepo.update(s);
+            parcelRepo.update(p);
+
+            parcelRepo.saveAllFromMap();
+            shipmentRepo.saveAllFromMap();
+        }
+        return contained;
+    }
+
+    /** Retrieve all parcels associated with a shipment. */
+    public List<Parcel> getParcelsForShipment(String shipmentId) {
+        if (shipmentId == null) {
+            throw new IllegalArgumentException("shipmentId must not be null");
+        }
+        shipmentRepo.loadAllAsMap();
+        Shipment s = shipmentRepo.getById(shipmentId);
+        if (s == null) {
+            return new ArrayList<>();
+        }
+        return new ArrayList<>(s.getParcels().values());
+    }
+
+    /** Find a shipment by its tracking number. */
+    public Shipment findByTrackingNumber(String trackingNumber) {
+        if (trackingNumber == null) {
+            throw new IllegalArgumentException("trackingNumber must not be null");
+        }
+        shipmentRepo.loadAllAsMap();
+        for (Shipment s : shipmentRepo.getAll().values()) {
+            if (trackingNumber.equals(s.getTrackingNumber())) {
+                return s;
+            }
+        }
+        return null;
+    }
+
+    /** Calculate the total weight of all parcels in a shipment. */
+    public double calculateTotalWeight(String shipmentId) {
+        if (shipmentId == null) {
+            throw new IllegalArgumentException("shipmentId must not be null");
+        }
+        shipmentRepo.loadAllAsMap();
+        Shipment s = shipmentRepo.getById(shipmentId);
+        if (s == null) {
+            return 0.0;
+        }
+        double total = 0.0;
+        Collection<Parcel> parcels = s.getParcels().values();
+        for (Parcel p : parcels) {
+            total += p.getWeight();
+        }
+        return total;
+    }
+}

@@ -1,230 +1,246 @@
 {
-  "76c107cb-7ed9-4adb-aafa-1b1bcfe28ae3" : [ "org.labpro.ctf.model.shipment.InternationalShipment", {
-    "id" : "76c107cb-7ed9-4adb-aafa-1b1bcfe28ae3",
-    "trackingNumber" : "INT24317",
-    "sourceAddress" : {
-      "streetAddress" : "456 Elm Ave",
-      "city" : "Danville",
-      "state" : "GA",
-      "postalCode" : "60595",
-      "country" : "United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "135 Spruce Ct",
-      "city" : "Germany",
-      "state" : "OH",
-      "postalCode" : "66711",
-      "country" : "United States"
-    },
-    "status" : "WAITING_COURIER",
-    "createdDate" : 1749243448736,
-    "updatedDate" : 1751317048736,
-    "senderName" : "Int Sender 1",
-    "senderPhoneNumber" : "123-789-3000",
-    "recipientName" : "Int Recipient 1",
-    "recipientPhoneNumber" : "789-123-4000",
-    "logStatusList" : [ "java.util.ArrayList", [ ] ],
-    "customsInformation" : {
-      "taxCode" : "CTF-TAX-28210",
-      "taxDocumentPath" : "docs/customs/doc_1.pdf"
-    },
-    "parcelID" : [ "e55b8854-cf3c-40ac-bc0c-5c52f9e68192", "43a18198-0c4c-415b-bbc4-2df7956e86e8", "9d02379a-5d48-4338-9d03-c9aa7f1d970c" ]
-  } ],
-  "3383de90-35af-4bbf-bae6-96d64999b7a2" : [ "org.labpro.ctf.model.shipment.DomesticShipment", {
-    "id" : "3383de90-35af-4bbf-bae6-96d64999b7a2",
-    "trackingNumber" : "DOM98386",
+  "821faec3-de73-40b9-8b54-817bdd971e3d" : {
+    "id" : "821faec3-de73-40b9-8b54-817bdd971e3d",
+    "trackingNumber" : "DOM04618",
     "sourceAddress" : {
       "streetAddress" : "123 Main St",
       "city" : "Danville",
-      "state" : "NY",
-      "postalCode" : "75405",
+      "state" : "TX",
+      "postalCode" : "36473",
       "country" : "United States"
     },
     "destinationAddress" : {
       "streetAddress" : "321 Pine Blvd",
       "city" : "Tri-State Area",
-      "state" : "FL",
-      "postalCode" : "47321",
+      "state" : "CA",
+      "postalCode" : "60975",
       "country" : "United States"
     },
-    "status" : "SHIPPED",
-    "createdDate" : 1749243448731,
-    "updatedDate" : 1750021048731,
+    "status" : "WAITING_CONFIRMATION",
+    "createdDate" : 1749280441015,
+    "updatedDate" : 1749885241015,
     "senderName" : "Sender 5",
     "senderPhoneNumber" : "123-456-1004",
     "recipientName" : "Recipient 5",
     "recipientPhoneNumber" : "987-654-2004",
-    "logStatusList" : [ "java.util.ArrayList", [ ] ],
-    "parcelID" : [ "e55b8854-cf3c-40ac-bc0c-5c52f9e68192" ]
-  } ],
-  "42961735-2ec4-45a6-9a55-0410c7425526" : [ "org.labpro.ctf.model.shipment.DomesticShipment", {
-    "id" : "42961735-2ec4-45a6-9a55-0410c7425526",
-    "trackingNumber" : "DOM20151",
+    "logStatusList" : [ ],
+    "assignedCourier" : null,
+    "parcelID" : [ "df49e63c-28c0-4843-a8de-2b1cc7d83f9f", "139b67c9-490a-4dca-900f-ed1682938372" ],
+    "shipmentType" : "DOMESTIC"
+  },
+  "f1428fdf-5cee-40b7-b545-d9dc55a73a8f" : {
+    "id" : "f1428fdf-5cee-40b7-b545-d9dc55a73a8f",
+    "trackingNumber" : "INT69568",
     "sourceAddress" : {
-      "streetAddress" : "246 Birch Way",
+      "streetAddress" : "789 Oak Rd",
       "city" : "Danville",
       "state" : "GA",
-      "postalCode" : "30440",
+      "postalCode" : "63479",
       "country" : "United States"
     },
     "destinationAddress" : {
-      "streetAddress" : "789 Oak Rd",
-      "city" : "Tri-State Area",
-      "state" : "NY",
-      "postalCode" : "86802",
+      "streetAddress" : "123 Main St",
+      "city" : "Mexico",
+      "state" : "OH",
+      "postalCode" : "91380",
       "country" : "United States"
     },
     "status" : "WAITING_CONFIRMATION",
-    "createdDate" : 1749243448730,
-    "updatedDate" : 1749675448730,
-    "senderName" : "Sender 4",
-    "senderPhoneNumber" : "123-456-1003",
-    "recipientName" : "Recipient 4",
-    "recipientPhoneNumber" : "987-654-2003",
-    "logStatusList" : [ "java.util.ArrayList", [ ] ],
-    "parcelID" : [ "35d51ad5-ec98-46f2-b0c7-34c1ed40651f", "3af35615-82c2-4a4a-a030-d0c5e372f33a" ]
-  } ],
-  "5a71b777-aa21-4dd7-974a-ae89f275e0ec" : [ "org.labpro.ctf.model.shipment.InternationalShipment", {
-    "id" : "5a71b777-aa21-4dd7-974a-ae89f275e0ec",
-    "trackingNumber" : "INT73501",
+    "createdDate" : 1749280441019,
+    "updatedDate" : 1750317241019,
+    "senderName" : "Int Sender 1",
+    "senderPhoneNumber" : "123-789-3000",
+    "recipientName" : "Int Recipient 1",
+    "recipientPhoneNumber" : "789-123-4000",
+    "logStatusList" : [ ],
+    "assignedCourier" : null,
+    "customsInformation" : {
+      "taxCode" : "CTF-TAX-94531",
+      "taxDocumentPath" : "docs/customs/doc_1.pdf"
+    },
+    "parcelID" : [ "3f9b49b2-61f5-4b70-aad9-8dce27ce9c72" ],
+    "shipmentType" : "INTERNATIONAL"
+  },
+  "dfbaa188-d46b-4b09-ac79-facb6a0a3682" : {
+    "id" : "dfbaa188-d46b-4b09-ac79-facb6a0a3682",
+    "trackingNumber" : "INT12457",
     "sourceAddress" : {
-      "streetAddress" : "789 Oak Rd",
+      "streetAddress" : "654 Maple Dr",
       "city" : "Danville",
-      "state" : "PA",
-      "postalCode" : "66148",
+      "state" : "CA",
+      "postalCode" : "75203",
       "country" : "United States"
     },
     "destinationAddress" : {
-      "streetAddress" : "987 Cedar Ln",
-      "city" : "Japan",
-      "state" : "FL",
-      "postalCode" : "26405",
+      "streetAddress" : "246 Birch Way",
+      "city" : "Germany",
+      "state" : "GA",
+      "postalCode" : "56254",
       "country" : "United States"
     },
-    "status" : "ARRIVED_AT_DESTINATION",
-    "createdDate" : 1749243448739,
-    "updatedDate" : 1749848248739,
+    "status" : "FAILED",
+    "createdDate" : 1749280441023,
+    "updatedDate" : 1749885241023,
     "senderName" : "Int Sender 2",
     "senderPhoneNumber" : "123-789-3001",
     "recipientName" : "Int Recipient 2",
     "recipientPhoneNumber" : "789-123-4001",
-    "logStatusList" : [ "java.util.ArrayList", [ ] ],
+    "logStatusList" : [ ],
+    "assignedCourier" : null,
     "customsInformation" : {
-      "taxCode" : "CTF-TAX-43727",
+      "taxCode" : "CTF-TAX-98842",
       "taxDocumentPath" : "docs/customs/doc_2.pdf"
     },
-    "parcelID" : [ "e55b8854-cf3c-40ac-bc0c-5c52f9e68192", "35d51ad5-ec98-46f2-b0c7-34c1ed40651f", "9d02379a-5d48-4338-9d03-c9aa7f1d970c" ]
-  } ],
-  "dd47791b-c641-4e44-9b3d-c1b14d14ca51" : [ "org.labpro.ctf.model.shipment.DomesticShipment", {
-    "id" : "dd47791b-c641-4e44-9b3d-c1b14d14ca51",
-    "trackingNumber" : "DOM26634",
+    "parcelID" : [ "139b67c9-490a-4dca-900f-ed1682938372", "6838af86-3d77-4d7f-b54e-80e639235423", "a8a00acc-c9da-4c71-bad7-5ca22b15ea38" ],
+    "shipmentType" : "INTERNATIONAL"
+  },
+  "04e8f315-d5d9-4ea4-acbc-1bd2405cc156" : {
+    "id" : "04e8f315-d5d9-4ea4-acbc-1bd2405cc156",
+    "trackingNumber" : "DOM48710",
+    "sourceAddress" : {
+      "streetAddress" : "987 Cedar Ln",
+      "city" : "Danville",
+      "state" : "GA",
+      "postalCode" : "58067",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "789 Oak Rd",
+      "city" : "Tri-State Area",
+      "state" : "GA",
+      "postalCode" : "18306",
+      "country" : "United States"
+    },
+    "status" : "WAITING_CONFIRMATION",
+    "createdDate" : 1749280441006,
+    "updatedDate" : 1750058041006,
+    "senderName" : "Sender 1",
+    "senderPhoneNumber" : "123-456-1000",
+    "recipientName" : "Recipient 1",
+    "recipientPhoneNumber" : "987-654-2000",
+    "logStatusList" : [ ],
+    "assignedCourier" : null,
+    "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc", "139b67c9-490a-4dca-900f-ed1682938372" ],
+    "shipmentType" : "DOMESTIC"
+  },
+  "b8c11336-8f18-4e72-a19b-71eda8340f72" : {
+    "id" : "b8c11336-8f18-4e72-a19b-71eda8340f72",
+    "trackingNumber" : "DOM70326",
     "sourceAddress" : {
       "streetAddress" : "456 Elm Ave",
       "city" : "Danville",
+      "state" : "FL",
+      "postalCode" : "33576",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "123 Main St",
+      "city" : "Tri-State Area",
+      "state" : "PA",
+      "postalCode" : "53166",
+      "country" : "United States"
+    },
+    "status" : "SHIPPED",
+    "createdDate" : 1749280441010,
+    "updatedDate" : 1749971641010,
+    "senderName" : "Sender 2",
+    "senderPhoneNumber" : "123-456-1001",
+    "recipientName" : "Recipient 2",
+    "recipientPhoneNumber" : "987-654-2001",
+    "logStatusList" : [ ],
+    "assignedCourier" : null,
+    "parcelID" : [ "d68dcba6-2ded-4032-b3fa-9412d3f3ef4b", "6838af86-3d77-4d7f-b54e-80e639235423" ],
+    "shipmentType" : "DOMESTIC"
+  },
+  "3e28eeae-9bb4-4b77-b903-10bca5599007" : {
+    "id" : "3e28eeae-9bb4-4b77-b903-10bca5599007",
+    "trackingNumber" : "INT02628",
+    "sourceAddress" : {
+      "streetAddress" : "135 Spruce Ct",
+      "city" : "Danville",
+      "state" : "PA",
+      "postalCode" : "82435",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "987 Cedar Ln",
+      "city" : "Australia",
       "state" : "TX",
-      "postalCode" : "95432",
+      "postalCode" : "53577",
+      "country" : "United States"
+    },
+    "status" : "ARRIVED_AT_DESTINATION",
+    "createdDate" : 1749280441025,
+    "updatedDate" : 1750662841025,
+    "senderName" : "Int Sender 3",
+    "senderPhoneNumber" : "123-789-3002",
+    "recipientName" : "Int Recipient 3",
+    "recipientPhoneNumber" : "789-123-4002",
+    "logStatusList" : [ ],
+    "assignedCourier" : null,
+    "customsInformation" : {
+      "taxCode" : "CTF-TAX-56887",
+      "taxDocumentPath" : "docs/customs/doc_3.pdf"
+    },
+    "parcelID" : [ "3f9b49b2-61f5-4b70-aad9-8dce27ce9c72", "4785ebfc-2dcf-446d-8476-6bcdd0da2edc", "df49e63c-28c0-4843-a8de-2b1cc7d83f9f" ],
+    "shipmentType" : "INTERNATIONAL"
+  },
+  "3c7b6e6b-d20f-4094-8bc0-d553c0d7c586" : {
+    "id" : "3c7b6e6b-d20f-4094-8bc0-d553c0d7c586",
+    "trackingNumber" : "DOM44563",
+    "sourceAddress" : {
+      "streetAddress" : "654 Maple Dr",
+      "city" : "Danville",
+      "state" : "PA",
+      "postalCode" : "06150",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "123 Main St",
+      "city" : "Tri-State Area",
+      "state" : "GA",
+      "postalCode" : "48161",
+      "country" : "United States"
+    },
+    "status" : "WAITING_CONFIRMATION",
+    "createdDate" : 1749280441011,
+    "updatedDate" : 1749798841011,
+    "senderName" : "Sender 3",
+    "senderPhoneNumber" : "123-456-1002",
+    "recipientName" : "Recipient 3",
+    "recipientPhoneNumber" : "987-654-2002",
+    "logStatusList" : [ ],
+    "assignedCourier" : null,
+    "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc" ],
+    "shipmentType" : "DOMESTIC"
+  },
+  "7a536453-1028-46c8-a069-77eef17d4646" : {
+    "id" : "7a536453-1028-46c8-a069-77eef17d4646",
+    "trackingNumber" : "DOM01134",
+    "sourceAddress" : {
+      "streetAddress" : "987 Cedar Ln",
+      "city" : "Danville",
+      "state" : "IL",
+      "postalCode" : "57838",
       "country" : "United States"
     },
     "destinationAddress" : {
       "streetAddress" : "246 Birch Way",
       "city" : "Tri-State Area",
-      "state" : "FL",
-      "postalCode" : "30128",
-      "country" : "United States"
-    },
-    "status" : "SHIPPED",
-    "createdDate" : 1749243448722,
-    "updatedDate" : 1749416248722,
-    "senderName" : "Sender 1",
-    "senderPhoneNumber" : "123-456-1000",
-    "recipientName" : "Recipient 1",
-    "recipientPhoneNumber" : "987-654-2000",
-    "logStatusList" : [ "java.util.ArrayList", [ ] ],
-    "parcelID" : [ "43a18198-0c4c-415b-bbc4-2df7956e86e8", "9d02379a-5d48-4338-9d03-c9aa7f1d970c" ]
-  } ],
-  "2cd66bc9-8f49-4f1f-be25-33bfb0d86592" : [ "org.labpro.ctf.model.shipment.InternationalShipment", {
-    "id" : "2cd66bc9-8f49-4f1f-be25-33bfb0d86592",
-    "trackingNumber" : "INT50619",
-    "sourceAddress" : {
-      "streetAddress" : "123 Main St",
-      "city" : "Danville",
-      "state" : "FL",
-      "postalCode" : "59884",
-      "country" : "United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "135 Spruce Ct",
-      "city" : "Japan",
-      "state" : "TX",
-      "postalCode" : "30014",
-      "country" : "United States"
-    },
-    "status" : "ARRIVED_AT_DESTINATION",
-    "createdDate" : 1749243448742,
-    "updatedDate" : 1751317048742,
-    "senderName" : "Int Sender 3",
-    "senderPhoneNumber" : "123-789-3002",
-    "recipientName" : "Int Recipient 3",
-    "recipientPhoneNumber" : "789-123-4002",
-    "logStatusList" : [ "java.util.ArrayList", [ ] ],
-    "customsInformation" : {
-      "taxCode" : "CTF-TAX-11207",
-      "taxDocumentPath" : "docs/customs/doc_3.pdf"
-    },
-    "parcelID" : [ "9d02379a-5d48-4338-9d03-c9aa7f1d970c", "3af35615-82c2-4a4a-a030-d0c5e372f33a", "e1a9f446-d486-4ddc-a719-5cb8bffef1e3" ]
-  } ],
-  "50247294-35a9-473a-8658-c004bb0428b6" : [ "org.labpro.ctf.model.shipment.DomesticShipment", {
-    "id" : "50247294-35a9-473a-8658-c004bb0428b6",
-    "trackingNumber" : "DOM78882",
-    "sourceAddress" : {
-      "streetAddress" : "456 Elm Ave",
-      "city" : "Danville",
-      "state" : "GA",
-      "postalCode" : "75077",
-      "country" : "United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "135 Spruce Ct",
-      "city" : "Tri-State Area",
-      "state" : "FL",
-      "postalCode" : "56337",
-      "country" : "United States"
-    },
-    "status" : "WAITING_CONFIRMATION",
-    "createdDate" : 1749243448728,
-    "updatedDate" : 1749589048728,
-    "senderName" : "Sender 3",
-    "senderPhoneNumber" : "123-456-1002",
-    "recipientName" : "Recipient 3",
-    "recipientPhoneNumber" : "987-654-2002",
-    "logStatusList" : [ "java.util.ArrayList", [ ] ],
-    "parcelID" : [ "43a18198-0c4c-415b-bbc4-2df7956e86e8", "9d02379a-5d48-4338-9d03-c9aa7f1d970c" ]
-  } ],
-  "6e8c0495-9310-4061-9f67-d57e8873cfc7" : [ "org.labpro.ctf.model.shipment.DomesticShipment", {
-    "id" : "6e8c0495-9310-4061-9f67-d57e8873cfc7",
-    "trackingNumber" : "DOM36956",
-    "sourceAddress" : {
-      "streetAddress" : "123 Main St",
-      "city" : "Danville",
-      "state" : "GA",
-      "postalCode" : "39470",
-      "country" : "United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "135 Spruce Ct",
-      "city" : "Tri-State Area",
       "state" : "NY",
-      "postalCode" : "43456",
+      "postalCode" : "56199",
       "country" : "United States"
     },
-    "status" : "WAITING_COURIER",
-    "createdDate" : 1749243448726,
-    "updatedDate" : 1749416248726,
-    "senderName" : "Sender 2",
-    "senderPhoneNumber" : "123-456-1001",
-    "recipientName" : "Recipient 2",
-    "recipientPhoneNumber" : "987-654-2001",
-    "logStatusList" : [ "java.util.ArrayList", [ ] ],
-    "parcelID" : [ "43a18198-0c4c-415b-bbc4-2df7956e86e8", "3af35615-82c2-4a4a-a030-d0c5e372f33a" ]
-  } ]
+    "status" : "FAILED",
+    "createdDate" : 1749280441013,
+    "updatedDate" : 1749885241013,
+    "senderName" : "Sender 4",
+    "senderPhoneNumber" : "123-456-1003",
+    "recipientName" : "Recipient 4",
+    "recipientPhoneNumber" : "987-654-2003",
+    "logStatusList" : [ ],
+    "assignedCourier" : null,
+    "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc", "df49e63c-28c0-4843-a8de-2b1cc7d83f9f" ],
+    "shipmentType" : "DOMESTIC"
+  }
 }

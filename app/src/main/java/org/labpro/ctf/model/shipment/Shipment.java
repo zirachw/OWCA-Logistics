@@ -3,23 +3,27 @@ package org.labpro.ctf.model.shipment;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.fasterxml.jackson.annotation.JsonTypeInfo.As;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.labpro.ctf.datastore.ParcelMapSerializer;
+import org.labpro.ctf.datastore.serializers.ParcelMapDeserializer;
+import org.labpro.ctf.datastore.serializers.ParcelMapSerializer;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.Identifiable;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.user.Courier;
 
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = As.PROPERTY, property = "type")
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "shipmentType")
 @JsonSubTypes({
-    @JsonSubTypes.Type(value = DomesticShipment.class, name = "Domestic"),
-    @JsonSubTypes.Type(value = InternationalShipment.class, name = "International")
+    @JsonSubTypes.Type(value = DomesticShipment.class, name = "DOMESTIC"),
+    @JsonSubTypes.Type(value = InternationalShipment.class, name = "INTERNATIONAL")
 })
 public abstract class Shipment implements Identifiable {
     private String id;
@@ -35,12 +39,15 @@ public abstract class Shipment implements Identifiable {
     private String recipientPhoneNumber;
 
     @JsonSerialize(using = ParcelMapSerializer.class)
+    @JsonDeserialize(using = ParcelMapDeserializer.class)
     @JsonProperty("parcelID")
-    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE, include = As.PROPERTY)
     private Map<String, Parcel> parcels;
 
     private List<LogStatus> logStatusList;
+
+    @JsonProperty("assignedCourier")
     private Courier assignedCourier;
+
     private String assignedCourierName;
 
     // Default constructor for deserialization
@@ -199,36 +206,21 @@ public abstract class Shipment implements Identifiable {
         return logStatusList;
     }
 
-    // Only for deserialization purpose
-    // @JsonProperty("parcelID")
-    // public void setParcelDs(List<String> parcelIDs) {
-    //     if (this.parcels == null) {
-    //         this.parcels = new HashMap<>();
-    //     }
-
-    //     this.parcels.clear();
-
-    //     if (parcelIDs != null) {
-    //         for (String id : parcelIDs) {
-    //             this.parcels.put(id, null);
-    //         }
-    //     }
-    // }
+    @JsonProperty("shipmentType")
+    public abstract String getShipmentType();
 
     public Courier getAssignedCourier() {
         return assignedCourier;
     }
 
     public void setAssignedCourier(Courier assignedCourier) {
-        try {
-            if (assignedCourier == null) {
-                throw new IllegalArgumentException("Assigned courier cannot be null");
-            }
-        } catch (IllegalArgumentException e) {
-            System.err.println(e.getMessage());
-            return;
+        this.assignedCourier = assignedCourier != null ? new Courier(assignedCourier) : null;
+        if (assignedCourier != null) {
+            this.assignedCourierName = assignedCourier.getName();
         }
-        this.assignedCourier = assignedCourier;
-        this.assignedCourierName = assignedCourier.getName();
+    }
+
+    public String getAssignedCourierName() {
+        return assignedCourierName;
     }
 }
