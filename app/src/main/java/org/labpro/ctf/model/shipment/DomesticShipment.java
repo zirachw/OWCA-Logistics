@@ -6,7 +6,7 @@ import java.util.Map;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.parcel.Parcel;
 
-@JsonTypeName("Domestic")
+@JsonTypeName("DOMESTIC")
 public class DomesticShipment extends Shipment {
 
     // Default constructor for deserialization
@@ -40,5 +40,10 @@ public class DomesticShipment extends Shipment {
                 senderPhoneNumber,
                 recipientName,
                 recipientPhoneNumber);
+    }
+
+    @Override
+    public String getShipmentType() {
+        return "DOMESTIC";
     }
 }

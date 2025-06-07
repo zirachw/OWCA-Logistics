@@ -1,38 +1,27 @@
 package org.labpro.ctf.datastore;
 
 import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.jsontype.TypeSerializer;
-import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import java.io.IOException;
 import java.util.Map;
 import org.labpro.ctf.model.parcel.Parcel;
 
-public class ParcelMapSerializer extends StdSerializer<Map<String, Parcel>> {
-
-    public ParcelMapSerializer() {
-        super((Class<Map<String, Parcel>>) (Class<?>) Map.class);
-    }
-
+public class ParcelMapSerializer extends JsonSerializer<Map<String, Parcel>> {
     @Override
     public void serialize(
-            Map<String, Parcel> parcelMap, JsonGenerator gen, SerializerProvider provider)
+            Map<String, Parcel> value, JsonGenerator gen, SerializerProvider serializers)
             throws IOException {
+        if (value == null) {
+            gen.writeNull();
+            return;
+        }
+
+        // Serialize as array of parcel IDs
         gen.writeStartArray();
-        for (String parcelID : parcelMap.keySet()) {
-            gen.writeString(parcelID);
+        for (String parcelId : value.keySet()) {
+            gen.writeString(parcelId);
         }
         gen.writeEndArray();
-    }
-
-    @Override
-    public void serializeWithType(
-            Map<String, Parcel> parcelMap,
-            JsonGenerator gen,
-            SerializerProvider provider,
-            TypeSerializer typeSer)
-            throws IOException {
-        // Just delegate to the regular serialize method for this custom serializer
-        serialize(parcelMap, gen, provider);
     }
 }

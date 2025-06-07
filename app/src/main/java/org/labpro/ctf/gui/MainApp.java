@@ -1,6 +1,7 @@
 package org.labpro.ctf.gui;
 
 import atlantafx.base.theme.PrimerDark;
+import java.util.Map;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -46,8 +47,7 @@ public class MainApp extends Application {
         // INI BUAT LOAD DATA DARI FILE (BIKIN ERROR)
         appState.getUserRepository().loadAllAsMap();
         appState.getParcelRepository().loadAllAsMap();
-        // System.out.println("Loaded parcel: " + appState.getParcelRepository().getAll());
-        // appState.getShipmentRepository().loadAllAsMap();
+        appState.getShipmentRepository().loadAllAsMap();
 
         // Set up the UI
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());

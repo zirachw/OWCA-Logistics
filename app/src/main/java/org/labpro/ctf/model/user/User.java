@@ -1,10 +1,18 @@
 package org.labpro.ctf.model.user;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import org.labpro.ctf.model.Identifiable;
 import org.labpro.ctf.utils.Hash;
 
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "userType")
+@JsonSubTypes({
+    @JsonSubTypes.Type(value = Admin.class, name = "ADMIN"),
+    @JsonSubTypes.Type(value = Courier.class, name = "COURIER"),
+})
 public class User implements Identifiable {
     private String id;
     private String name;
@@ -91,5 +99,11 @@ public class User implements Identifiable {
             return false;
         }
         return this.passwordHash.equals(Hash.encrypt(plainTextPassword));
+    }
+
+    // Pasti di-override oleh subclass dan cuma untuk serialization purposes
+    @JsonProperty("userType")
+    public String getUserType() {
+        return ""; // Default type for base User class
     }
 }

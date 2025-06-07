@@ -6,7 +6,7 @@ import java.util.Map;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.parcel.Parcel;
 
-@JsonTypeName("International")
+@JsonTypeName("INTERNATIONAL")
 public class InternationalShipment extends Shipment {
     private CustomsInformation customsInformation;
 
@@ -51,5 +51,10 @@ public class InternationalShipment extends Shipment {
 
     public void setCustomsInformation(CustomsInformation customsInformation) {
         this.customsInformation = customsInformation;
+    }
+
+    @Override
+    public String getShipmentType() {
+        return "INTERNATIONAL";
     }
 }
