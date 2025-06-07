@@ -1,20 +1,26 @@
 package org.labpro.ctf.model.shipment;
 
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import java.util.Date;
+import java.util.Map;
 import org.labpro.ctf.model.Address;
+import org.labpro.ctf.model.parcel.Parcel;
 
+@JsonTypeName("International")
 public class InternationalShipment extends Shipment {
     private CustomsInformation customsInformation;
+
+    // Default constructor for deserialization
+    public InternationalShipment() {
+        super();
+    }
 
     public InternationalShipment(
             String id,
             String trackingNumber,
             Address sourceAddress,
             Address destinationAddress,
-            double length,
-            double width,
-            double height,
-            double weight,
+            Map<String, Parcel> parcels,
             ShipmentStatus status,
             Date createdDate,
             Date updatedDate,
@@ -28,10 +34,7 @@ public class InternationalShipment extends Shipment {
                 trackingNumber,
                 sourceAddress,
                 destinationAddress,
-                length,
-                width,
-                height,
-                weight,
+                parcels,
                 status,
                 createdDate,
                 updatedDate,

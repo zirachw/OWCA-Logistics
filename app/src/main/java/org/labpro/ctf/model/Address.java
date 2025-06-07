@@ -1,5 +1,6 @@
 package org.labpro.ctf.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
@@ -24,6 +25,15 @@ public class Address {
     private String state;
     private String postalCode;
     private String country;
+
+    // Default constructor for JSON serialization/deserialization
+    public Address() {
+        this.streetAddress = "";
+        this.city = "";
+        this.state = "";
+        this.postalCode = "";
+        this.country = "";
+    }
 
     /**
      * Constructor for full address
@@ -248,6 +258,7 @@ public class Address {
      *
      * @return Complete address string, never null
      */
+    @JsonIgnore
     public String getFullAddress() {
         StringBuilder sb = new StringBuilder();
 

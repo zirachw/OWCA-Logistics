@@ -6,6 +6,8 @@ import java.io.File;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.AfterEach;
@@ -14,7 +16,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.labpro.ctf.datastore.DataStorageFactory;
 import org.labpro.ctf.datastore.DataStoreAdapter;
+import org.labpro.ctf.datastore.StorageFormat;
 import org.labpro.ctf.model.Address;
+import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.DomesticShipment;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.shipment.ShipmentStatus;
@@ -29,29 +33,43 @@ class RepositoryTest {
 
     private DataStoreAdapter<User> userAdapter;
     private DataStoreAdapter<Shipment> shipmentAdapter;
+    private DataStoreAdapter<Parcel> parcelAdapter;
     private UserRepository userRepository;
     private ShipmentRepository shipmentRepository;
+    private ParcelRepository parcelRepository;
 
     private String userFilePath;
     private String shipmentFilePath;
+    private String parcelFilePath;
 
     @BeforeEach
     void setUp() {
         // Create temporary file paths for testing
         userFilePath = tempDir.resolve("users_test.json").toString();
         shipmentFilePath = tempDir.resolve("shipments_test.json").toString();
+        parcelFilePath = tempDir.resolve("parcels_test.json").toString();
 
         // Create adapters
-        userAdapter = DataStorageFactory.createJsonAdapter(userFilePath, User.class);
-        shipmentAdapter = DataStorageFactory.createJsonAdapter(shipmentFilePath, Shipment.class);
+        userAdapter =
+                DataStorageFactory.createAdapter(userFilePath, User.class, StorageFormat.JSON);
+        parcelAdapter =
+                DataStorageFactory.createAdapter(parcelFilePath, Parcel.class, StorageFormat.JSON);
+        shipmentAdapter =
+                DataStorageFactory.createAdapter(
+                        shipmentFilePath, Shipment.class, StorageFormat.JSON);
 
         // Create repositories
         userRepository = new UserRepository(userAdapter);
-        shipmentRepository = new ShipmentRepository(shipmentAdapter);
+        parcelRepository = new ParcelRepository(parcelAdapter);
+        shipmentRepository = new ShipmentRepository(shipmentAdapter, parcelRepository);
+
+        // Set the parcel repository for shipment repository
+        shipmentRepository.setParcelRepository(parcelRepository);
 
         // Initialize repositories by loading data
         userRepository.loadAllAsMap();
         shipmentRepository.loadAllAsMap();
+        parcelRepository.loadAllAsMap();
     }
 
     @AfterEach
@@ -59,6 +77,7 @@ class RepositoryTest {
         // Delete test files
         new File(userFilePath).delete();
         new File(shipmentFilePath).delete();
+        new File(parcelFilePath).delete();
     }
 
     @Test
@@ -148,16 +167,16 @@ class RepositoryTest {
         Address sourceAddress = createTestAddress("Source Street", "Source City");
         Address destAddress = createTestAddress("Dest Street", "Dest City");
 
+        // Create empty map for parcels
+        Map<String, Parcel> parcels = new HashMap<>();
+
         DomesticShipment shipment =
                 new DomesticShipment(
                         generateId(),
                         "TRACK123",
                         sourceAddress,
                         destAddress,
-                        10.0,
-                        15.0,
-                        20.0,
-                        2.5,
+                        parcels,
                         ShipmentStatus.PROCESSING,
                         new Date(),
                         new Date(),
@@ -176,7 +195,7 @@ class RepositoryTest {
         assertEquals("John Sender", retrieved.getSenderName());
         assertEquals("Jane Recipient", retrieved.getRecipientName());
         assertEquals(ShipmentStatus.PROCESSING, retrieved.getStatus());
-        assertEquals(2.5, retrieved.getWeightKg());
+        assertTrue(retrieved.getParcels().isEmpty());
     }
 
     @Test
@@ -185,16 +204,15 @@ class RepositoryTest {
         Address address1 = createTestAddress("Address 1", "City 1");
         Address address2 = createTestAddress("Address 2", "City 2");
 
+        Map<String, Parcel> parcels = new HashMap<>();
+
         DomesticShipment shipment1 =
                 new DomesticShipment(
                         generateId(),
                         "ABC123",
                         address1,
                         address2,
-                        10.0,
-                        15.0,
-                        20.0,
-                        2.5,
+                        parcels,
                         ShipmentStatus.PROCESSING,
                         new Date(),
                         new Date(),
@@ -209,10 +227,7 @@ class RepositoryTest {
                         "XYZ789",
                         address1,
                         address2,
-                        5.0,
-                        10.0,
-                        15.0,
-                        1.5,
+                        parcels,
                         ShipmentStatus.SHIPPED,
                         new Date(),
                         new Date(),
@@ -235,6 +250,53 @@ class RepositoryTest {
 
         Shipment notFound = shipmentRepository.findByTrackingNumber("NONEXISTENT");
         assertNull(notFound);
+    }
+
+    @Test
+    void testAddParcelToShipment() {
+        // Create a test parcel
+        Parcel parcel = new Parcel(generateId(), true, 10.0, 20.0, 30.0, 500, "Box");
+        parcelRepository.save(parcel);
+
+        // Create a test shipment
+        Address sourceAddress = createTestAddress("Source Street", "Source City");
+        Address destAddress = createTestAddress("Dest Street", "Dest City");
+
+        Map<String, Parcel> parcels = new HashMap<>();
+
+        DomesticShipment shipment =
+                new DomesticShipment(
+                        generateId(),
+                        "TRACK456",
+                        sourceAddress,
+                        destAddress,
+                        parcels,
+                        ShipmentStatus.PROCESSING,
+                        new Date(),
+                        new Date(),
+                        "Test Sender",
+                        "123456789",
+                        "Test Recipient",
+                        "987654321");
+
+        shipmentRepository.save(shipment);
+
+        // Add the parcel to the shipment
+        Shipment shipment1 = shipmentRepository.getById(shipment.getId());
+        shipment1.addParcel(parcel);
+        shipmentRepository.update(shipment1);
+
+        // Verify the parcel was added
+        Shipment updatedShipment = shipmentRepository.getById(shipment.getId());
+        assertNotNull(updatedShipment);
+        assertEquals(1, updatedShipment.getParcels().size());
+        assertTrue(updatedShipment.getParcels().containsKey(parcel.getId()));
+        assertEquals(parcel, updatedShipment.getParcel(parcel.getId()));
+
+        // Verify we can retrieve the parcels for the shipment
+        List<Parcel> shipmentParcels = shipmentRepository.getParcelsForShipment(shipment.getId());
+        assertEquals(1, shipmentParcels.size());
+        assertEquals(parcel.getId(), shipmentParcels.get(0).getId());
     }
 
     @Test

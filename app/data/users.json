@@ -1,1 +1,38 @@
-{}
+{
+  "823382f5-d211-4095-96cc-26f3de57a32f" : {
+    "id" : "823382f5-d211-4095-96cc-26f3de57a32f",
+    "name" : "Perry Platypus",
+    "username" : "perry",
+    "passwordHash" : "c6a4b2560aa1e542b9c2f3859f2c3ee9",
+    "gender" : "MALE",
+    "profilePicturePath" : "profiles/perry.png",
+    "birthDate" : [ 2000, 3, 15 ]
+  },
+  "d4ba26a3-cf11-4be6-a530-06e910538228" : {
+    "id" : "d4ba26a3-cf11-4be6-a530-06e910538228",
+    "name" : "Major Monogram",
+    "username" : "monogram",
+    "passwordHash" : "7966b3ef4d4ee6a91f1cd816f42e0eeb",
+    "gender" : "MALE",
+    "profilePicturePath" : "profiles/monogram.png",
+    "birthDate" : [ 1970, 8, 22 ]
+  },
+  "ea8de175-0437-45a4-b1e8-bda127a510ff" : {
+    "id" : "ea8de175-0437-45a4-b1e8-bda127a510ff",
+    "name" : "Candace Flynn",
+    "username" : "candace",
+    "passwordHash" : "31bef6adbf57f3809dc844878db5b88d",
+    "gender" : "FEMALE",
+    "profilePicturePath" : "profiles/candace.png",
+    "birthDate" : [ 1995, 7, 11 ]
+  },
+  "802941d9-565f-4f1d-b8a9-b302a4343942" : {
+    "id" : "802941d9-565f-4f1d-b8a9-b302a4343942",
+    "name" : "Heinz Doofenshmirtz",
+    "username" : "doof",
+    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
+    "gender" : "MALE",
+    "profilePicturePath" : "profiles/doof.png",
+    "birthDate" : [ 1975, 6, 10 ]
+  }
+}

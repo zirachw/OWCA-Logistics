@@ -1,1 +1,230 @@
-{}
+{
+  "76c107cb-7ed9-4adb-aafa-1b1bcfe28ae3" : [ "org.labpro.ctf.model.shipment.InternationalShipment", {
+    "id" : "76c107cb-7ed9-4adb-aafa-1b1bcfe28ae3",
+    "trackingNumber" : "INT24317",
+    "sourceAddress" : {
+      "streetAddress" : "456 Elm Ave",
+      "city" : "Danville",
+      "state" : "GA",
+      "postalCode" : "60595",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "135 Spruce Ct",
+      "city" : "Germany",
+      "state" : "OH",
+      "postalCode" : "66711",
+      "country" : "United States"
+    },
+    "status" : "WAITING_COURIER",
+    "createdDate" : 1749243448736,
+    "updatedDate" : 1751317048736,
+    "senderName" : "Int Sender 1",
+    "senderPhoneNumber" : "123-789-3000",
+    "recipientName" : "Int Recipient 1",
+    "recipientPhoneNumber" : "789-123-4000",
+    "logStatusList" : [ "java.util.ArrayList", [ ] ],
+    "customsInformation" : {
+      "taxCode" : "CTF-TAX-28210",
+      "taxDocumentPath" : "docs/customs/doc_1.pdf"
+    },
+    "parcelID" : [ "e55b8854-cf3c-40ac-bc0c-5c52f9e68192", "43a18198-0c4c-415b-bbc4-2df7956e86e8", "9d02379a-5d48-4338-9d03-c9aa7f1d970c" ]
+  } ],
+  "3383de90-35af-4bbf-bae6-96d64999b7a2" : [ "org.labpro.ctf.model.shipment.DomesticShipment", {
+    "id" : "3383de90-35af-4bbf-bae6-96d64999b7a2",
+    "trackingNumber" : "DOM98386",
+    "sourceAddress" : {
+      "streetAddress" : "123 Main St",
+      "city" : "Danville",
+      "state" : "NY",
+      "postalCode" : "75405",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "321 Pine Blvd",
+      "city" : "Tri-State Area",
+      "state" : "FL",
+      "postalCode" : "47321",
+      "country" : "United States"
+    },
+    "status" : "SHIPPED",
+    "createdDate" : 1749243448731,
+    "updatedDate" : 1750021048731,
+    "senderName" : "Sender 5",
+    "senderPhoneNumber" : "123-456-1004",
+    "recipientName" : "Recipient 5",
+    "recipientPhoneNumber" : "987-654-2004",
+    "logStatusList" : [ "java.util.ArrayList", [ ] ],
+    "parcelID" : [ "e55b8854-cf3c-40ac-bc0c-5c52f9e68192" ]
+  } ],
+  "42961735-2ec4-45a6-9a55-0410c7425526" : [ "org.labpro.ctf.model.shipment.DomesticShipment", {
+    "id" : "42961735-2ec4-45a6-9a55-0410c7425526",
+    "trackingNumber" : "DOM20151",
+    "sourceAddress" : {
+      "streetAddress" : "246 Birch Way",
+      "city" : "Danville",
+      "state" : "GA",
+      "postalCode" : "30440",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "789 Oak Rd",
+      "city" : "Tri-State Area",
+      "state" : "NY",
+      "postalCode" : "86802",
+      "country" : "United States"
+    },
+    "status" : "WAITING_CONFIRMATION",
+    "createdDate" : 1749243448730,
+    "updatedDate" : 1749675448730,
+    "senderName" : "Sender 4",
+    "senderPhoneNumber" : "123-456-1003",
+    "recipientName" : "Recipient 4",
+    "recipientPhoneNumber" : "987-654-2003",
+    "logStatusList" : [ "java.util.ArrayList", [ ] ],
+    "parcelID" : [ "35d51ad5-ec98-46f2-b0c7-34c1ed40651f", "3af35615-82c2-4a4a-a030-d0c5e372f33a" ]
+  } ],
+  "5a71b777-aa21-4dd7-974a-ae89f275e0ec" : [ "org.labpro.ctf.model.shipment.InternationalShipment", {
+    "id" : "5a71b777-aa21-4dd7-974a-ae89f275e0ec",
+    "trackingNumber" : "INT73501",
+    "sourceAddress" : {
+      "streetAddress" : "789 Oak Rd",
+      "city" : "Danville",
+      "state" : "PA",
+      "postalCode" : "66148",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "987 Cedar Ln",
+      "city" : "Japan",
+      "state" : "FL",
+      "postalCode" : "26405",
+      "country" : "United States"
+    },
+    "status" : "ARRIVED_AT_DESTINATION",
+    "createdDate" : 1749243448739,
+    "updatedDate" : 1749848248739,
+    "senderName" : "Int Sender 2",
+    "senderPhoneNumber" : "123-789-3001",
+    "recipientName" : "Int Recipient 2",
+    "recipientPhoneNumber" : "789-123-4001",
+    "logStatusList" : [ "java.util.ArrayList", [ ] ],
+    "customsInformation" : {
+      "taxCode" : "CTF-TAX-43727",
+      "taxDocumentPath" : "docs/customs/doc_2.pdf"
+    },
+    "parcelID" : [ "e55b8854-cf3c-40ac-bc0c-5c52f9e68192", "35d51ad5-ec98-46f2-b0c7-34c1ed40651f", "9d02379a-5d48-4338-9d03-c9aa7f1d970c" ]
+  } ],
+  "dd47791b-c641-4e44-9b3d-c1b14d14ca51" : [ "org.labpro.ctf.model.shipment.DomesticShipment", {
+    "id" : "dd47791b-c641-4e44-9b3d-c1b14d14ca51",
+    "trackingNumber" : "DOM26634",
+    "sourceAddress" : {
+      "streetAddress" : "456 Elm Ave",
+      "city" : "Danville",
+      "state" : "TX",
+      "postalCode" : "95432",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "246 Birch Way",
+      "city" : "Tri-State Area",
+      "state" : "FL",
+      "postalCode" : "30128",
+      "country" : "United States"
+    },
+    "status" : "SHIPPED",
+    "createdDate" : 1749243448722,
+    "updatedDate" : 1749416248722,
+    "senderName" : "Sender 1",
+    "senderPhoneNumber" : "123-456-1000",
+    "recipientName" : "Recipient 1",
+    "recipientPhoneNumber" : "987-654-2000",
+    "logStatusList" : [ "java.util.ArrayList", [ ] ],
+    "parcelID" : [ "43a18198-0c4c-415b-bbc4-2df7956e86e8", "9d02379a-5d48-4338-9d03-c9aa7f1d970c" ]
+  } ],
+  "2cd66bc9-8f49-4f1f-be25-33bfb0d86592" : [ "org.labpro.ctf.model.shipment.InternationalShipment", {
+    "id" : "2cd66bc9-8f49-4f1f-be25-33bfb0d86592",
+    "trackingNumber" : "INT50619",
+    "sourceAddress" : {
+      "streetAddress" : "123 Main St",
+      "city" : "Danville",
+      "state" : "FL",
+      "postalCode" : "59884",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "135 Spruce Ct",
+      "city" : "Japan",
+      "state" : "TX",
+      "postalCode" : "30014",
+      "country" : "United States"
+    },
+    "status" : "ARRIVED_AT_DESTINATION",
+    "createdDate" : 1749243448742,
+    "updatedDate" : 1751317048742,
+    "senderName" : "Int Sender 3",
+    "senderPhoneNumber" : "123-789-3002",
+    "recipientName" : "Int Recipient 3",
+    "recipientPhoneNumber" : "789-123-4002",
+    "logStatusList" : [ "java.util.ArrayList", [ ] ],
+    "customsInformation" : {
+      "taxCode" : "CTF-TAX-11207",
+      "taxDocumentPath" : "docs/customs/doc_3.pdf"
+    },
+    "parcelID" : [ "9d02379a-5d48-4338-9d03-c9aa7f1d970c", "3af35615-82c2-4a4a-a030-d0c5e372f33a", "e1a9f446-d486-4ddc-a719-5cb8bffef1e3" ]
+  } ],
+  "50247294-35a9-473a-8658-c004bb0428b6" : [ "org.labpro.ctf.model.shipment.DomesticShipment", {
+    "id" : "50247294-35a9-473a-8658-c004bb0428b6",
+    "trackingNumber" : "DOM78882",
+    "sourceAddress" : {
+      "streetAddress" : "456 Elm Ave",
+      "city" : "Danville",
+      "state" : "GA",
+      "postalCode" : "75077",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "135 Spruce Ct",
+      "city" : "Tri-State Area",
+      "state" : "FL",
+      "postalCode" : "56337",
+      "country" : "United States"
+    },
+    "status" : "WAITING_CONFIRMATION",
+    "createdDate" : 1749243448728,
+    "updatedDate" : 1749589048728,
+    "senderName" : "Sender 3",
+    "senderPhoneNumber" : "123-456-1002",
+    "recipientName" : "Recipient 3",
+    "recipientPhoneNumber" : "987-654-2002",
+    "logStatusList" : [ "java.util.ArrayList", [ ] ],
+    "parcelID" : [ "43a18198-0c4c-415b-bbc4-2df7956e86e8", "9d02379a-5d48-4338-9d03-c9aa7f1d970c" ]
+  } ],
+  "6e8c0495-9310-4061-9f67-d57e8873cfc7" : [ "org.labpro.ctf.model.shipment.DomesticShipment", {
+    "id" : "6e8c0495-9310-4061-9f67-d57e8873cfc7",
+    "trackingNumber" : "DOM36956",
+    "sourceAddress" : {
+      "streetAddress" : "123 Main St",
+      "city" : "Danville",
+      "state" : "GA",
+      "postalCode" : "39470",
+      "country" : "United States"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "135 Spruce Ct",
+      "city" : "Tri-State Area",
+      "state" : "NY",
+      "postalCode" : "43456",
+      "country" : "United States"
+    },
+    "status" : "WAITING_COURIER",
+    "createdDate" : 1749243448726,
+    "updatedDate" : 1749416248726,
+    "senderName" : "Sender 2",
+    "senderPhoneNumber" : "123-456-1001",
+    "recipientName" : "Recipient 2",
+    "recipientPhoneNumber" : "987-654-2001",
+    "logStatusList" : [ "java.util.ArrayList", [ ] ],
+    "parcelID" : [ "43a18198-0c4c-415b-bbc4-2df7956e86e8", "3af35615-82c2-4a4a-a030-d0c5e372f33a" ]
+  } ]
+}
