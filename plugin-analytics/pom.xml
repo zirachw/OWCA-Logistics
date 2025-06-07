@@ -8,7 +8,7 @@
     <artifactId>lms</artifactId>
     <version>1.0-SNAPSHOT</version>
   </parent>
-  <artifactId>sample-plugin</artifactId>
+  <artifactId>plugin-analytics</artifactId>
   <dependencies>
     <dependency>
       <groupId>org.labpro.ctf</groupId>
