@@ -15,8 +15,7 @@ import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.javafx.FontIcon;
 import org.labpro.ctf.gui.components.ClockWidget;
 import org.labpro.ctf.plugins.AppPlugin;
-import org.labpro.ctf.repository.plugin.PluginRepository;
-import org.labpro.ctf.repository.plugin.PluginRepositoryImplementation;
+import org.labpro.ctf.state.AppState;
 
 public class MainController {
     @FXML private VBox sidebar;
@@ -35,13 +34,16 @@ public class MainController {
     private ScreenController screenController;
     private ClockWidget clockWidget;
 
-    private PluginRepository sharedRepository = new PluginRepositoryImplementation();
-
     private static final String ICON_EXPANDED = "mdi2b-backburger";
     private static final String ICON_COLLAPSED = "mdi2f-forwardburger";
 
+    private AppState appState;
+
     @FXML
     private void initialize() {
+        // Initialize AppState
+        appState = AppState.getInstance();
+
         sidebar.setPrefWidth(EXPANDED_WIDTH);
         screenController = new ScreenController(contentArea);
 
@@ -133,8 +135,7 @@ public class MainController {
     public void registerPluginInstance(AppPlugin plugin) {
         String pluginName = plugin.getPluginName();
 
-        // Pass in our repository so the plugin can communicate with us
-        plugin.setRepository(sharedRepository);
+        plugin.setState(appState);
 
         // Now get the plugin's view
         Node pluginView = plugin.getView();
