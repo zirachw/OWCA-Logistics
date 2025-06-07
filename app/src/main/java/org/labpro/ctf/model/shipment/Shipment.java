@@ -10,8 +10,9 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.labpro.ctf.datastore.ParcelMapDeserializer;
-import org.labpro.ctf.datastore.ParcelMapSerializer;
+
+import org.labpro.ctf.datastore.serializers.ParcelMapDeserializer;
+import org.labpro.ctf.datastore.serializers.ParcelMapSerializer;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.Identifiable;
 import org.labpro.ctf.model.parcel.Parcel;
