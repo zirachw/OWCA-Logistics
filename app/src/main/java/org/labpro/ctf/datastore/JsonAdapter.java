@@ -8,7 +8,6 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
-
 import org.labpro.ctf.datastore.serializers.PathDeserializer;
 import org.labpro.ctf.datastore.serializers.PathSerializer;
 import org.labpro.ctf.model.Identifiable;
