@@ -1,26 +1,16 @@
 {
-  "e3c45e2e-89d5-44dd-b9e8-523d75c94833" : {
-    "id" : "e3c45e2e-89d5-44dd-b9e8-523d75c94833",
-    "name" : "Perry Platypus",
-    "username" : "perry",
-    "passwordHash" : "c6a4b2560aa1e542b9c2f3859f2c3ee9",
+  "d060282e-65a9-4671-b5c9-28e620ab55f6" : {
+    "id" : "d060282e-65a9-4671-b5c9-28e620ab55f6",
+    "name" : "Major Monogram",
+    "username" : "monogram",
+    "passwordHash" : "7966b3ef4d4ee6a91f1cd816f42e0eeb",
     "gender" : "MALE",
-    "profilePicturePath" : "profiles/perry.png",
-    "birthDate" : [ 2000, 3, 15 ],
+    "profilePicturePath" : "profiles/monogram.png",
+    "birthDate" : [ 1970, 8, 22 ],
     "userType" : "ADMIN"
   },
-  "6cb5cfb3-93e4-4890-9625-580da082ad68" : {
-    "id" : "6cb5cfb3-93e4-4890-9625-580da082ad68",
-    "name" : "Heinz Doofenshmirtz",
-    "username" : "doof",
-    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
-    "gender" : "MALE",
-    "profilePicturePath" : "profiles/doof.png",
-    "birthDate" : [ 1975, 6, 10 ],
-    "userType" : "COURIER"
-  },
-  "62ba4d31-8076-41d3-970a-f6b49a4f20fc" : {
-    "id" : "62ba4d31-8076-41d3-970a-f6b49a4f20fc",
+  "6860dd83-8c58-4b13-90ac-c0e8f05eb5a9" : {
+    "id" : "6860dd83-8c58-4b13-90ac-c0e8f05eb5a9",
     "name" : "Candace Flynn",
     "username" : "candace",
     "passwordHash" : "31bef6adbf57f3809dc844878db5b88d",
@@ -29,14 +19,24 @@
     "birthDate" : [ 1995, 7, 11 ],
     "userType" : "COURIER"
   },
-  "50a0a78a-ca35-45d2-8c7f-20af2ebf998e" : {
-    "id" : "50a0a78a-ca35-45d2-8c7f-20af2ebf998e",
-    "name" : "Major Monogram",
-    "username" : "monogram",
-    "passwordHash" : "7966b3ef4d4ee6a91f1cd816f42e0eeb",
+  "69f919f9-c619-4744-b0ce-ae71f5bf2bb5" : {
+    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
+    "name" : "Heinz Doofenshmirtz",
+    "username" : "doof",
+    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
     "gender" : "MALE",
-    "profilePicturePath" : "profiles/monogram.png",
-    "birthDate" : [ 1970, 8, 22 ],
+    "profilePicturePath" : "profiles/doof.png",
+    "birthDate" : [ 1975, 6, 10 ],
+    "userType" : "COURIER"
+  },
+  "1f189b90-13a1-41b2-989c-453d4ae5a018" : {
+    "id" : "1f189b90-13a1-41b2-989c-453d4ae5a018",
+    "name" : "Perry Platypus",
+    "username" : "perry",
+    "passwordHash" : "c6a4b2560aa1e542b9c2f3859f2c3ee9",
+    "gender" : "MALE",
+    "profilePicturePath" : "profiles/perry.png",
+    "birthDate" : [ 2000, 3, 15 ],
     "userType" : "ADMIN"
   }
 }

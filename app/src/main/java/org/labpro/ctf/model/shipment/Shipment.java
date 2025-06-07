@@ -44,7 +44,10 @@ public abstract class Shipment implements Identifiable {
     private Map<String, Parcel> parcels;
 
     private List<LogStatus> logStatusList;
+
+    @JsonProperty("assignedCourier")
     private Courier assignedCourier;
+
     private String assignedCourierName;
 
     // Default constructor for deserialization
