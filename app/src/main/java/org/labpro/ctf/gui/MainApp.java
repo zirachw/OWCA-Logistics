@@ -7,14 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import org.labpro.ctf.datastore.DataStorageFactory;
-import org.labpro.ctf.datastore.DataStoreAdapter;
-import org.labpro.ctf.datastore.StorageFormat;
-import org.labpro.ctf.model.parcel.Parcel;
-import org.labpro.ctf.model.shipment.Shipment;
-import org.labpro.ctf.model.user.User;
 import org.labpro.ctf.state.AppState;
-import org.labpro.ctf.utils.DataGenerator;
 
 public class MainApp extends Application {
     @Override

@@ -1,4 +1,4 @@
-package org.labpro.ctf.repository;
+package org.labpro.ctf.repository.plugin;
 
 /**
  * A basic implementation of PluginRepository. Replace the bodies with real code (database queries,

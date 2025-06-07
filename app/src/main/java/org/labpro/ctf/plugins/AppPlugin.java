@@ -1,7 +1,7 @@
 package org.labpro.ctf.plugins;
 
 import javafx.scene.Node;
-import org.labpro.ctf.repository.PluginRepository;
+import org.labpro.ctf.repository.plugin.PluginRepository;
 
 /**
  * Every plugin must implement this interface. The host (main app) will call setRepository(...)
