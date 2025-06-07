@@ -1,5 +1,6 @@
 package org.labpro.ctf.datastore;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 import java.io.File;
@@ -19,6 +20,8 @@ public class JsonAdapter<T extends Identifiable> implements DataStoreAdapter<T> 
     public JsonAdapter(String filePath, Class<T> clazz) {
         this.file = new File(filePath);
         this.mapper = new ObjectMapper();
+
+        mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
         // Register the Java 8 date/time module
         mapper.registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule());
