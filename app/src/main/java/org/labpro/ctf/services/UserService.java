@@ -34,7 +34,6 @@ public class UserService {
 
     /** Find by username. */
     public User findByUsername(String username) {
-        if (username == null) throw new IllegalArgumentException("username is null");
         userRepo.loadAllAsMap();
         return userRepo.getAll().values().stream()
                 .filter(u -> username.equals(u.getUsername()))
