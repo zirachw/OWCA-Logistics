@@ -1,7 +1,7 @@
 package org.labpro.ctf.sampleplugin;
 
 import org.labpro.ctf.plugins.AppPlugin;
-import org.labpro.ctf.repository.plugin.PluginRepository;
+import org.labpro.ctf.state.AppState;
 
 import javafx.geometry.Insets;
 import javafx.scene.Node;
@@ -10,7 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
 public class DemoPlugin implements AppPlugin {
-    private PluginRepository repository;
+    private AppState appState;
 
     @Override
     public String getPluginName() {
@@ -19,16 +19,15 @@ public class DemoPlugin implements AppPlugin {
 
     @Override
     public Node getView() {
-        // You can now call repository.getCurrentUser(), repository.getConfigValue(...), etc.
         VBox root = new VBox(10);
         root.setPadding(new Insets(20));
 
-        String user = repository.getCurrentUser();
-        Label greeting = new Label("Hello, " + user + "! This is DemoPlugin.");
+        String userName = appState.getCurrentUser() != null ? appState.getCurrentUser().getName() : "guest";
+        Label greeting = new Label("Hello, " + userName + "! This is DemoPlugin.");
         greeting.setStyle("-fx-font-size: 18px; -fx-text-fill: #2c3e50;");
 
         Button logButton = new Button("Log a test action");
-        logButton.setOnAction(e -> repository.logAction(getPluginName(), "User clicked the test‐log button"));
+        logButton.setOnAction(e -> logAction(getPluginName(), "User clicked the test‐log button"));
 
         root.getChildren().addAll(greeting, logButton);
         return root;
@@ -36,12 +35,15 @@ public class DemoPlugin implements AppPlugin {
 
     @Override
     public Node getIcon() {
-        return null; // or return an ImageView if you have an icon
+        return null;
     }
 
     @Override
-    public void setRepository(PluginRepository repository) {
-        // The host calls this before getView()
-        this.repository = repository;
+    public void setState(AppState appState) {
+        this.appState = appState;
+    }
+    
+    private void logAction(String pluginName, String actionDescription) {
+        System.out.println("Plugin [" + pluginName + "] action: " + actionDescription);
     }
 }

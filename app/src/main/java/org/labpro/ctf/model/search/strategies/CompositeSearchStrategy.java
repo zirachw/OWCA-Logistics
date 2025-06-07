@@ -46,22 +46,17 @@ public class CompositeSearchStrategy implements SearchStrategy {
 
     @Override
     public boolean isApplicable(SearchCriteria criteria) {
-        // Composite strategy is always applicable, individual strategies check their own
-        // applicability
         return true;
     }
 
-    /** Add custom strategy (for extensibility) */
     public void addStrategy(SearchStrategy strategy) {
         this.strategies.add(strategy);
     }
 
-    /** Remove strategy (for extensibility) */
     public void removeStrategy(SearchStrategy strategy) {
         this.strategies.remove(strategy);
     }
 
-    /** Get current strategies */
     public List<SearchStrategy> getStrategies() {
         return new ArrayList<>(strategies);
     }

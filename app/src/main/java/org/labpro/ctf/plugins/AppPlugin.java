@@ -1,7 +1,7 @@
 package org.labpro.ctf.plugins;
 
 import javafx.scene.Node;
-import org.labpro.ctf.repository.plugin.PluginRepository;
+import org.labpro.ctf.state.AppState;
 
 /**
  * Every plugin must implement this interface. The host (main app) will call setRepository(...)
@@ -22,5 +22,5 @@ public interface AppPlugin {
     }
 
     /** Called by the host app so that the plugin can access application data. */
-    void setRepository(PluginRepository repository);
+    void setState(AppState appState);
 }
