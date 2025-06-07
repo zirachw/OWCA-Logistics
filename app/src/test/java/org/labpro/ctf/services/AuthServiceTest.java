@@ -43,20 +43,20 @@ class AuthServiceTest {
     @Test
     void testAuthenticateFallbackWithoutUserService() {
         AuthService fallback = new AuthService();
-        // correct dummy credentials
+        // 1.) Correct dummy credentials
         User dummy = fallback.authenticate("admin", "password");
         assertNotNull(dummy);
         assertTrue(dummy instanceof Admin, "Dummy user should be Admin");
         assertEquals("admin-id", dummy.getId());
         assertEquals("Admin User", dummy.getName());
-        // incorrect credentials
+        // 2.) Incorrect credentials
         assertNull(fallback.authenticate("admin", "wrong"));
         assertNull(fallback.authenticate("foo", "password"));
     }
 
     @Test
     void testAuthenticateWithRealUserService() {
-        // Create an admin and a courier
+        // 1.) Create an admin and a courier
         Admin admin = new Admin("idA", "Alice");
         admin.setUsername("alice");
         admin.setPassword("alicepw");
@@ -69,7 +69,7 @@ class AuthServiceTest {
         courier.setPassword("bobpw");
         userService.createUser(courier);
 
-        // Successful auth
+        // 2.) Successful auth
         User a = authService.authenticate("alice", "alicepw");
         assertNotNull(a);
         assertEquals("Alice", a.getName());
@@ -80,7 +80,7 @@ class AuthServiceTest {
         assertEquals("Courier Bob", b.getName());
         assertTrue(b instanceof Courier);
 
-        // Failed auth
+        // 3.) Failed auth
         assertNull(authService.authenticate("alice", "wrongpw"));
         assertNull(authService.authenticate("unknown", "any"));
     }

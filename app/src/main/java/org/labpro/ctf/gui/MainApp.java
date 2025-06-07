@@ -20,8 +20,6 @@ public class MainApp extends Application {
     public void start(Stage primaryStage) throws Exception {
         AppState appState = AppState.getInstance();
 
-        /* */
-        // TODO: Benerin path-nya
         DataStoreAdapter<Shipment> shipmentAdapter =
                 DataStorageFactory.createAdapter(
                         "data/shipments.json", Shipment.class, StorageFormat.JSON);
@@ -31,7 +29,6 @@ public class MainApp extends Application {
                 DataStorageFactory.createAdapter(
                         "data/parcels.json", Parcel.class, StorageFormat.JSON);
 
-        // Initialize repositories
         appState.initializeRepositories(shipmentAdapter, userAdapter, parcelAdapter);
 
         DataGenerator.generateDummyData(
@@ -39,7 +36,6 @@ public class MainApp extends Application {
                 appState.getShipmentService(),
                 appState.getParcelService());
 
-        // Set up the UI
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
         Parent root = loader.load();

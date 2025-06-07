@@ -31,13 +31,13 @@ class UserServiceTest {
 
     @Test
     void testGetAllUsersEmptyAndAfterCreate() {
-        // initially empty
+        // 1.) Initially empty
         List<User> list = userService.getAllUsersAsList();
         assertTrue(list.isEmpty());
         Map<String, User> map = userService.getAllUsersAsMap();
         assertTrue(map.isEmpty());
 
-        // create users
+        // 2.) Create users
         Admin a = new Admin("idA", "Alice");
         a.setUsername("alice");
         a.setPassword("pwA");
@@ -61,30 +61,30 @@ class UserServiceTest {
         a.setPassword("pwA");
         userService.createUser(a);
 
-        // get by id
+        // 1.) Get by ID
         User u1 = userService.getUserById("idA");
         assertNotNull(u1);
         assertEquals("Alice", u1.getName());
 
-        // find by username
+        // 2.) Find by username
         User u2 = userService.findByUsername("alice");
         assertNotNull(u2);
         assertEquals("idA", u2.getId());
 
-        // nonexistent
+        // 3.) Find non-existing user
         assertNull(userService.getUserById("no"));
         assertNull(userService.findByUsername("no_user"));
     }
 
     @Test
     void testCreateUserValidationAndDuplicate() {
-        // null checks
+        // 1.) Null checks
         assertThrows(IllegalArgumentException.class, () -> userService.createUser(null));
         User bad = new Admin();
         bad.setId(null);
         assertThrows(IllegalArgumentException.class, () -> userService.createUser(bad));
 
-        // duplicate
+        // 2.) Duplicate
         Admin a = new Admin("dup", "Dup");
         a.setUsername("dup");
         a.setPassword("pw");
@@ -94,17 +94,17 @@ class UserServiceTest {
 
     @Test
     void testUpdateUserValidationAndNotFound() {
-        // null checks
+        // 1.) Null checks
         assertThrows(IllegalArgumentException.class, () -> userService.updateUser(null));
         User bad = new Admin();
         bad.setId(null);
         assertThrows(IllegalArgumentException.class, () -> userService.updateUser(bad));
 
-        // not found
+        // 2.) Not found
         Admin a = new Admin("no", "No");
         assertThrows(IllegalStateException.class, () -> userService.updateUser(a));
 
-        // successful update
+        // 3.) Successful update
         Admin b = new Admin("idB", "Bob");
         b.setUsername("bob");
         b.setPassword("pwB");
@@ -118,8 +118,6 @@ class UserServiceTest {
     @Test
     void testDeleteUserValidationAndRemoval() {
         assertThrows(IllegalArgumentException.class, () -> userService.deleteUser(null));
-
-        // create and delete
         Admin a = new Admin("idD", "Del");
         a.setUsername("del");
         a.setPassword("pwD");
@@ -127,8 +125,6 @@ class UserServiceTest {
         assertNotNull(userService.getUserById("idD"));
         userService.deleteUser("idD");
         assertNull(userService.getUserById("idD"));
-
-        // deleting nonexistent is no-op or error? current impl no-op
         assertDoesNotThrow(() -> userService.deleteUser("no_id"));
     }
 }

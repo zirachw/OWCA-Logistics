@@ -75,12 +75,11 @@ public class ParcelService {
             throw new IllegalArgumentException("Parcel and its ID must not be null");
         }
 
-        // Load current data
         parcelRepo.loadAllAsMap();
 
         String parcelId = updatedParcel.getId();
 
-        // Enforce “lock once assigned to a courier”
+        // Lock if parcel is already assigned to a shipment with a courier
         for (Shipment s : shipmentService.getAllShipmentsAsMap().values()) {
             if (s.getParcels().containsKey(parcelId) && s.getId() != null) {
                 throw new IllegalStateException(
@@ -91,7 +90,6 @@ public class ParcelService {
             }
         }
 
-        // Perform update
         parcelRepo.update(updatedParcel);
         parcelRepo.saveAllFromMap();
     }
@@ -128,7 +126,6 @@ public class ParcelService {
             throw new IllegalArgumentException("parcelId must not be null");
         }
 
-        // Use shipmentService instead of shipmentRepo
         for (Shipment s : shipmentService.getAllShipmentsAsMap().values()) {
             if (s.getParcels().containsKey(parcelId)) {
                 return Optional.of(s);

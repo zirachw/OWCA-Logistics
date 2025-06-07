@@ -10,13 +10,7 @@ import org.labpro.ctf.model.shipment.ShipmentStatus;
 import org.labpro.ctf.repository.ParcelRepository;
 import org.labpro.ctf.repository.ShipmentRepository;
 
-/**
- * Business logic around Shipments and their Parcels.
- *
- * <p>Enforces: - When adding a parcel → parcel.status = true (registered) - When removing a parcel
- * → parcel.status = false (unregistered) - When deleting a shipment → all its parcels become
- * unregistered - Standard CRUD for shipments
- */
+/** Business logic around Shipments and their Parcels. */
 public class ShipmentService {
 
     private final ShipmentRepository shipmentRepo;
@@ -94,19 +88,16 @@ public class ShipmentService {
 
         Shipment s = shipmentRepo.getById(shipmentId);
         if (s == null) {
-            return; // nothing to do
+            return;
         }
 
-        // Unregister each parcel
         for (Parcel p : s.getParcels().values()) {
             p.setStatus(false);
             parcelRepo.update(p);
         }
 
-        // Remove the shipment itself
         shipmentRepo.deleteById(shipmentId);
 
-        // Persist both sides
         parcelRepo.saveAllFromMap();
         shipmentRepo.saveAllFromMap();
     }
@@ -151,15 +142,12 @@ public class ShipmentService {
             throw new IllegalArgumentException("Parcel not found: " + parcelId);
         }
 
-        // Associate and register
         s.addParcel(p);
         p.setStatus(true);
 
-        // Save changes
         shipmentRepo.update(s);
         parcelRepo.update(p);
 
-        // Persist
         parcelRepo.saveAllFromMap();
         shipmentRepo.saveAllFromMap();
     }
@@ -206,7 +194,6 @@ public class ShipmentService {
         if (s == null) {
             return new ArrayList<>();
         }
-        // simply return a copy of the values
         return new ArrayList<>(s.getParcels().values());
     }
 

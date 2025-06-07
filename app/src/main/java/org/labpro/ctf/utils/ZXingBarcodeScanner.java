@@ -56,11 +56,8 @@ public class ZXingBarcodeScanner {
                 System.out.printf(
                         "Decoded [%s]: %s%n", result.getBarcodeFormat(), result.getText());
 
-                // Optionally break here if you only want one scan:
-                // break;
-
             } catch (NotFoundException e) {
-                // No barcode in this frame or invalid checksum → ignore
+
             }
 
             try {

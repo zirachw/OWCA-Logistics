@@ -4,8 +4,6 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 
 @JsonTypeName("ADMIN")
 public class Admin extends User {
-    // TODO: add things related to repositories or services
-
     public Admin() {
         super();
     }

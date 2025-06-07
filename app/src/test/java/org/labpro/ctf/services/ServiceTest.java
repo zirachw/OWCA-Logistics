@@ -69,7 +69,6 @@ class ServiceTest {
         parcelService = new ParcelService(parcelRepo, shipmentService);
         courierService = new CourierService(userRepo, shipmentService);
 
-        // initialize empty stores
         userRepo.loadAllAsMap();
         parcelRepo.loadAllAsMap();
         shipmentRepo.loadAllAsMap();
@@ -177,25 +176,20 @@ class ServiceTest {
 
     @Test
     void testShipmentServiceAddParcelAndWeight() {
-        // create parcel + shipment
         Parcel p = new Parcel(generateId(), false, 1, 1, 1, 100, "Box");
         parcelService.createParcel(p);
 
         DomesticShipment s = makeShipment("ZZZ");
         shipmentService.createShipment(s);
 
-        // add parcel
         shipmentService.addParcelToShipment(s.getId(), p.getId());
 
-        // parcel should be registered
         Parcel p2 = parcelService.getParcelById(p.getId());
         assertTrue(p2.getStatus());
 
-        // get parcels
         List<Parcel> list = shipmentService.getParcelsForShipment(s.getId());
         assertEquals(1, list.size());
 
-        // weight
         double w = shipmentService.calculateTotalWeight(s.getId());
         assertEquals(100, w);
     }
@@ -239,12 +233,10 @@ class ServiceTest {
         Parcel p = new Parcel(generateId(), false, 1, 1, 1, 10, "X");
         parcelService.createParcel(p);
 
-        // simulate assignment
         DomesticShipment s = makeShipment("LCK");
         shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p.getId());
 
-        // now update should fail
         p.setWeight(99);
         assertThrows(IllegalStateException.class, () -> parcelService.updateParcel(p));
     }
@@ -266,23 +258,20 @@ class ServiceTest {
 
     @Test
     void testCourierServiceDeleteCourierCascadesToShipments() {
-        // create courier + user
         Courier c = new Courier(generateId(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
         userService.createUser(c);
 
-        // create shipment and assign courierId
         DomesticShipment s = makeShipment("CG1");
         s.setAssignedCourier(c);
 
-        // delete courier
         shipmentService.createShipment(s);
         courierService.deleteCourier(c.getId());
-        // shipment should be FAILED but courier reference remains
+
         Shipment s2 = shipmentService.getShipmentById(s.getId());
         assertEquals(ShipmentStatus.FAILED, s2.getStatus());
-        // Courier object should still be present
+
         assertNotNull(s2.getAssignedCourier());
         assertEquals(c.getId(), s2.getAssignedCourier().getId());
         assertEquals("C1", s2.getAssignedCourierName());
@@ -300,7 +289,6 @@ class ServiceTest {
         shipmentService.createShipment(s1);
 
         DomesticShipment s2 = makeShipment("T2");
-        // not assigned
         shipmentService.createShipment(s2);
 
         List<Shipment> list = courierService.getShipmentsByCourier(c.getId());

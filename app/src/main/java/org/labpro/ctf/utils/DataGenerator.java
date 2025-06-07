@@ -224,7 +224,6 @@ public class DataGenerator {
     }
 
     private static String getRandomHsCode() {
-        // Format: Chapter (2 digits) + Heading (2 digits) + Subheading (2 digits)
         return String.format(
                 "%02d%02d%02d",
                 1 + random.nextInt(99), 1 + random.nextInt(99), 1 + random.nextInt(99));

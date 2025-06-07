@@ -78,7 +78,6 @@ class ShipmentModelTest {
         assertEquals(c, ds.getAssignedCourier());
         assertEquals("Courier One", ds.getAssignedCourierName());
 
-        // unassign should leave name intact
         ds.setAssignedCourier(null);
         assertNull(ds.getAssignedCourier());
         assertEquals("Courier One", ds.getAssignedCourierName());

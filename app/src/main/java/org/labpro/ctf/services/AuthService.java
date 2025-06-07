@@ -23,7 +23,6 @@ public class AuthService {
      */
     public User authenticate(String username, String password) {
         if (userService == null) {
-            // fallback to dummy admin
             return "admin".equals(username) && "password".equals(password)
                     ? createDummyAdminUser()
                     : null;

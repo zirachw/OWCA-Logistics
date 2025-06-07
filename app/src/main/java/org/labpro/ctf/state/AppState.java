@@ -25,10 +25,6 @@ public class AppState {
     // Singleton instance
     private static AppState instance;
 
-    private DataStoreAdapter<User> userAdapter;
-    private DataStoreAdapter<Shipment> shipmentAdapter;
-    private DataStoreAdapter<Parcel> parcelAdapter;
-
     private UserRepository userRepo;
     private ParcelRepository parcelRepo;
     private ShipmentRepository shipmentRepo;
@@ -39,10 +35,6 @@ public class AppState {
     private ParcelService parcelService;
     private ShipmentService shipmentService;
     private CourierService courierService;
-
-    private String userFile;
-    private String shipmentFile;
-    private String parcelFile;
 
     // Application state
     private User currentUser;
@@ -68,10 +60,6 @@ public class AppState {
             DataStoreAdapter<Shipment> shipmentAdapter,
             DataStoreAdapter<User> userAdapter,
             DataStoreAdapter<Parcel> parcelAdapter) {
-
-        this.userAdapter = userAdapter;
-        this.parcelAdapter = parcelAdapter;
-        this.shipmentAdapter = shipmentAdapter;
 
         this.userRepo = new UserRepository(userAdapter);
         this.parcelRepo = new ParcelRepository(parcelAdapter);

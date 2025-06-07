@@ -25,7 +25,6 @@ class UserModelTest {
         assertNull(u.getProfilePicturePath());
         assertNull(u.getBirthDate());
 
-        // set and get
         u.setId("id1");
         u.setName("Alice");
         u.setUsername("alice");
@@ -46,7 +45,6 @@ class UserModelTest {
     @Test
     void testPasswordHashingAndComparison() {
         User u = new User("id2", "Bob");
-        // no password yet
         assertFalse(u.comparePassword("anything"));
 
         u.setPassword("secret");
@@ -62,7 +60,6 @@ class UserModelTest {
         User u = new User("x", "X");
         u.setPasswordHash("rawhash");
         assertEquals("rawhash", u.getPasswordHash());
-        // comparePassword should only match if encrypt("test") == "rawhash"
         assertFalse(u.comparePassword("test"));
     }
 

@@ -5,8 +5,6 @@ import java.util.Objects;
 
 @JsonTypeName("COURIER")
 public class Courier extends User {
-    // TODO: add things related shipment and possibly notification later (subscription maybe)
-
     public Courier() {
         super();
     }

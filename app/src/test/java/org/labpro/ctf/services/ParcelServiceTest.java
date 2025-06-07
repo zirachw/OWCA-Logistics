@@ -23,7 +23,6 @@ class ParcelServiceTest {
 
     @BeforeEach
     void setUp(@TempDir Path tempDir) {
-        // Use factory to create JSON file adapters
         String parcelFile = tempDir.resolve("parcels_test.json").toString();
         String shipmentFile = tempDir.resolve("shipments_test.json").toString();
 
@@ -40,7 +39,6 @@ class ParcelServiceTest {
         parcelService = new ParcelService(parcelRepo, shipmentService);
     }
 
-    // Helper to create a minimal shipment
     private DomesticShipment makeShipment() {
         return new DomesticShipment(
                 UUID.randomUUID().toString(),
@@ -59,11 +57,9 @@ class ParcelServiceTest {
 
     @Test
     void testGetAllParcelsEmptyAndAfterCreate() {
-        // empty initially
         assertTrue(parcelService.getAllParcelsAsList().isEmpty());
         assertTrue(parcelService.getAllParcelsAsMap().isEmpty());
 
-        // create one parcel
         Parcel p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 10, "T");
         parcelService.createParcel(p);
 
@@ -101,28 +97,6 @@ class ParcelServiceTest {
         parcelService.createParcel(p);
         assertThrows(IllegalStateException.class, () -> parcelService.createParcel(p));
     }
-
-    /*
-    @Test
-    void testUpdateParcelValidationAndLock() {
-        assertThrows(IllegalArgumentException.class, () -> parcelService.updateParcel(null));
-        Parcel bad = new Parcel();
-        bad.setId(null);
-        assertThrows(IllegalArgumentException.class, () -> parcelService.updateParcel(bad));
-
-        // not created
-        Parcel p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 5, "P");
-        assertThrows(IllegalArgumentException.class, () -> parcelService.updateParcel(p));
-
-        // lock scenario: assign to any shipment
-        parcelService.createParcel(p);
-        DomesticShipment s = makeShipment();
-        shipmentService.createShipment(s);
-        shipmentService.addParcelToShipment(s.getId(), p.getId());
-        p.setWeight(99);
-        assertThrows(IllegalStateException.class, () -> parcelService.updateParcel(p));
-    }
-    */
 
     @Test
     void testDeleteParcel() {
