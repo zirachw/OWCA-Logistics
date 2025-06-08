@@ -90,7 +90,7 @@
          <td align="center" >
            <div style="margin-right: 20px;">
            <a href="https://github.com/Nayekah" ><img src="https://avatars.githubusercontent.com/u/138268904?v=4" width="48px;" alt=""/> 
-             <br/> <sub><b> @mlqmn </b></sub></a><br/>
+             <br/> <sub><b> @Nayekah </b></sub></a><br/>
            </div>
          </td>
        </tr>
