@@ -158,4 +158,16 @@ public class ParcelService {
         }
         return Optional.empty();
     }
+
+    /** Retrive all unregistered parcels in the repository */
+    public List<Parcel> getUnregisteredParcels() throws Exception {
+        parcelRepo.loadAllAsMap();
+        List<Parcel> unregistered = new ArrayList<>();
+        for (Parcel p : parcelRepo.getAll().values()) {
+            if (p.getStatus() == false) {
+                unregistered.add(p);
+            }
+        }
+        return unregistered;
+    }
 }
