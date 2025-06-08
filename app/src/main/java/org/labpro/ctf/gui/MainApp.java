@@ -23,7 +23,7 @@ public class MainApp extends Application {
 
         DataStoreAdapter<Shipment> shipmentAdapter =
                 DataStorageFactory.createAdapter(
-                        appState.getUserSettings().getDataPath("shipment"),
+                        appState.getUserSettings().getDataPath("shipments"),
                         Shipment.class,
                         appState.getUserSettings().getStorageFormat());
         DataStoreAdapter<User> userAdapter =
