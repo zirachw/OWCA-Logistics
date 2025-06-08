@@ -2,7 +2,7 @@
   "settings" : {
     "id" : "settings",
     "currentTheme" : "Primer Dark",
-    "loadedPluginPaths" : [ "../plugin-analytics/target/plugin-analytics-1.0-SNAPSHOT.jar" ],
+    "loadedPluginPaths" : [ "../plugin-analytics/target/plugin-analytics-1.0-SNAPSHOT.jar", "../plugin-demo/target/plugin-demo-1.0-SNAPSHOT.jar" ],
     "storageFormat" : "XML",
     "folderPath" : "data/XML"
   }

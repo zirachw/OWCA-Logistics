@@ -358,6 +358,7 @@ public class SettingsController {
 
         if (appState != null && appState.getLoadedPlugins() != null) {
             for (AppPlugin plugin : appState.getLoadedPlugins()) {
+                System.out.println("Loaded plugin: " + plugin.getPluginName());
                 loadedPluginsData.add(plugin.getPluginName());
             }
         }
