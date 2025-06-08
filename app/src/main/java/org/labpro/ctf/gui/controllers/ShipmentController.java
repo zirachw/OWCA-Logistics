@@ -4,17 +4,24 @@ import atlantafx.base.controls.CustomTextField;
 import atlantafx.base.controls.ModalPane;
 import atlantafx.base.layout.ModalBox;
 import atlantafx.base.theme.Styles;
+import java.io.File;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -29,9 +36,12 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
 import org.kordamp.ikonli.javafx.FontIcon;
+import org.labpro.ctf.gui.components.NotificationPopup;
 import org.labpro.ctf.gui.components.NotificationPopup.NotificationType;
 import org.labpro.ctf.model.Address;
+import org.labpro.ctf.model.builder.ShipmentBuilder;
 import org.labpro.ctf.model.impl.ShipmentSearcherImpl;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.search.SearchCriteria;
@@ -80,6 +90,16 @@ public class ShipmentController {
         pagination.setPageFactory(this::createPage);
     }
 
+    /** Helper to return an HBox with label and node */
+    private HBox labeledNode(String label, Node node) {
+        Label lbl = new Label(label);
+        lbl.getStyleClass().add("form-label");
+        HBox box = new HBox(8, lbl, node);
+        box.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(node, Priority.ALWAYS);
+        return box;
+    }
+
     @FXML
     private void initialize() {
         appState.getShipmentService()
@@ -97,65 +117,294 @@ public class ShipmentController {
         createBtn.setOnAction(
                 e -> {
                     try {
-                        // 1. Create the dialog
                         Dialog<Shipment> dialog = new Dialog<>();
                         dialog.setTitle("Create New Shipment");
+                        dialog.getDialogPane().setMinWidth(1200);
+                        dialog.getDialogPane().setMaxHeight(800);
+                        ButtonType createType =
+                                new ButtonType("Create", ButtonBar.ButtonData.OK_DONE);
                         dialog.getDialogPane()
                                 .getButtonTypes()
                                 .addAll(
-                                        new ButtonType("Create", ButtonBar.ButtonData.OK_DONE),
+                                        createType,
                                         new ButtonType(
                                                 "Cancel", ButtonBar.ButtonData.CANCEL_CLOSE));
 
-                        // 2. Build form controls
-                        GridPane form = new GridPane();
-                        form.setHgap(10);
-                        form.setVgap(12);
-                        form.setPadding(new Insets(20));
-
-                        // Text fields
-                        TextField txtSenderName = new TextField();
-                        TextField txtSenderPhone = new TextField();
-                        TextField txtRecipientName = new TextField();
-                        TextField txtRecipientPhone = new TextField();
-
-                        // Address fields (you could group them in sub-panes or custom controls)
-                        TextField txtSrcStreet = new TextField();
-                        TextField txtSrcCity = new TextField();
-                        TextField txtDstStreet = new TextField();
-                        TextField txtDstCity = new TextField();
-
-                        // Shipment type
-                        ComboBox<String> cbType = new ComboBox<>();
-                        cbType.getItems().addAll("Domestic", "International");
-                        cbType.getSelectionModel().selectFirst();
-
-                        // Parcels multi-select
-                        ObservableList<Parcel> parcels =
+                        // --- Data sources ---
+                        ObservableList<Parcel> allParcels =
                                 FXCollections.observableArrayList(
                                         appState.getParcelService().getAllParcelsAsList());
-                        ListView<Parcel> lvParcels = new ListView<>(parcels);
-                        lvParcels.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-                        lvParcels.setCellFactory(
+                        FilteredList<Parcel> filteredParcels =
+                                new FilteredList<>(allParcels, p -> true);
+                        Set<Parcel> selectedParcels = new HashSet<>();
+
+                        ObservableList<Courier> allCouriers =
+                                FXCollections.observableArrayList(
+                                        appState.getCourierService().getAllCouriersAsList());
+                        FilteredList<Courier> filteredCouriers =
+                                new FilteredList<>(allCouriers, c -> true);
+
+                        // --- Form fields ---
+                        // Left column - Personal Information
+                        CustomTextField senderName = new CustomTextField();
+                        senderName.setPromptText("e.g. John Doe");
+                        senderName.setLeft(new FontIcon("mdi2a-account"));
+
+                        CustomTextField senderPhone = new CustomTextField();
+                        senderPhone.setPromptText("+62 812-3456-7890");
+                        senderPhone.setLeft(new FontIcon("mdi2p-phone"));
+
+                        CustomTextField recipientName = new CustomTextField();
+                        recipientName.setPromptText("e.g. Jane Smith");
+                        recipientName.setLeft(new FontIcon("mdi2a-account"));
+
+                        CustomTextField recipientPhone = new CustomTextField();
+                        recipientPhone.setPromptText("+62 813-9876-5432");
+                        recipientPhone.setLeft(new FontIcon("mdi2p-phone"));
+
+                        ComboBox<String> typeCombo = new ComboBox<>();
+                        typeCombo.getItems().addAll("Domestic", "International");
+                        typeCombo.getSelectionModel().selectFirst();
+
+                        // Tax fields for international shipments
+                        CustomTextField taxCode = new CustomTextField();
+                        taxCode.setPromptText("e.g. PPN2025-CTF");
+                        taxCode.setLeft(new FontIcon("mdi2i-invoice-list"));
+
+                        CustomTextField taxDocPath = new CustomTextField();
+                        taxDocPath.setPromptText("Select PDF document...");
+                        taxDocPath.setLeft(new FontIcon("mdi2f-file-pdf-box"));
+                        taxDocPath.setEditable(false);
+                        Button browseBtn = new Button("Browse...");
+
+                        // Right column - Address Information
+                        // Source Address Group
+                        Label srcAddressLabel = new Label("Source Address");
+                        srcAddressLabel.getStyleClass().add("text-bold");
+
+                        CustomTextField srcStreet = new CustomTextField();
+                        srcStreet.setPromptText("Street address");
+                        srcStreet.setLeft(new FontIcon("mdi2r-road"));
+
+                        HBox srcCityStateBox = new HBox(5);
+                        CustomTextField srcCity = new CustomTextField();
+                        srcCity.setPromptText("City");
+                        srcCity.setLeft(new FontIcon("mdi2c-city"));
+                        CustomTextField srcState = new CustomTextField();
+                        srcState.setPromptText("State/Province");
+                        srcState.setLeft(new FontIcon("mdi2m-map"));
+                        srcCityStateBox.getChildren().addAll(srcCity, srcState);
+
+                        HBox srcPostalCountryBox = new HBox(5);
+                        CustomTextField srcPostalCode = new CustomTextField();
+                        srcPostalCode.setPromptText("Postal Code");
+                        srcPostalCode.setLeft(new FontIcon("mdi2m-mailbox"));
+                        CustomTextField srcCountry = new CustomTextField();
+                        srcCountry.setPromptText("Country");
+                        srcCountry.setLeft(new FontIcon("mdi2f-flag"));
+                        srcCountry.setText("Indonesia"); // Default value
+                        srcPostalCountryBox.getChildren().addAll(srcPostalCode, srcCountry);
+
+                        // Destination Address Group
+                        Label dstAddressLabel = new Label("Destination Address");
+                        dstAddressLabel.getStyleClass().add("text-bold");
+
+                        CustomTextField dstStreet = new CustomTextField();
+                        dstStreet.setPromptText("Street address");
+                        dstStreet.setLeft(new FontIcon("mdi2r-road"));
+
+                        HBox dstCityStateBox = new HBox(5);
+                        CustomTextField dstCity = new CustomTextField();
+                        dstCity.setPromptText("City");
+                        dstCity.setLeft(new FontIcon("mdi2c-city"));
+                        CustomTextField dstState = new CustomTextField();
+                        dstState.setPromptText("State/Province");
+                        dstState.setLeft(new FontIcon("mdi2m-map"));
+                        dstCityStateBox.getChildren().addAll(dstCity, dstState);
+
+                        HBox dstPostalCountryBox = new HBox(5);
+                        CustomTextField dstPostalCode = new CustomTextField();
+                        dstPostalCode.setPromptText("Postal Code");
+                        dstPostalCode.setLeft(new FontIcon("mdi2m-mailbox"));
+                        CustomTextField dstCountry = new CustomTextField();
+                        dstCountry.setPromptText("Country");
+                        dstCountry.setLeft(new FontIcon("mdi2f-flag"));
+                        dstPostalCountryBox.getChildren().addAll(dstPostalCode, dstCountry);
+
+                        // Initially disable tax fields
+                        Label taxCodeLabel = new Label("Tax Code");
+                        Label taxDocLabel = new Label("Tax Document");
+                        taxCode.setDisable(true);
+                        taxDocPath.setDisable(true);
+                        browseBtn.setDisable(true);
+                        taxCodeLabel.setDisable(true);
+                        taxDocLabel.setDisable(true);
+
+                        // File chooser for tax document
+                        FileChooser fileChooser = new FileChooser();
+                        fileChooser.setTitle("Select Tax Document");
+                        fileChooser
+                                .getExtensionFilters()
+                                .add(new FileChooser.ExtensionFilter("PDF Files", "*.pdf"));
+
+                        browseBtn.setOnAction(
+                                evt -> {
+                                    File selectedFile =
+                                            fileChooser.showOpenDialog(dialog.getOwner());
+                                    if (selectedFile != null) {
+                                        taxDocPath.setText(selectedFile.getAbsolutePath());
+                                    }
+                                });
+
+                        // Enable/disable tax fields based on shipment type
+                        typeCombo
+                                .valueProperty()
+                                .addListener(
+                                        (obs, oldVal, newVal) -> {
+                                            boolean isInternational =
+                                                    "International".equals(newVal);
+                                            taxCode.setDisable(!isInternational);
+                                            taxDocPath.setDisable(!isInternational);
+                                            browseBtn.setDisable(!isInternational);
+                                            taxCodeLabel.setDisable(!isInternational);
+                                            taxDocLabel.setDisable(!isInternational);
+
+                                            if (!isInternational) {
+                                                taxCode.clear();
+                                                taxDocPath.clear();
+                                            }
+                                        });
+
+                        // --- Grid layout for form ---
+                        GridPane leftGrid = new GridPane();
+                        leftGrid.setHgap(10);
+                        leftGrid.setVgap(12);
+                        leftGrid.add(new Label("Sender Name"), 0, 0);
+                        leftGrid.add(senderName, 1, 0);
+                        leftGrid.add(new Label("Sender Phone"), 0, 1);
+                        leftGrid.add(senderPhone, 1, 1);
+                        leftGrid.add(new Label("Recipient Name"), 0, 2);
+                        leftGrid.add(recipientName, 1, 2);
+                        leftGrid.add(new Label("Recipient Phone"), 0, 3);
+                        leftGrid.add(recipientPhone, 1, 3);
+                        leftGrid.add(new Label("Shipment Type"), 0, 4);
+                        leftGrid.add(typeCombo, 1, 4);
+                        leftGrid.add(taxCodeLabel, 0, 5);
+                        leftGrid.add(taxCode, 1, 5);
+                        leftGrid.add(taxDocLabel, 0, 6);
+                        HBox taxDocBox = new HBox(5, taxDocPath, browseBtn);
+                        leftGrid.add(taxDocBox, 1, 6);
+
+                        GridPane rightGrid = new GridPane();
+                        rightGrid.setHgap(10);
+                        rightGrid.setVgap(12);
+
+                        // Source Address section
+                        rightGrid.add(srcAddressLabel, 0, 0, 2, 1);
+                        rightGrid.add(new Label("Street"), 0, 1);
+                        rightGrid.add(srcStreet, 1, 1);
+                        rightGrid.add(new Label("City & State"), 0, 2);
+                        rightGrid.add(srcCityStateBox, 1, 2);
+                        rightGrid.add(new Label("Postal & Country"), 0, 3);
+                        rightGrid.add(srcPostalCountryBox, 1, 3);
+
+                        // Destination Address section
+                        rightGrid.add(dstAddressLabel, 0, 4, 2, 1);
+                        rightGrid.add(new Label("Street"), 0, 5);
+                        rightGrid.add(dstStreet, 1, 5);
+                        rightGrid.add(new Label("City & State"), 0, 6);
+                        rightGrid.add(dstCityStateBox, 1, 6);
+                        rightGrid.add(new Label("Postal & Country"), 0, 7);
+                        rightGrid.add(dstPostalCountryBox, 1, 7);
+
+                        HBox formBox = new HBox(40, leftGrid, rightGrid);
+                        formBox.setPadding(new Insets(20));
+
+                        // --- Tabs for Parcels & Courier ---
+                        TabPane tabPane = new TabPane();
+                        tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
+
+                        // Parcels tab
+                        CustomTextField parcelSearch = new CustomTextField();
+                        parcelSearch.setPromptText("Search parcels...");
+                        parcelSearch
+                                .textProperty()
+                                .addListener(
+                                        (obs, old, nw) -> {
+                                            filteredParcels.setPredicate(
+                                                    p ->
+                                                            nw == null
+                                                                    || nw.isEmpty()
+                                                                    || p.getId()
+                                                                            .toLowerCase()
+                                                                            .contains(
+                                                                                    nw
+                                                                                            .toLowerCase())
+                                                                    || p.getType()
+                                                                            .toLowerCase()
+                                                                            .contains(
+                                                                                    nw
+                                                                                            .toLowerCase()));
+                                        });
+                        ListView<Parcel> parcelList = new ListView<>(filteredParcels);
+                        parcelList.setPrefHeight(180);
+                        parcelList.setCellFactory(
                                 tv ->
                                         new ListCell<>() {
+                                            private final CheckBox chk = new CheckBox();
+
+                                            {
+                                                chk.selectedProperty()
+                                                        .addListener(
+                                                                (o, ov, nv) -> {
+                                                                    if (getItem() != null) {
+                                                                        if (nv)
+                                                                            selectedParcels.add(
+                                                                                    getItem());
+                                                                        else
+                                                                            selectedParcels.remove(
+                                                                                    getItem());
+                                                                    }
+                                                                });
+                                            }
+
                                             @Override
                                             protected void updateItem(Parcel p, boolean empty) {
                                                 super.updateItem(p, empty);
-                                                setText(
-                                                        empty || p == null
-                                                                ? null
-                                                                : p.getId() + " – " + p.getType());
+                                                if (empty || p == null) {
+                                                    setGraphic(null);
+                                                } else {
+                                                    chk.setText(p.getId() + " – " + p.getType());
+                                                    chk.setSelected(selectedParcels.contains(p));
+                                                    setGraphic(chk);
+                                                }
                                             }
                                         });
-                        lvParcels.setPrefHeight(120);
+                        VBox parcelBox = new VBox(8, parcelSearch, parcelList);
+                        parcelBox.setPadding(new Insets(10));
+                        tabPane.getTabs().add(new Tab("Parcels", parcelBox));
 
-                        // Courier selection
-                        ObservableList<Courier> couriers =
-                                FXCollections.observableArrayList(
-                                        appState.getCourierService().getAllCouriersAsList());
-                        ComboBox<Courier> cbCourier = new ComboBox<>(couriers);
-                        cbCourier.setCellFactory(
+                        // Courier tab
+                        CustomTextField courierSearch = new CustomTextField();
+                        courierSearch.setPromptText("Search couriers...");
+                        courierSearch
+                                .textProperty()
+                                .addListener(
+                                        (obs, old, nw) -> {
+                                            filteredCouriers.setPredicate(
+                                                    c ->
+                                                            nw == null
+                                                                    || nw.isEmpty()
+                                                                    || c.getName()
+                                                                            .toLowerCase()
+                                                                            .contains(
+                                                                                    nw
+                                                                                            .toLowerCase()));
+                                        });
+                        ListView<Courier> courierList = new ListView<>(filteredCouriers);
+                        courierList.setPrefHeight(180);
+                        courierList.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
+                        courierList.setCellFactory(
                                 tv ->
                                         new ListCell<>() {
                                             @Override
@@ -164,97 +413,107 @@ public class ShipmentController {
                                                 setText(empty || c == null ? null : c.getName());
                                             }
                                         });
-                        cbCourier.setButtonCell(cbCourier.getCellFactory().call(null));
+                        VBox courierBox = new VBox(8, courierSearch, courierList);
+                        courierBox.setPadding(new Insets(10));
+                        tabPane.getTabs().add(new Tab("Courier", courierBox));
 
-                        // Lay out labels and controls
-                        int row = 0;
-                        form.add(new Label("Sender Name"), 0, row);
-                        form.add(txtSenderName, 1, row++);
-                        form.add(new Label("Sender Phone"), 0, row);
-                        form.add(txtSenderPhone, 1, row++);
-                        form.add(new Label("Recipient Name"), 0, row);
-                        form.add(txtRecipientName, 1, row++);
-                        form.add(new Label("Recipient Phone"), 0, row);
-                        form.add(txtRecipientPhone, 1, row++);
-                        form.add(new Label("Source Street"), 0, row);
-                        form.add(txtSrcStreet, 1, row++);
-                        form.add(new Label("Source City"), 0, row);
-                        form.add(txtSrcCity, 1, row++);
-                        form.add(new Label("Destination Street"), 0, row);
-                        form.add(txtDstStreet, 1, row++);
-                        form.add(new Label("Destination City"), 0, row);
-                        form.add(txtDstCity, 1, row++);
-                        form.add(new Label("Shipment Type"), 0, row);
-                        form.add(cbType, 1, row++);
-                        form.add(new Label("Select Parcels"), 0, row);
-                        form.add(lvParcels, 1, row++);
-                        form.add(new Label("Assign Courier"), 0, row);
-                        form.add(cbCourier, 1, row++);
+                        // --- Scrollable wrapper ---
+                        VBox content = new VBox(20, formBox, tabPane);
+                        ScrollPane scrollPane = new ScrollPane(content);
+                        scrollPane.setFitToWidth(true);
+                        scrollPane.setMaxHeight(600);
+                        StackPane dialogStackPane = new StackPane();
+                        NotificationPopup dialogNotification =
+                                new NotificationPopup(dialogStackPane);
+                        dialogStackPane.getChildren().add(scrollPane);
+                        dialog.getDialogPane().setContent(dialogStackPane);
 
-                        dialog.getDialogPane().setContent(form);
-
-                        // 3. Convert result to a Shipment when 'Create' is clicked
-                        dialog.setResultConverter(
-                                btn -> {
-                                    if (btn.getButtonData() == ButtonBar.ButtonData.OK_DONE) {
-                                        // Build source/dest Address
-                                        Address src =
-                                                new Address(
-                                                        txtSrcStreet.getText(),
-                                                        txtSrcCity.getText(),
-                                                        "",
-                                                        "",
-                                                        "");
-                                        Address dst =
-                                                new Address(
-                                                        txtDstStreet.getText(),
-                                                        txtDstCity.getText(),
-                                                        "",
-                                                        "",
-                                                        "");
-
-                                        // Choose shipment class
-                                        Shipment newShipment =
-                                                cbType.getValue().equals("Domestic")
-                                                        ? new DomesticShipment()
-                                                        : new InternationalShipment();
-
-                                        newShipment.setSenderName(txtSenderName.getText());
-                                        newShipment.setSenderPhoneNumber(txtSenderPhone.getText());
-                                        newShipment.setRecipientName(txtRecipientName.getText());
-                                        newShipment.setRecipientPhoneNumber(
-                                                txtRecipientPhone.getText());
-                                        newShipment.setSourceAddress(src);
-                                        newShipment.setDestinationAddress(dst);
-                                        newShipment.setCreatedDate(new Date());
-                                        newShipment.setUpdatedDate(new Date());
-                                        newShipment.setStatus(ShipmentStatus.WAITING_CONFIRMATION);
-
-                                        // Add selected parcels
-                                        lvParcels
-                                                .getSelectionModel()
-                                                .getSelectedItems()
-                                                .forEach(newShipment::addParcel);
-
-                                        // Assign courier
-                                        newShipment.setAssignedCourier(cbCourier.getValue());
-
-                                        return newShipment;
-                                    }
-                                    return null;
-                                });
-
-                        // 4. Show and handle
-                        Optional<Shipment> result = dialog.showAndWait();
-                        result.ifPresent(
-                                shipment -> {
+                        // --- Handle Create button using ShipmentBuilder ---
+                        Button createButton =
+                                (Button) dialog.getDialogPane().lookupButton(createType);
+                        createButton.addEventFilter(
+                                ActionEvent.ACTION,
+                                event -> {
                                     try {
-                                        appState.getShipmentService().createShipment(shipment);
-                                    } catch (Exception err) {
+                                        // Create addresses with all 5 fields
+                                        Address sourceAddress =
+                                                new Address(
+                                                        srcStreet.getText(),
+                                                        srcCity.getText(),
+                                                        srcState.getText(),
+                                                        srcPostalCode.getText(),
+                                                        srcCountry.getText());
+                                        Address destinationAddress =
+                                                new Address(
+                                                        dstStreet.getText(),
+                                                        dstCity.getText(),
+                                                        dstState.getText(),
+                                                        dstPostalCode.getText(),
+                                                        dstCountry.getText());
+
+                                        // Convert selected parcels to Map
+                                        Map<String, Parcel> parcelsMap = new HashMap<>();
+                                        selectedParcels.forEach(p -> parcelsMap.put(p.getId(), p));
+
+                                        // Get current date
+                                        Date now = new Date();
+
+                                        // Create ShipmentBuilder
+                                        ShipmentBuilder shipmentBuilder =
+                                                new ShipmentBuilder(appState.getShipmentService());
+
+                                        // Handle customs information for international shipments
+                                        if ("International".equals(typeCombo.getValue())) {
+                                            if (taxCode.getText().trim().isEmpty()
+                                                    || taxDocPath.getText().trim().isEmpty()) {
+                                                throw new IllegalArgumentException(
+                                                        "Tax code and tax document are required for international shipments");
+                                            }
+
+                                            CustomsInformation customsInfo =
+                                                    new CustomsInformation(
+                                                            taxCode.getText().trim(),
+                                                            taxDocPath.getText().trim());
+                                            shipmentBuilder.setCustomsInformation(customsInfo);
+                                        }
+
+                                        // Build the shipment
+                                        Shipment s =
+                                                shipmentBuilder.build(
+                                                        typeCombo.getValue().toUpperCase(),
+                                                        sourceAddress,
+                                                        destinationAddress,
+                                                        parcelsMap,
+                                                        now,
+                                                        now,
+                                                        senderName.getText(),
+                                                        senderPhone.getText(),
+                                                        recipientName.getText(),
+                                                        recipientPhone.getText());
+
+                                        Courier selectedCourier =
+                                                courierList.getSelectionModel().getSelectedItem();
+                                        if (selectedCourier != null) {
+                                            s.setAssignedCourier(selectedCourier);
+                                        }
+
+                                        // Save the shipment
+                                        appState.getShipmentService().createShipment(s);
+                                        allShipments.add(s);
+                                        refreshTable();
                                         parentController.showNotification(
-                                                err.getMessage(), NotificationType.ERROR);
+                                                "Shipment created successfully",
+                                                NotificationType.SUCCESS);
+                                        dialog.close();
+
+                                    } catch (Exception ex) {
+                                        event.consume(); // keep dialog open
+                                        dialogNotification.show(
+                                                ex.getMessage(), NotificationType.ERROR);
                                     }
                                 });
+
+                        dialog.show();
                     } catch (Exception err) {
                         parentController.showNotification(err.getMessage(), NotificationType.ERROR);
                     }

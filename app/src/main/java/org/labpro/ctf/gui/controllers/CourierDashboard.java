@@ -280,7 +280,7 @@ public class CourierDashboard {
                                                             btnType -> {
                                                                 if (btnType.getButtonData()
                                                                         == ButtonData.OK_DONE) {
-                                                                    // TODO: persist via 
+                                                                    // TODO: persist via
                                                                     // service
                                                                     parentController
                                                                             .showNotification(
