@@ -3,7 +3,7 @@
     "id" : "settings",
     "currentTheme" : "Primer Light",
     "loadedPluginPaths" : [ ],
-    "storageFormat" : "XML",
-    "folderPath" : "/home/kurond/Kuliah/OOP/if2010-tubes-2-2425-ctf/app/data/XML"
+    "storageFormat" : "JSON",
+    "folderPath" : "data/JSON"
   }
 }
