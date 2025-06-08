@@ -95,9 +95,17 @@ public class MainController {
         } else {
             screenController.setScreen("courierDashboard");
             Courier curUser = (Courier) appState.getCurrentUser();
-            if (curUser.isEnableNotification()) {
-                showNotification("Pengiriman baru ditugaskan!", NotificationType.INFO);
-                curUser.disableNotification();
+
+            try {
+                if (curUser.isEnableNotification()) {
+                    showNotification("Pengiriman baru ditugaskan!", NotificationType.INFO);
+                    curUser.disableNotification();
+                    appState.getUserService().updateUser(curUser);
+                }
+            } catch (Exception e) {
+                showNotification(
+                        "Failed to update notification status: " + e.getMessage(),
+                        NotificationType.ERROR);
             }
         }
 

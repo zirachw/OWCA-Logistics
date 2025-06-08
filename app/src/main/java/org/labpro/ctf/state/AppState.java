@@ -55,7 +55,8 @@ public class AppState {
         try {
             userSettings = Settings.load();
             this.currentTheme = userSettings.getCurrentTheme();
-            System.out.println("Loaded settings - Theme: " + this.currentTheme);
+            // Load Pluginnya
+            loadPluginsFromSettings();
         } catch (Exception e) {
             System.err.println("Failed to load settings: " + e.getMessage());
             userSettings = new Settings();
