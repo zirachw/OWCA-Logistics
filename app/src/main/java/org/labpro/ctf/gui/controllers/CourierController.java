@@ -378,7 +378,11 @@ public class CourierController {
             Collection<? extends Courier> results = searcher.search(criteria);
             allCouriers.setAll(results);
 
-            refreshTable();
+            int oldIndex = pagination.getCurrentPageIndex();
+            setupPagination(); // updates pageCount and factory
+            // make sure we’re not past the last page:
+            int newPageIndex = Math.min(oldIndex, pagination.getPageCount() - 1);
+            pagination.setCurrentPageIndex(newPageIndex);
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
