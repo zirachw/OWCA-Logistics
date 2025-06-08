@@ -56,6 +56,7 @@ public class MainController {
         loadBuiltInPages();
         loadPluginPagesAtStartup();
 
+        // Set default screen based on user role
         if (appState.isAdmin()) {
             screenController.setScreen("shipment");
         } else {
@@ -135,12 +136,23 @@ public class MainController {
             screenController.addScreen("settings", settingsRoot);
 
         } catch (IOException e) {
-            throw new Exception("[Loading Error] - Failed to load built-in pages.");
+            throw new Exception(
+                    "[Loading Error] - Failed to load built-in pages: " + e.getMessage());
         }
     }
 
     private void loadPluginPagesAtStartup() {
-        // TODO
+        // Load any plugins that were previously loaded and saved
+        if (appState != null && appState.getLoadedPlugins() != null) {
+            for (AppPlugin plugin : appState.getLoadedPlugins()) {
+                try {
+                    registerPluginInstance(plugin);
+                } catch (Exception e) {
+                    System.err.println("Failed to load plugin at startup: " + e.getMessage());
+                    e.printStackTrace();
+                }
+            }
+        }
     }
 
     public void registerPluginInstance(AppPlugin plugin) throws Exception {
@@ -157,8 +169,48 @@ public class MainController {
         // Register it with the ScreenController
         screenController.addScreen(pluginName, pluginView);
 
-        // Create & insert the sidebar Button… (same as before)
-        Button pluginButton = new Button(pluginName);
+        // Create & insert the sidebar Button
+        Button pluginButton = createPluginButton(pluginName, plugin);
+
+        // Add separator if this is the first plugin
+        ensurePluginSeparatorExists();
+
+        // Add the button to sidebar
+        sidebar.getChildren().add(pluginButton);
+    }
+
+    /**
+     * Unregisters a plugin from the UI
+     *
+     * @param pluginName The name of the plugin to unregister
+     */
+    public void unregisterPlugin(String pluginName) {
+        // Remove from screen controller
+        screenController.removeScreen(pluginName);
+
+        // Remove button from sidebar
+        Button pluginButton = findPluginButton(pluginName);
+        if (pluginButton != null) {
+            sidebar.getChildren().remove(pluginButton);
+        }
+
+        // Remove separator if no plugins remain
+        removePluginSeparatorIfNeeded();
+
+        // If the removed plugin was currently displayed, switch to default screen
+        if (screenController.getCurrentScreen() != null
+                && screenController.getCurrentScreen().equals(pluginName)) {
+            if (appState.isAdmin()) {
+                screenController.setScreen("shipment");
+            } else {
+                screenController.setScreen("courierDashboard");
+            }
+        }
+    }
+
+    /** Creates a button for a plugin */
+    private Button createPluginButton(String pluginName, AppPlugin plugin) {
+        Button pluginButton = new Button(isExpanded ? pluginName : "");
         pluginButton.setId(pluginName);
         pluginButton.setMaxWidth(Double.MAX_VALUE);
         pluginButton.getStyleClass().add("nav-btn");
@@ -171,12 +223,48 @@ public class MainController {
 
         pluginButton.setOnAction(evt -> screenController.setScreen(pluginName));
 
+        return pluginButton;
+    }
+
+    /** Finds a plugin button by plugin name */
+    private Button findPluginButton(String pluginName) {
+        return sidebar.getChildren().stream()
+                .filter(node -> node instanceof Button)
+                .map(node -> (Button) node)
+                .filter(button -> pluginName.equals(button.getId()))
+                .findFirst()
+                .orElse(null);
+    }
+
+    /** Ensures the plugin separator exists */
+    private void ensurePluginSeparatorExists() {
         if (sidebar.lookup("#plugin-separator") == null) {
             Separator sep = new Separator();
             sep.setId("plugin-separator");
             sidebar.getChildren().add(sep);
         }
-        sidebar.getChildren().add(pluginButton);
+    }
+
+    /** Removes the plugin separator if no plugin buttons remain */
+    private void removePluginSeparatorIfNeeded() {
+        boolean hasPluginButtons =
+                sidebar.getChildren().stream()
+                        .filter(node -> node instanceof Button)
+                        .map(node -> (Button) node)
+                        .anyMatch(button -> !isBuiltInButton(button));
+
+        if (!hasPluginButtons) {
+            Node separator = sidebar.lookup("#plugin-separator");
+            if (separator != null) {
+                sidebar.getChildren().remove(separator);
+            }
+        }
+    }
+
+    /** Checks if a button is a built-in button */
+    private boolean isBuiltInButton(Button button) {
+        return List.of(btnCourier, btnParcel, btnShipment, btnSettings, btnLogout, toggleButton)
+                .contains(button);
     }
 
     @FXML
@@ -196,18 +284,14 @@ public class MainController {
             // Hide all texts
             Stream.of(btnCourier, btnParcel, btnShipment, btnSettings, btnLogout)
                     .forEach(b -> b.setText(""));
+
+            // Hide plugin button texts
             sidebar.getChildren().stream()
                     .filter(n -> n instanceof Button && n != toggleButton)
                     .map(n -> (Button) n)
                     .forEach(
                             b -> {
-                                if (!List.of(
-                                                btnCourier,
-                                                btnParcel,
-                                                btnShipment,
-                                                btnSettings,
-                                                btnLogout)
-                                        .contains(b)) {
+                                if (!isBuiltInButton(b)) {
                                     b.setText("");
                                 }
                             });
@@ -239,13 +323,7 @@ public class MainController {
                     .map(n -> (Button) n)
                     .forEach(
                             b -> {
-                                if (!List.of(
-                                                btnCourier,
-                                                btnParcel,
-                                                btnShipment,
-                                                btnSettings,
-                                                btnLogout)
-                                        .contains(b)) {
+                                if (!isBuiltInButton(b)) {
                                     b.setText(b.getId());
                                 }
                             });
@@ -289,7 +367,7 @@ public class MainController {
             Parent loginRoot = FXMLLoader.load(getClass().getResource("/fxml/login.fxml"));
             sidebar.getScene().setRoot(loginRoot);
         } catch (IOException e) {
-            throw new Exception("[Logout Error] - Failed to load login view.");
+            throw new Exception("[Logout Error] - Failed to load login view: " + e.getMessage());
         }
     }
 
