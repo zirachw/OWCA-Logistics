@@ -952,7 +952,7 @@ public class ShipmentController {
     private void refreshTable() {
         allShipments.clear();
         try {
-            allShipments.addAll(appState.getShipmentService().getAllShipmentsAsList());
+            allShipments.addAll(appState.getShipmentService().getAllForRefresh());
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
@@ -990,7 +990,12 @@ public class ShipmentController {
             Collection<? extends Shipment> results = searcher.search(criteria);
             allShipments.setAll(results);
 
-            refreshTable();
+            // recompute pagination & refresh
+            int oldIndex = pagination.getCurrentPageIndex();
+            setupPagination(); // updates pageCount and factory
+            // make sure we’re not past the last page:
+            int newPageIndex = Math.min(oldIndex, pagination.getPageCount() - 1);
+            pagination.setCurrentPageIndex(newPageIndex);
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }

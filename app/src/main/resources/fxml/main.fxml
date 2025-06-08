@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -15,57 +19,74 @@
         <BorderPane stylesheets="@../css/styles.css">
             <left>
                 <VBox fx:id="sidebar" spacing="10" styleClass="sidebar-expanded" BorderPane.alignment="CENTER">
-               <HBox alignment="TOP_RIGHT">
-                  <children>
-                          <Button fx:id="toggleButton" minWidth="40" onAction="#handleToggle" styleClass="collapse-btn">
-                          <graphic>
-                              <FontIcon iconLiteral="mdi2b-backburger" iconSize="32" />
-                          </graphic>
-                          </Button>
-                  </children>
-               </HBox>
+                    <!-- Toggle Button at Top Right -->
+                    <HBox alignment="TOP_RIGHT" styleClass="toggle-section">
+                        <Button fx:id="toggleButton" minWidth="40" onAction="#handleToggle" styleClass="collapse-btn">
+                            <graphic>
+                                <FontIcon iconLiteral="mdi2b-backburger" iconSize="24" />
+                            </graphic>
+                        </Button>
+                    </HBox>
+                    
+                    <!-- Profile Section -->
+                    <VBox fx:id="profileSection" alignment="CENTER" spacing="8" styleClass="profile-section">
+                        <MenuButton fx:id="profileMenuButton" styleClass="profile-menu-button">
+                            <graphic>
+                                <HBox fx:id="profileContent" alignment="CENTER_LEFT" spacing="12" styleClass="profile-content">
+                                    <ImageView fx:id="profileImage" fitHeight="40" fitWidth="40" styleClass="profile-image" />
+                                    <VBox fx:id="profileText" alignment="CENTER_LEFT" spacing="2" styleClass="profile-text">
+                                        <Label fx:id="profileName" styleClass="profile-name" text="Atmint" />
+                                        <Label fx:id="profileRole" styleClass="profile-role" text="Administrator" />
+                                    </VBox>
+                                </HBox>
+                            </graphic>
+                            <items>
+                                <MenuItem fx:id="logoutMenuItem" onAction="#handleLogout" text="Logout">
+                                    <graphic>
+                                        <FontIcon iconLiteral="mdi2l-logout" iconSize="16" />
+                                    </graphic>
+                                </MenuItem>
+                            </items>
+                        </MenuButton>
+                    </VBox>
+                    
                     <Separator />
+                    
+                    <!-- Navigation Buttons -->
                     <Button fx:id="btnShipment" onAction="#showShipment" styleClass="nav-btn">
                         <text>Shipment</text>
-                    <graphic>
-                        <FontIcon iconLiteral="mdi2t-truck-fast-outline" iconSize="32" />
-                    </graphic>
+                        <graphic>
+                            <FontIcon iconLiteral="mdi2t-truck-fast-outline" iconSize="32" />
+                        </graphic>
                     </Button>
                     <Button fx:id="btnCourier" onAction="#showCourier" styleClass="nav-btn">
                         <text>Courier</text>
-                    <graphic>
-                        <FontIcon iconLiteral="mdi2a-account-tie-hat" iconSize="32" />
-                    </graphic>
+                        <graphic>
+                            <FontIcon iconLiteral="mdi2a-account-tie-hat" iconSize="32" />
+                        </graphic>
                     </Button>
                     <Button fx:id="btnParcel" onAction="#showParcel" styleClass="nav-btn">
                         <text>Parcel</text>
-                    <graphic>
-                        <FontIcon iconLiteral="mdi2p-package-variant-closed" iconSize="32" />
-                    </graphic>
+                        <graphic>
+                            <FontIcon iconLiteral="mdi2p-package-variant-closed" iconSize="32" />
+                        </graphic>
                     </Button>
                     <Button fx:id="btnCourierDashboard" onAction="#showCourierDashboard" styleClass="nav-btn">
                         <text>Dashboard</text>
-                    <graphic>
-                        <FontIcon iconLiteral="mdi2t-truck-fast-outline" iconSize="32" />
-                    </graphic>
+                        <graphic>
+                            <FontIcon iconLiteral="mdi2t-truck-fast-outline" iconSize="32" />
+                        </graphic>
                     </Button>
+                    
                     <Region VBox.vgrow="ALWAYS" />
+                    
+                    <!-- Bottom Section -->
                     <Button fx:id="btnSettings" onAction="#showSettings" styleClass="nav-btn">
                         <text>Settings</text>
-                    <graphic>
-                        <FontIcon iconLiteral="mdi2c-cog" iconSize="32" />
-                    </graphic>
+                        <graphic>
+                            <FontIcon iconLiteral="mdi2c-cog" iconSize="32" />
+                        </graphic>
                     </Button>
-                 <HBox alignment="CENTER">
-                    <children>
-              
-                          <Button fx:id="btnLogout" onAction="#handleLogout" styleClass="nav-btn logout-btn" text="Logout">
-                          <graphic>
-                              <FontIcon iconLiteral="mdi2l-logout" iconSize="32" />
-                          </graphic>
-                          </Button>
-                    </children>
-                 </HBox>
                 </VBox>
             </left>
             <center>

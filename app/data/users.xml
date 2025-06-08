@@ -1,0 +1,14 @@
+<HashMap>
+  <579ccfd6-c9f1-46c4-8720-d1b8dfb67e00>
+    <id>579ccfd6-c9f1-46c4-8720-d1b8dfb67e00</id>
+    <name>Perry Platypus</name>
+    <username>perry</username>
+    <passwordHash>c6a4b2560aa1e542b9c2f3859f2c3ee9</passwordHash>
+    <gender>MALE</gender>
+    <profilePicturePath>profiles/perry.png</profilePicturePath>
+    <birthDate>2000</birthDate>
+    <birthDate>3</birthDate>
+    <birthDate>15</birthDate>
+    <userType>ADMIN</userType>
+  </579ccfd6-c9f1-46c4-8720-d1b8dfb67e00>
+</HashMap>

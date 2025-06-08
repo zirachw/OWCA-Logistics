@@ -29,14 +29,20 @@ public class LoginController {
         try {
             User authenticatedUser = appState.getAuthService().authenticate(user, pass);
             if (authenticatedUser != null) {
-                appState.setCurrentUser(authenticatedUser);
+                // Load the full user data from the service, not just the minimal authenticated user
+                User fullUser = appState.getUserService().findByUsername(user);
+                if (fullUser != null) {
+                    appState.setCurrentUser(fullUser);
+                } else {
+                    appState.setCurrentUser(authenticatedUser);
+                }
 
                 if (authenticatedUser.getUserType().equals("ADMIN")) {
                     appState.setAuthenticated(true);
                 }
 
                 try {
-                    // sementara buat admin, nanti tambah logic buat ke menu kurir
+                    // Load main view
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
                     Parent mainRoot = loader.load();
 
@@ -58,7 +64,6 @@ public class LoginController {
                 errorLabel.setText("Invalid username or password.");
             }
         } catch (Exception e) {
-
             errorLabel.setText(e.getMessage());
         }
     }

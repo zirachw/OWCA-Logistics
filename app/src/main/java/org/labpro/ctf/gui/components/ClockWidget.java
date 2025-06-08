@@ -68,23 +68,42 @@ public class ClockWidget extends VBox implements ClockService.ClockUpdateListene
     /** Update display in collapsed mode */
     public void setCollapsedMode(boolean collapsed) {
         if (collapsed) {
+            // In collapsed mode, show full time on two lines but smaller
             dateLabel.setVisible(false);
             dateLabel.setManaged(false);
+
+            // Make time label smaller but keep all digits
             timeLabel.setStyle(
                     "-fx-font-family: 'Courier New', monospace; "
-                            + "-fx-font-size: 10px; "
+                            + "-fx-font-size: 8px; " // Smaller font for collapsed mode
                             + "-fx-font-weight: bold; "
                             + "-fx-text-fill: -color-fg-default;");
-            this.setPadding(new Insets(3, 2, 3, 2));
+
+            // Adjust padding for collapsed mode
+            this.setPadding(new Insets(2, 1, 2, 1));
+
+            // Set smaller width constraints
+            this.setMaxWidth(50);
+            this.setPrefWidth(50);
+            this.setMinWidth(50);
+
         } else {
+            // In expanded mode, show both time and date normally
             dateLabel.setVisible(true);
             dateLabel.setManaged(true);
+
             timeLabel.setStyle(
                     "-fx-font-family: 'Courier New', monospace; "
                             + "-fx-font-size: 14px; "
                             + "-fx-font-weight: bold; "
                             + "-fx-text-fill: -color-fg-default;");
+
             this.setPadding(new Insets(5, 5, 5, 5));
+
+            // Reset width constraints
+            this.setMaxWidth(Double.MAX_VALUE);
+            this.setPrefWidth(-1);
+            this.setMinWidth(-1);
         }
     }
 

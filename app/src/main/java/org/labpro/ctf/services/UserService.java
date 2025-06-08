@@ -42,6 +42,10 @@ public class UserService {
         return userRepo.getAll();
     }
 
+    public List<User> getAllForRefresh() throws Exception {
+        return new ArrayList<>(userRepo.getAll().values());
+    }
+
     /** Find by user‐ID. */
     public User getUserById(String userId) throws Exception {
         userRepo.loadAllAsMap();

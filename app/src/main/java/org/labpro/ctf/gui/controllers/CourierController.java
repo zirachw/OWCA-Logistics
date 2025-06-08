@@ -20,7 +20,6 @@ import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
-import javafx.scene.control.TableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -349,7 +348,7 @@ public class CourierController {
     private void refreshTable() {
         allCouriers.clear();
         try {
-            allCouriers.addAll(appState.getCourierService().getAllCouriersAsList());
+            allCouriers.addAll(appState.getCourierService().getAllForRefresh());
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
@@ -383,7 +382,11 @@ public class CourierController {
             Collection<? extends Courier> results = searcher.search(criteria);
             allCouriers.setAll(results);
 
-            refreshTable();
+            int oldIndex = pagination.getCurrentPageIndex();
+            setupPagination(); // updates pageCount and factory
+            // make sure we’re not past the last page:
+            int newPageIndex = Math.min(oldIndex, pagination.getPageCount() - 1);
+            pagination.setCurrentPageIndex(newPageIndex);
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }

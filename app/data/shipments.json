@@ -1,350 +1,174 @@
 {
-  "821faec3-de73-40b9-8b54-817bdd971e3d" : {
-    "id" : "821faec3-de73-40b9-8b54-817bdd971e3d",
-    "trackingNumber" : "DOM04618",
+  "1" : {
+    "id" : "1",
+    "trackingNumber" : "CTF1",
     "sourceAddress" : {
       "streetAddress" : "123 Main St",
-      "city" : "Danville",
-      "state" : "TX",
-      "postalCode" : "36473",
-      "country" : "United States"
+      "city" : "Anytown",
+      "state" : "State",
+      "postalCode" : "12345",
+      "country" : "Indonesia"
     },
     "destinationAddress" : {
-      "streetAddress" : "321 Pine Blvd",
-      "city" : "Tri-State Area",
-      "state" : "CA",
-      "postalCode" : "60975",
-      "country" : "United States"
+      "streetAddress" : "456 Oak Ave",
+      "city" : "Othertown",
+      "state" : "State",
+      "postalCode" : "67890",
+      "country" : "Indonesia"
     },
     "status" : "WAITING_CONFIRMATION",
-    "createdDate" : 1749280441015,
-    "updatedDate" : 1749885241015,
-    "senderName" : "Sender 5",
-    "senderPhoneNumber" : "123-456-1004",
-    "recipientName" : "Recipient 5",
-    "recipientPhoneNumber" : "987-654-2004",
+    "createdDate" : 1749366585973,
+    "updatedDate" : 1749366585973,
+    "senderName" : "Sender Person",
+    "senderPhoneNumber" : "081234567890",
+    "recipientName" : "Recipient Person",
+    "recipientPhoneNumber" : "089876543210",
     "logStatusList" : [ ],
-    "assignedCourierName" : "Candace Flynn",
-    "parcelID" : [ "df49e63c-28c0-4843-a8de-2b1cc7d83f9f", "139b67c9-490a-4dca-900f-ed1682938372" ],
+    "assignedCourierName" : "John Delivery",
+    "parcelID" : [ "1", "2" ],
     "assignedCourier" : {
       "userType" : "COURIER",
-      "id" : "6860dd83-8c58-4b13-90ac-c0e8f05eb5a9",
-      "name" : "Candace Flynn",
-      "username" : "candace",
-      "passwordHash" : "31bef6adbf57f3809dc844878db5b88d",
-      "gender" : "FEMALE",
-      "profilePicturePath" : "profiles/candace.png",
-      "birthDate" : [ 1995, 7, 11 ],
-      "enableNotification" : false,
-      "userType" : "COURIER"
-    },
-    "shipmentType" : "DOMESTIC"
-  },
-  "f1428fdf-5cee-40b7-b545-d9dc55a73a8f" : {
-    "id" : "f1428fdf-5cee-40b7-b545-d9dc55a73a8f",
-    "trackingNumber" : "INT69568",
-    "sourceAddress" : {
-      "streetAddress" : "789 Oak Rd",
-      "city" : "Danville",
-      "state" : "GA",
-      "postalCode" : "63479",
-      "country" : "United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "123 Main St",
-      "city" : "Mexico",
-      "state" : "OH",
-      "postalCode" : "91380",
-      "country" : "United States"
-    },
-    "status" : "WAITING_CONFIRMATION",
-    "createdDate" : 1749280441019,
-    "updatedDate" : 1750317241019,
-    "senderName" : "Int Sender 1",
-    "senderPhoneNumber" : "123-789-3000",
-    "recipientName" : "Int Recipient 1",
-    "recipientPhoneNumber" : "789-123-4000",
-    "logStatusList" : [ ],
-    "assignedCourier" : {
-    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
-    "name" : "Heinz Doofenshmirtz",
-    "username" : "doof",
-    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
-    "gender" : "MALE",
-    "profilePicturePath" : "profiles/doof.png",
-    "birthDate" : [ 1975, 6, 10 ],
-    "userType" : "COURIER"
-    },
-    "customsInformation" : {
-      "taxCode" : "CTF-TAX-94531",
-      "taxDocumentPath" : "docs/customs/doc_1.pdf"
-    },
-    "parcelID" : [ ],
-    "assignedCourier" : null,
-    "shipmentType" : "INTERNATIONAL"
-  },
-  "dfbaa188-d46b-4b09-ac79-facb6a0a3682" : {
-    "id" : "dfbaa188-d46b-4b09-ac79-facb6a0a3682",
-    "trackingNumber" : "INT12457",
-    "sourceAddress" : {
-      "streetAddress" : "654 Maple Dr",
-      "city" : "Danville",
-      "state" : "CA",
-      "postalCode" : "75203",
-      "country" : "United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "246 Birch Way",
-      "city" : "Germany",
-      "state" : "GA",
-      "postalCode" : "56254",
-      "country" : "United States"
-    },
-    "status" : "FAILED",
-    "createdDate" : 1749280441023,
-    "updatedDate" : 1749885241023,
-    "senderName" : "Int Sender 2",
-    "senderPhoneNumber" : "123-789-3001",
-    "recipientName" : "Int Recipient 2",
-    "recipientPhoneNumber" : "789-123-4001",
-    "logStatusList" : [ ],
-    "assignedCourier" : {
-    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
-    "name" : "Heinz Doofenshmirtz",
-    "username" : "doof",
-    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
-    "gender" : "MALE",
-    "profilePicturePath" : "profiles/doof.png",
-    "birthDate" : [ 1975, 6, 10 ],
-    "userType" : "COURIER"
-    },
-    "customsInformation" : {
-      "taxCode" : "CTF-TAX-98842",
-      "taxDocumentPath" : "docs/customs/doc_2.pdf"
-    },
-    "parcelID" : [ "139b67c9-490a-4dca-900f-ed1682938372", "6838af86-3d77-4d7f-b54e-80e639235423", "a8a00acc-c9da-4c71-bad7-5ca22b15ea38" ],
-    "assignedCourier" : null,
-    "shipmentType" : "INTERNATIONAL"
-  },
-  "04e8f315-d5d9-4ea4-acbc-1bd2405cc156" : {
-    "id" : "04e8f315-d5d9-4ea4-acbc-1bd2405cc156",
-    "trackingNumber" : "DOM48710",
-    "sourceAddress" : {
-      "streetAddress" : "987 Cedar Ln",
-      "city" : "Danville",
-      "state" : "GA",
-      "postalCode" : "58067",
-      "country" : "United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "789 Oak Rd",
-      "city" : "Tri-State Area",
-      "state" : "GA",
-      "postalCode" : "18306",
-      "country" : "United States"
-    },
-    "status" : "WAITING_CONFIRMATION",
-    "createdDate" : 1749280441006,
-    "updatedDate" : 1750058041006,
-    "senderName" : "Sender 1",
-    "senderPhoneNumber" : "123-456-1000",
-    "recipientName" : "Recipient 1",
-    "recipientPhoneNumber" : "987-654-2000",
-    "logStatusList" : [ ],
-    "assignedCourier" : {
-    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
-    "name" : "Heinz Doofenshmirtz",
-    "username" : "doof",
-    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
-    "gender" : "MALE",
-    "profilePicturePath" : "profiles/doof.png",
-    "birthDate" : [ 1975, 6, 10 ],
-    "userType" : "COURIER"
-    },
-    "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc", "139b67c9-490a-4dca-900f-ed1682938372" ],
-    "assignedCourier" : {
-      "userType" : "COURIER",
-      "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
-      "name" : "Heinz Doofenshmirtz",
-      "username" : "doof",
-      "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
+      "id" : "11",
+      "name" : "John Delivery",
+      "username" : "jdelivery",
+      "passwordHash" : "f14f98bbc376f47a5d1a996fda787d35",
       "gender" : "MALE",
-      "profilePicturePath" : "profiles/doof.png",
-      "birthDate" : [ 1975, 6, 10 ],
+      "profilePicturePath" : "/profiles/jdelivery.jpg",
+      "birthDate" : [ 1995, 5, 15 ],
       "enableNotification" : false,
       "userType" : "COURIER"
     },
     "shipmentType" : "DOMESTIC"
   },
-  "b8c11336-8f18-4e72-a19b-71eda8340f72" : {
-    "id" : "b8c11336-8f18-4e72-a19b-71eda8340f72",
-    "trackingNumber" : "DOM70326",
+  "2" : {
+    "id" : "2",
+    "trackingNumber" : "CTF2",
     "sourceAddress" : {
-      "streetAddress" : "456 Elm Ave",
-      "city" : "Danville",
-      "state" : "FL",
-      "postalCode" : "33576",
-      "country" : "United States"
-    },
-    "destinationAddress" : {
       "streetAddress" : "123 Main St",
-      "city" : "Tri-State Area",
-      "state" : "PA",
-      "postalCode" : "53166",
-      "country" : "United States"
-    },
-    "status" : "SHIPPED",
-    "createdDate" : 1749280441010,
-    "updatedDate" : 1749971641010,
-    "senderName" : "Sender 2",
-    "senderPhoneNumber" : "123-456-1001",
-    "recipientName" : "Recipient 2",
-    "recipientPhoneNumber" : "987-654-2001",
-    "logStatusList" : [ ],
-    "assignedCourier" : {
-    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
-    "name" : "Heinz Doofenshmirtz",
-    "username" : "doof",
-    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
-    "gender" : "MALE",
-    "profilePicturePath" : "profiles/doof.png",
-    "birthDate" : [ 1975, 6, 10 ],
-    "userType" : "COURIER"
-    },
-    "parcelID" : [ "d68dcba6-2ded-4032-b3fa-9412d3f3ef4b", "6838af86-3d77-4d7f-b54e-80e639235423" ],
-    "assignedCourier" : {
-      "userType" : "COURIER",
-      "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
-      "name" : "Heinz Doofenshmirtz",
-      "username" : "doof",
-      "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
-      "gender" : "MALE",
-      "profilePicturePath" : "profiles/doof.png",
-      "birthDate" : [ 1975, 6, 10 ],
-      "enableNotification" : false,
-      "userType" : "COURIER"
-    },
-    "shipmentType" : "DOMESTIC"
-  },
-  "3e28eeae-9bb4-4b77-b903-10bca5599007" : {
-    "id" : "3e28eeae-9bb4-4b77-b903-10bca5599007",
-    "trackingNumber" : "INT02628",
-    "sourceAddress" : {
-      "streetAddress" : "135 Spruce Ct",
-      "city" : "Danville",
-      "state" : "PA",
-      "postalCode" : "82435",
-      "country" : "United States"
+      "city" : "Anytown",
+      "state" : "State",
+      "postalCode" : "12345",
+      "country" : "Indonesia"
     },
     "destinationAddress" : {
-      "streetAddress" : "987 Cedar Ln",
-      "city" : "Australia",
-      "state" : "TX",
-      "postalCode" : "53577",
-      "country" : "United States"
-    },
-    "status" : "ARRIVED_AT_DESTINATION",
-    "createdDate" : 1749280441025,
-    "updatedDate" : 1750662841025,
-    "senderName" : "Int Sender 3",
-    "senderPhoneNumber" : "123-789-3002",
-    "recipientName" : "Int Recipient 3",
-    "recipientPhoneNumber" : "789-123-4002",
-    "logStatusList" : [ ],
-    "assignedCourier" : {
-    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
-    "name" : "Heinz Doofenshmirtz",
-    "username" : "doof",
-    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
-    "gender" : "MALE",
-    "profilePicturePath" : "profiles/doof.png",
-    "birthDate" : [ 1975, 6, 10 ],
-    "userType" : "COURIER"
-    },
-    "customsInformation" : {
-      "taxCode" : "CTF-TAX-56887",
-      "taxDocumentPath" : "docs/customs/doc_3.pdf"
-    },
-    "parcelID" : [ "df49e63c-28c0-4843-a8de-2b1cc7d83f9f" ],
-    "assignedCourier" : null,
-    "shipmentType" : "INTERNATIONAL"
-  },
-  "3c7b6e6b-d20f-4094-8bc0-d553c0d7c586" : {
-    "id" : "3c7b6e6b-d20f-4094-8bc0-d553c0d7c586",
-    "trackingNumber" : "DOM44563",
-    "sourceAddress" : {
-      "streetAddress" : "654 Maple Dr",
-      "city" : "Danville",
-      "state" : "PA",
-      "postalCode" : "06150",
-      "country" : "United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "123 Main St",
-      "city" : "Tri-State Area",
-      "state" : "GA",
-      "postalCode" : "48161",
-      "country" : "United States"
+      "streetAddress" : "789 Foreign Blvd",
+      "city" : "Foreign City",
+      "state" : "Province",
+      "postalCode" : "XYZ-123",
+      "country" : "Singapore"
     },
     "status" : "WAITING_CONFIRMATION",
-    "createdDate" : 1749280441011,
-    "updatedDate" : 1749798841011,
-    "senderName" : "Sender 3",
-    "senderPhoneNumber" : "123-456-1002",
-    "recipientName" : "Recipient 3",
-    "recipientPhoneNumber" : "987-654-2002",
+    "createdDate" : 1749366585973,
+    "updatedDate" : 1749366585973,
+    "senderName" : "International Sender",
+    "senderPhoneNumber" : "081234567891",
+    "recipientName" : "International Recipient",
+    "recipientPhoneNumber" : "6598765432",
     "logStatusList" : [ ],
-    "assignedCourier" : {
-    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
-    "name" : "Heinz Doofenshmirtz",
-    "username" : "doof",
-    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
-    "gender" : "MALE",
-    "profilePicturePath" : "profiles/doof.png",
-    "birthDate" : [ 1975, 6, 10 ],
-    "userType" : "COURIER"
+    "assignedCourierName" : "John Delivery",
+    "customsInformation" : {
+      "taxCode" : "PPN2025-CTF",
+      "taxDocumentPath" : "/data/pajak/invoice-123.pdf"
     },
-    "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc" ],
-    "assignedCourier" : null,
-    "shipmentType" : "DOMESTIC"
+    "parcelID" : [ "1", "2" ],
+    "assignedCourier" : {
+      "userType" : "COURIER",
+      "id" : "11",
+      "name" : "John Delivery",
+      "username" : "jdelivery",
+      "passwordHash" : "f14f98bbc376f47a5d1a996fda787d35",
+      "gender" : "MALE",
+      "profilePicturePath" : "/profiles/jdelivery.jpg",
+      "birthDate" : [ 1995, 5, 15 ],
+      "enableNotification" : false,
+      "userType" : "COURIER"
+    },
+    "shipmentType" : "INTERNATIONAL"
   },
-  "7a536453-1028-46c8-a069-77eef17d4646" : {
-    "id" : "7a536453-1028-46c8-a069-77eef17d4646",
-    "trackingNumber" : "DOM01134",
+  "3" : {
+    "id" : "3",
+    "trackingNumber" : "CTF3",
     "sourceAddress" : {
-      "streetAddress" : "987 Cedar Ln",
-      "city" : "Danville",
-      "state" : "IL",
-      "postalCode" : "57838",
-      "country" : "United States"
+      "streetAddress" : "123 Main St",
+      "city" : "Anytown",
+      "state" : "State",
+      "postalCode" : "12345",
+      "country" : "Indonesia"
     },
     "destinationAddress" : {
-      "streetAddress" : "246 Birch Way",
-      "city" : "Tri-State Area",
-      "state" : "NY",
-      "postalCode" : "56199",
-      "country" : "United States"
+      "streetAddress" : "456 Oak Ave",
+      "city" : "Othertown",
+      "state" : "State",
+      "postalCode" : "67890",
+      "country" : "Indonesia"
     },
-    "status" : "FAILED",
-    "createdDate" : 1749280441013,
-    "updatedDate" : 1749885241013,
-    "senderName" : "Sender 4",
-    "senderPhoneNumber" : "123-456-1003",
-    "recipientName" : "Recipient 4",
-    "recipientPhoneNumber" : "987-654-2003",
+    "status" : "WAITING_CONFIRMATION",
+    "createdDate" : 1749367242260,
+    "updatedDate" : 1749367242260,
+    "senderName" : "Sender Person",
+    "senderPhoneNumber" : "081234567890",
+    "recipientName" : "Recipient Person",
+    "recipientPhoneNumber" : "089876543210",
     "logStatusList" : [ ],
+    "assignedCourierName" : "John Delivery",
+    "parcelID" : [ "11", "1" ],
     "assignedCourier" : {
-    "id" : "69f919f9-c619-4744-b0ce-ae71f5bf2bb5",
-    "name" : "Heinz Doofenshmirtz",
-    "username" : "doof",
-    "passwordHash" : "4777355f3c8799ecfe34c5d64f9a72be",
-    "gender" : "MALE",
-    "profilePicturePath" : "profiles/doof.png",
-    "birthDate" : [ 1975, 6, 10 ],
-    "userType" : "COURIER"
+      "userType" : "COURIER",
+      "id" : "11",
+      "name" : "John Delivery",
+      "username" : "jdelivery",
+      "passwordHash" : "f14f98bbc376f47a5d1a996fda787d35",
+      "gender" : "MALE",
+      "profilePicturePath" : "/profiles/jdelivery.jpg",
+      "birthDate" : [ 1995, 5, 15 ],
+      "enableNotification" : false,
+      "userType" : "COURIER"
     },
-    "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc", "df49e63c-28c0-4843-a8de-2b1cc7d83f9f" ],
-    "assignedCourier" : null,
     "shipmentType" : "DOMESTIC"
+  },
+  "4" : {
+    "id" : "4",
+    "trackingNumber" : "CTF4",
+    "sourceAddress" : {
+      "streetAddress" : "123 Main St",
+      "city" : "Anytown",
+      "state" : "State",
+      "postalCode" : "12345",
+      "country" : "Indonesia"
+    },
+    "destinationAddress" : {
+      "streetAddress" : "789 Foreign Blvd",
+      "city" : "Foreign City",
+      "state" : "Province",
+      "postalCode" : "XYZ-123",
+      "country" : "Singapore"
+    },
+    "status" : "WAITING_CONFIRMATION",
+    "createdDate" : 1749367242260,
+    "updatedDate" : 1749367242260,
+    "senderName" : "International Sender",
+    "senderPhoneNumber" : "081234567891",
+    "recipientName" : "International Recipient",
+    "recipientPhoneNumber" : "6598765432",
+    "logStatusList" : [ ],
+    "assignedCourierName" : "John Delivery",
+    "customsInformation" : {
+      "taxCode" : "PPN2025-CTF",
+      "taxDocumentPath" : "/data/pajak/invoice-123.pdf"
+    },
+    "parcelID" : [ "11", "1" ],
+    "assignedCourier" : {
+      "userType" : "COURIER",
+      "id" : "11",
+      "name" : "John Delivery",
+      "username" : "jdelivery",
+      "passwordHash" : "f14f98bbc376f47a5d1a996fda787d35",
+      "gender" : "MALE",
+      "profilePicturePath" : "/profiles/jdelivery.jpg",
+      "birthDate" : [ 1995, 5, 15 ],
+      "enableNotification" : false,
+      "userType" : "COURIER"
+    },
+    "shipmentType" : "INTERNATIONAL"
   }
 }
