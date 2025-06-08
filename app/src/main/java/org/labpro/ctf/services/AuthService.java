@@ -15,7 +15,6 @@ public class AuthService {
         this.userService = userService;
     }
 
-    /** For backward compatibility (no repo/service injected) */
     public AuthService() {}
 
     public void setUserService(UserService userService) throws IllegalArgumentException {

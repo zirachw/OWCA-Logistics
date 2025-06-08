@@ -11,14 +11,23 @@ public class ParcelBuilder implements Builder<Parcel> {
         this.parcelService = parcelService;
     }
 
+    /**
+     * Build a new Parcel with the given parameters.
+     *
+     * @param length  the length of the parcel
+     * @param width   the width of the parcel
+     * @param height  the height of the parcel
+     * @param weight  the weight of the parcel
+     * @param type    the type of the parcel (e.g., "box", "envelope")
+     * @return a new UNREGISTERED Parcel instance with a unique ID
+     */
     public Parcel build(
-            boolean status,
             double length,
             double width,
             double height,
             double weight,
             String type) {
-        return new Parcel(createId(), status, length, width, height, weight, type);
+        return new Parcel(createId(), false, length, width, height, weight, type);
     }
 
     public String createId() {
