@@ -15,11 +15,11 @@ public class Parcel implements Identifiable {
     private String type;
 
     public Parcel() {
-        this.id = "";
+        this.id = "999";
         this.status = UNREGISTERED;
         this.dimension = new Dimension();
         this.weight = 0.0;
-        this.type = "";
+        this.type = "Null";
     }
 
     public Parcel(
@@ -35,7 +35,7 @@ public class Parcel implements Identifiable {
         this.status = status;
         this.dimension = new Dimension(length, width, height);
         this.weight = validateWeight(weight);
-        this.type = type;
+        this.type = validateType(type);
     }
 
     public String getId() {
@@ -87,6 +87,13 @@ public class Parcel implements Identifiable {
             throw new Exception("[Parcel Error] - Weight must be greater than zero.");
         }
         return weight;
+    }
+
+    private String validateType(String type) throws Exception {
+        if (type == null || type.isEmpty()) {
+            throw new Exception("[Parcel Error] - Type must not be null or empty.");
+        }
+        return type;
     }
 
     @Override

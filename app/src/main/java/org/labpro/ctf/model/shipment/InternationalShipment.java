@@ -28,7 +28,8 @@ public class InternationalShipment extends Shipment {
             String senderPhoneNumber,
             String recipientName,
             String recipientPhoneNumber,
-            CustomsInformation customsInformation) {
+            CustomsInformation customsInformation)
+            throws Exception {
         super(
                 id,
                 trackingNumber,
