@@ -16,6 +16,18 @@ public class UserBuilder implements Builder<User> {
         this.userService = userService;
     }
 
+    /**
+     * Build a new User (Admin or Courier) with the given parameters.
+     *
+     * @param userType the type of user ("ADMIN" or "COURIER")
+     * @param name the name of the user
+     * @param username the username of the user
+     * @param password the password of the
+     * @param gender the gender of the user
+     * @param birthDate the birth date of the user
+     * @param profilePicturePath the path to the user's profile picture
+     * @return a new User instance with a unique ID
+     */
     public User build(
             String userType,
             String name,

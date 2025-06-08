@@ -39,7 +39,7 @@ class ShipmentServiceTest {
         shipmentRepo.setParcelRepository(parcelRepo);
 
         shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
-        parcelService = new ParcelService(parcelRepo, shipmentService);
+        parcelService = new ParcelService(parcelRepo, shipmentRepo);
     }
 
     // Helper to create a shipment

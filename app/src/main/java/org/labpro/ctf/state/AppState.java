@@ -64,8 +64,8 @@ public class AppState {
         this.userService = new UserService(userRepo);
         this.authService = new AuthService(userService);
         this.shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
-        this.parcelService = new ParcelService(parcelRepo, shipmentService);
-        this.courierService = new CourierService(userRepo, shipmentService);
+        this.parcelService = new ParcelService(parcelRepo, shipmentRepo);
+        this.courierService = new CourierService(userRepo, shipmentRepo);
     }
 
     // Getters for repositories

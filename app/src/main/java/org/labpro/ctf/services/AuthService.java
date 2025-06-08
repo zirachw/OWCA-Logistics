@@ -8,21 +8,30 @@ public class AuthService {
 
     private UserService userService;
 
-    public AuthService(UserService userService) {
+    public AuthService(UserService userService) throws IllegalArgumentException {
+        if (userService == null) {
+            throw new IllegalArgumentException("UserService cannot be null");
+        }
         this.userService = userService;
     }
 
-    /** For backward compatibility (no repo/service injected) */
     public AuthService() {}
 
-    public void setUserService(UserService userService) {
+    public void setUserService(UserService userService) throws IllegalArgumentException {
+        if (userService == null) {
+            throw new IllegalArgumentException("UserService cannot be null");
+        }
         this.userService = userService;
     }
 
     /**
      * @return the authenticated User, or null if credentials fail
      */
-    public User authenticate(String username, String password) {
+    public User authenticate(String username, String password) throws IllegalArgumentException {
+        if (username == null || password == null) {
+            throw new IllegalArgumentException("Username and password cannot be null");
+        }
+
         User u = userService.findByUsername(username);
         if (u != null && u.comparePassword(password)) {
             System.err.println("Authenticated user: " + u.getName() + " (" + u.getUserType() + ")");

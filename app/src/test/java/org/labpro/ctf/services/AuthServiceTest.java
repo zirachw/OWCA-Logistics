@@ -35,9 +35,9 @@ class AuthServiceTest {
 
     @Test
     void testAuthenticateWithNullInputs() {
-        assertNull(authService.authenticate(null, null));
-        assertNull(authService.authenticate("user", null));
-        assertNull(authService.authenticate(null, "pass"));
+        assertThrows(IllegalArgumentException.class, () -> authService.authenticate(null, null));
+        assertThrows(IllegalArgumentException.class, () -> authService.authenticate("user", null));
+        assertThrows(IllegalArgumentException.class, () -> authService.authenticate(null, "pass"));
     }
 
     @Test
