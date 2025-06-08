@@ -11,7 +11,8 @@ public class ParcelRepository extends AbstractRepository<Parcel> {
      *
      * @param adapter the data store adapter for persisting Parcels
      */
-    public ParcelRepository(DataStoreAdapter<Parcel> adapter) {
+    public ParcelRepository(DataStoreAdapter<Parcel> adapter) throws Exception {
         super(adapter);
+        loadAllAsMap();
     }
 }
