@@ -28,6 +28,7 @@ import org.kordamp.ikonli.javafx.FontIcon;
 import org.labpro.ctf.gui.components.ClockWidget;
 import org.labpro.ctf.gui.components.NotificationPopup;
 import org.labpro.ctf.gui.components.NotificationPopup.NotificationType;
+import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.plugins.AppPlugin;
 import org.labpro.ctf.state.AppState;
 
@@ -92,6 +93,11 @@ public class MainController {
             screenController.setScreen("shipment");
         } else {
             screenController.setScreen("courierDashboard");
+            Courier curUser = (Courier) appState.getCurrentUser();
+            if (curUser.isEnableNotification()) {
+                showNotification("Pengiriman baru ditugaskan!", NotificationType.INFO);
+                curUser.disableNotification();
+            }
         }
 
         // Debug: Print current user info
