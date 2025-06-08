@@ -73,6 +73,8 @@ public class SettingsController {
         loadedPluginsList.setItems(loadedPluginsData);
         loadedPluginsList.getSelectionModel().setSelectionMode(SelectionMode.SINGLE);
 
+        updateLoadedPluginsDisplay();
+
         // Populate the theme selector
         themeComboBox.setItems(
                 FXCollections.observableArrayList(
@@ -147,7 +149,8 @@ public class SettingsController {
         // Set initial directory based on current path
         String currentPath = folderPathTextField.getText();
         if (currentPath != null && !currentPath.isEmpty()) {
-            File currentDir = new File(currentPath);
+            String absolutePath = convertToAbsolutePath(currentPath);
+            File currentDir = new File(absolutePath);
             if (currentDir.exists()) {
                 directoryChooser.setInitialDirectory(currentDir);
             }
@@ -157,15 +160,16 @@ public class SettingsController {
         File selectedDirectory = directoryChooser.showDialog(stage);
 
         if (selectedDirectory != null) {
-            String selectedPath = selectedDirectory.getAbsolutePath();
-            folderPathTextField.setText(selectedPath);
+            String selectedAbsolutePath = selectedDirectory.getAbsolutePath();
+            String relativePath = convertToRelativePath(selectedAbsolutePath);
 
-            // Update settings
-            settings.setFolderPath(Paths.get(selectedPath));
+            // Display relative path in text field
+            folderPathTextField.setText(relativePath);
+            settings.setFolderPath(Paths.get(relativePath));
 
             try {
                 settings.save();
-                storageStatusLabel.setText("Storage folder updated to: " + selectedPath);
+                storageStatusLabel.setText("Storage folder updated to: " + relativePath);
                 storageStatusLabel.setTextFill(javafx.scene.paint.Color.GREEN);
             } catch (Exception e) {
                 storageStatusLabel.setText("Failed to save storage folder: " + e.getMessage());
@@ -175,26 +179,46 @@ public class SettingsController {
         }
     }
 
-    /** Handle manual folder path entry */
+    /** Convert relative path to absolute path */
+    private String convertToAbsolutePath(String relativePath) {
+        Path path = Paths.get(relativePath);
+        if (path.isAbsolute()) {}
+        Path currentDir = Paths.get(System.getProperty("user.dir"));
+        return currentDir.resolve(path).toString();
+    }
+
+    /** Convert absolute path to relative path from project root */
+    private String convertToRelativePath(String absolutePath) {
+        try {
+            Path currentDir = Paths.get(System.getProperty("user.dir"));
+            Path absolutePathObj = Paths.get(absolutePath);
+            Path relativePath = currentDir.relativize(absolutePathObj);
+            return relativePath.toString();
+        } catch (Exception e) {
+            System.err.println("Failed to convert to relative path: " + e.getMessage());
+            return absolutePath;
+        }
+    }
+
     @FXML
     private void handleFolderPathChange() {
         String newPath = folderPathTextField.getText();
         if (newPath != null && !newPath.trim().isEmpty()) {
-            settings.setFolderPath(Paths.get(newPath.trim()));
-
             try {
+                // Update settings with the new path
+                settings.setFolderPath(Paths.get(newPath.trim()));
                 settings.save();
-                storageStatusLabel.setText("Storage folder updated");
+
+                storageStatusLabel.setText("Storage folder updated to: " + newPath.trim());
                 storageStatusLabel.setTextFill(javafx.scene.paint.Color.GREEN);
             } catch (Exception e) {
-                storageStatusLabel.setText("Failed to save storage folder: " + e.getMessage());
+                storageStatusLabel.setText("Invalid folder path: " + e.getMessage());
                 storageStatusLabel.setTextFill(javafx.scene.paint.Color.RED);
-                System.err.println("Failed to save storage folder: " + e.getMessage());
+                System.err.println("Failed to update folder path: " + e.getMessage());
             }
         }
     }
 
-    // ...existing code...
     /** Called when user clicks "Load Plugin JAR…" */
     @FXML
     private void handleLoadPlugin() {
@@ -218,50 +242,36 @@ public class SettingsController {
             ServiceLoader<AppPlugin> loader = ServiceLoader.load(AppPlugin.class, pluginLoader);
 
             boolean foundAny = false;
-            StringBuilder loadedPlugins = new StringBuilder();
-
             for (AppPlugin plugin : loader) {
-                foundAny = true;
-
-                // Check if plugin is already loaded
                 String pluginName = plugin.getPluginName();
+
                 if (isPluginAlreadyLoaded(pluginName)) {
-                    pluginStatusLabel.setText("Plugin '" + pluginName + "' is already loaded.");
+                    pluginStatusLabel.setText("Plugin already loaded: " + pluginName);
                     pluginStatusLabel.setTextFill(javafx.scene.paint.Color.ORANGE);
-                    continue;
-                }
-
-                try {
-                    // Register the plugin
-                    parentController.registerPluginInstance(plugin);
-
-                    // Add to app state with JAR path for persistence
-                    appState.addPlugin(plugin, jarPath);
-
-                    if (loadedPlugins.length() > 0) {
-                        loadedPlugins.append(", ");
-                    }
-                    loadedPlugins.append(pluginName);
-                } catch (Exception e) {
-                    pluginStatusLabel.setText("Failed to register plugin: " + e.getMessage());
-                    pluginStatusLabel.setTextFill(javafx.scene.paint.Color.RED);
-                    e.printStackTrace();
                     return;
                 }
+
+                plugin.setState(appState);
+                appState.addPlugin(plugin, jarPath);
+
+                if (parentController != null) {
+                    parentController.registerPluginInstance(plugin);
+                }
+
+                updateLoadedPluginsDisplay();
+                foundAny = true;
+
+                pluginStatusLabel.setText("Successfully loaded: " + pluginName);
+                pluginStatusLabel.setTextFill(javafx.scene.paint.Color.GREEN);
             }
 
-            if (foundAny) {
-                updateLoadedPluginsDisplay();
-                savePluginPaths();
-                pluginStatusLabel.setText(
-                        "Plugin(s) loaded successfully: " + loadedPlugins.toString());
-                pluginStatusLabel.setTextFill(javafx.scene.paint.Color.GREEN);
-            } else {
-                pluginStatusLabel.setText("No AppPlugin found in JAR.");
-                pluginStatusLabel.setTextFill(javafx.scene.paint.Color.ORANGE);
+            if (!foundAny) {
+                pluginStatusLabel.setText("No valid plugins found in JAR");
+                pluginStatusLabel.setTextFill(javafx.scene.paint.Color.RED);
             }
+
         } catch (IOException | ServiceConfigurationError e) {
-            pluginStatusLabel.setText("[Plugin Error] - Failed to load plugin: " + e.getMessage());
+            pluginStatusLabel.setText("Error loading plugin: " + e.getMessage());
             pluginStatusLabel.setTextFill(javafx.scene.paint.Color.RED);
             e.printStackTrace();
         }

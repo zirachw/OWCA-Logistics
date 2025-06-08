@@ -69,11 +69,26 @@ public class Settings implements Identifiable {
         this.loadedPluginPaths = loadedPluginPaths;
     }
 
-    /** Get the full path for a specific data type (shipments, parcels, users) */
     public String getDataPath(String dataType) {
         String extension = storageFormat == StorageFormat.JSON ? ".json" : ".xml";
-        System.out.println("PATH : " + folderPath.resolve(dataType + extension).toString());
-        return folderPath.resolve(dataType + extension).toString();
+
+        // Convert relative path to absolute path for file operations
+        Path absoluteFolderPath = convertToAbsolutePath(folderPath);
+        String fullPath = absoluteFolderPath.resolve(dataType + extension).toString();
+
+        System.out.println("PATH : " + fullPath);
+        return fullPath;
+    }
+
+    /** Convert relative path to absolute path */
+    private Path convertToAbsolutePath(Path relativePath) {
+        if (relativePath.isAbsolute()) {
+            return relativePath; // Already absolute
+        }
+
+        // Convert relative to absolute using current working directory
+        Path currentDir = Paths.get(System.getProperty("user.dir"));
+        return currentDir.resolve(relativePath);
     }
 
     public void save() throws Exception {

@@ -1,9 +1,9 @@
 {
   "settings" : {
     "id" : "settings",
-    "currentTheme" : "Primer Light",
-    "loadedPluginPaths" : [ ],
+    "currentTheme" : "Primer Dark",
+    "loadedPluginPaths" : [ "../plugin-analytics/target/plugin-analytics-1.0-SNAPSHOT.jar" ],
     "storageFormat" : "XML",
-    "folderPath" : "/home/kurond/Kuliah/OOP/if2010-tubes-2-2425-ctf/app/data/XML"
+    "folderPath" : "data/XML"
   }
 }

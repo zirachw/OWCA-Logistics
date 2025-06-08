@@ -1,9 +1,15 @@
 package org.labpro.ctf.state;
 
+import java.io.File;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ServiceLoader;
 import org.labpro.ctf.datastore.DataStoreAdapter;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
@@ -138,7 +144,7 @@ public class AppState {
         return this.loadedPlugins;
     }
 
-    /** Add plugin to both runtime and persistence */
+    /** Add plugin to both runtime and settings persistence */
     public void addPlugin(AppPlugin plugin, String jarPath) {
         // Add to runtime
         this.loadedPlugins.add(plugin);
@@ -151,18 +157,56 @@ public class AppState {
         if (!alreadyPersisted) {
             persistedPlugins.add(plugin);
             persistedPluginJarPaths.put(plugin.getPluginName(), jarPath);
+
+            // Save to settings JSON
+            savePluginToSettings(jarPath);
+
             System.out.println("Plugin persisted: " + plugin.getPluginName());
         }
     }
 
-    /** Legacy method for backward compatibility */
-    public void addPlugin(AppPlugin plugin) {
-        this.loadedPlugins.add(plugin);
-        // Note: Plugin ini tidak akan persisten karena tidak ada jarPath
+    /** Save plugin path to settings JSON */
+    private void savePluginToSettings(String jarPath) {
+        if (userSettings != null) {
+            List<String> currentPaths = new ArrayList<>(userSettings.getLoadedPluginPaths());
+
+            // Convert absolute path to relative path
+            String relativePath = convertToRelativePath(jarPath);
+
+            if (!currentPaths.contains(relativePath)) {
+                currentPaths.add(relativePath);
+                userSettings.setLoadedPluginPaths(currentPaths);
+                try {
+                    userSettings.save();
+                } catch (Exception e) {
+                    System.err.println("Failed to save plugin path to settings: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    /** Convert absolute path to relative path from project root */
+    private String convertToRelativePath(String absolutePath) {
+        try {
+            // Get current working directory (project root)
+            Path currentDir = Paths.get(System.getProperty("user.dir"));
+            Path absolutePathObj = Paths.get(absolutePath);
+
+            // Convert to relative path
+            Path relativePath = currentDir.relativize(absolutePathObj);
+            return relativePath.toString();
+        } catch (Exception e) {
+            // If conversion fails, return original path
+            System.err.println("Failed to convert to relative path: " + e.getMessage());
+            return absolutePath;
+        }
     }
 
     public void removePlugin(String pluginName) {
         System.out.println("DEBUG AppState: Removing plugin: " + pluginName);
+
+        // Get JAR path before removal
+        String jarPath = persistedPluginJarPaths.get(pluginName);
 
         // Remove from runtime
         int runtimeCountBefore = loadedPlugins.size();
@@ -201,12 +245,112 @@ public class AppState {
                         + ", after: "
                         + persistenceCountAfter);
 
-        String jarPath = persistedPluginJarPaths.remove(pluginName);
+        persistedPluginJarPaths.remove(pluginName);
         if (jarPath != null) {
+            // Remove from settings JSON
+            removePluginFromSettings(jarPath);
             System.out.println("DEBUG AppState: Removed JAR path: " + jarPath);
         }
 
         System.out.println("DEBUG AppState: Plugin removal completed for: " + pluginName);
+    }
+
+    /** Remove plugin path from settings JSON */
+    private void removePluginFromSettings(String jarPath) {
+        if (userSettings != null && jarPath != null) {
+            List<String> currentPaths = new ArrayList<>(userSettings.getLoadedPluginPaths());
+            if (currentPaths.remove(jarPath)) {
+                userSettings.setLoadedPluginPaths(currentPaths);
+                try {
+                    userSettings.save();
+                } catch (Exception e) {
+                    System.err.println(
+                            "Failed to remove plugin path from settings: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    /** Load plugins from settings on app startup */
+    public void loadPluginsFromSettings() {
+        if (userSettings == null) return;
+
+        List<String> pluginPaths = userSettings.getLoadedPluginPaths();
+        if (pluginPaths == null || pluginPaths.isEmpty()) return;
+
+        System.out.println("Loading " + pluginPaths.size() + " plugins from settings...");
+
+        for (String jarPath : pluginPaths) {
+            try {
+                loadPluginFromJarPath(jarPath);
+            } catch (Exception e) {
+                System.err.println("Failed to load plugin from " + jarPath + ": " + e.getMessage());
+            }
+        }
+    }
+
+    /** Load a single plugin from JAR path */
+    private void loadPluginFromJarPath(String jarPath) throws Exception {
+        // Convert relative path to absolute path
+        String absolutePath = convertToAbsolutePath(jarPath);
+
+        File jarFile = new File(absolutePath);
+        if (!jarFile.exists()) {
+            throw new Exception("JAR file not found: " + absolutePath);
+        }
+
+        URL jarUrl = jarFile.toURI().toURL();
+        URLClassLoader pluginLoader =
+                new URLClassLoader(new URL[] {jarUrl}, getClass().getClassLoader());
+        ServiceLoader<AppPlugin> loader = ServiceLoader.load(AppPlugin.class, pluginLoader);
+
+        for (AppPlugin plugin : loader) {
+            String pluginName = plugin.getPluginName();
+
+            // Check if already loaded
+            if (isPluginLoaded(pluginName)) {
+                System.out.println("Plugin already loaded: " + pluginName);
+                continue;
+            }
+
+            // Set app state for plugin
+            plugin.setState(this);
+
+            // Add to both runtime and persistence
+            this.loadedPlugins.add(plugin);
+
+            boolean alreadyPersisted =
+                    persistedPlugins.stream()
+                            .anyMatch(p -> p.getPluginName().equals(plugin.getPluginName()));
+
+            if (!alreadyPersisted) {
+                persistedPlugins.add(plugin);
+                // Store the original relative path, not the converted absolute path
+                persistedPluginJarPaths.put(plugin.getPluginName(), jarPath);
+            }
+
+            System.out.println("Loaded plugin from settings: " + pluginName);
+        }
+    }
+
+    /** Convert relative path to absolute path */
+    private String convertToAbsolutePath(String relativePath) {
+        Path path = Paths.get(relativePath);
+        if (path.isAbsolute()) {
+            return relativePath; // Already absolute
+        }
+
+        // Convert relative to absolute using current working directory
+        Path currentDir = Paths.get(System.getProperty("user.dir"));
+        return currentDir.resolve(path).toString();
+    }
+
+    // ...existing code...
+
+    /** Legacy method for backward compatibility */
+    public void addPlugin(AppPlugin plugin) {
+        this.loadedPlugins.add(plugin);
+        // Note: Plugin ini tidak akan persisten karena tidak ada jarPath
     }
 
     /** Check if plugin is already loaded in runtime */

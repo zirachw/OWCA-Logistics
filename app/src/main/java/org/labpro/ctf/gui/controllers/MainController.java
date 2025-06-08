@@ -75,6 +75,7 @@ public class MainController {
         initializeClockWidget();
         loadBuiltInPages();
         loadPluginPagesAtStartup();
+        loadPluginsFromSettingsOnStartup();
 
         // show/hide nav buttons per role
         boolean isAdmin = appState.isAdmin();
@@ -506,6 +507,24 @@ public class MainController {
             profileName.setText(userName != null ? userName : "Unknown User");
             profileRole.setText(userRole);
             loadProfileImage();
+        }
+    }
+
+    /** Load persisted plugins from settings on app startup */
+    private void loadPluginsFromSettingsOnStartup() {
+        appState.loadPluginsFromSettings();
+
+        for (AppPlugin plugin : appState.getLoadedPlugins()) {
+            try {
+                registerPluginInstance(plugin);
+            } catch (Exception e) {
+                System.err.println(
+                        "Failed to register plugin on startup: "
+                                + plugin.getPluginName()
+                                + " - "
+                                + e.getMessage());
+                e.printStackTrace();
+            }
         }
     }
 }
