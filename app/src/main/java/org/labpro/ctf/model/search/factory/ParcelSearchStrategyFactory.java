@@ -26,9 +26,6 @@ public class ParcelSearchStrategyFactory {
      */
     public static ParcelSearchStrategy getStrategy(String type) {
         ParcelSearchStrategy strategy = strategies.get(type.toLowerCase());
-        if (strategy == null) {
-            throw new IllegalArgumentException("Unknown parcel search strategy type: " + type);
-        }
         return strategy;
     }
 

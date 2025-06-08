@@ -1,5 +1,5 @@
 package org.labpro.ctf.model.builder;
 
 public interface Builder<T> {
-    public String createId();
+    public String createId() throws Exception;
 }

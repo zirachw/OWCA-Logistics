@@ -10,14 +10,14 @@ public final class DataStorageFactory { //
     }
 
     public static <T extends Identifiable> DataStoreAdapter<T> createAdapter(
-            String filePath, Class<T> clazz, StorageFormat fileFormat) {
+            String filePath, Class<T> clazz, StorageFormat fileFormat) throws Exception {
         switch (fileFormat) {
             case JSON:
                 return new JsonAdapter<>(filePath, clazz);
             case XML:
                 return new XmlAdapter<>(filePath, clazz);
             default:
-                throw new IllegalArgumentException("Unsupported format file !!");
+                throw new Exception("[Loading Error] - Unsupported storage format: " + fileFormat);
         }
     }
 }

@@ -33,7 +33,7 @@ public class XmlAdapter<T extends Identifiable> implements DataStoreAdapter<T> {
     }
 
     @Override
-    public Map<String, T> loadAll() {
+    public Map<String, T> loadAll() throws Exception {
         try {
             if (!file.exists()) {
                 return new HashMap<>();
@@ -42,16 +42,18 @@ public class XmlAdapter<T extends Identifiable> implements DataStoreAdapter<T> {
                     file,
                     xmlMapper.getTypeFactory().constructMapType(Map.class, String.class, clazz));
         } catch (IOException e) {
-            throw new RuntimeException("Failed to load XML", e);
+            throw new Exception(
+                    "[Loading Error] - Failed to load XML from " + file.getAbsolutePath());
         }
     }
 
     @Override
-    public void saveAll(Map<String, T> entities) {
+    public void saveAll(Map<String, T> entities) throws Exception {
         try {
             xmlMapper.writerWithDefaultPrettyPrinter().writeValue(file, entities);
         } catch (IOException e) {
-            throw new RuntimeException("Failed to save XML", e);
+            throw new Exception(
+                    "[Saving Error] - Failed to save XML to " + file.getAbsolutePath(), e);
         }
     }
 }

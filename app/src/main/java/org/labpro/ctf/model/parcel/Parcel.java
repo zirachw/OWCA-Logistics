@@ -29,11 +29,12 @@ public class Parcel implements Identifiable {
             double width,
             double height,
             double weight,
-            String type) {
+            String type)
+            throws Exception {
         this.id = id;
         this.status = status;
         this.dimension = new Dimension(length, width, height);
-        this.weight = weight;
+        this.weight = validateWeight(weight);
         this.type = type;
     }
 
@@ -51,6 +52,10 @@ public class Parcel implements Identifiable {
 
     public void setStatus(boolean status) {
         this.status = status;
+    }
+
+    public void setRegistered() {
+        this.status = REGISTERED;
     }
 
     public Dimension getDimension() {
@@ -75,6 +80,13 @@ public class Parcel implements Identifiable {
 
     public void setType(String type) {
         this.type = type;
+    }
+
+    private double validateWeight(double weight) throws Exception {
+        if (weight <= 0) {
+            throw new Exception("[Parcel Error] - Weight must be greater than zero.");
+        }
+        return weight;
     }
 
     @Override

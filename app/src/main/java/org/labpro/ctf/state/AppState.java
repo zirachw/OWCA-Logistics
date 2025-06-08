@@ -53,7 +53,8 @@ public class AppState {
     public void initializeRepositories(
             DataStoreAdapter<Shipment> shipmentAdapter,
             DataStoreAdapter<User> userAdapter,
-            DataStoreAdapter<Parcel> parcelAdapter) {
+            DataStoreAdapter<Parcel> parcelAdapter)
+            throws Exception {
 
         UserRepository userRepo = new UserRepository(userAdapter);
         ParcelRepository parcelRepo = new ParcelRepository(parcelAdapter);

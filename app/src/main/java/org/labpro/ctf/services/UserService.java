@@ -16,25 +16,25 @@ public class UserService {
     }
 
     /** Load and return all users as list. */
-    public List<User> getAllUsersAsList() {
+    public List<User> getAllUsersAsList() throws Exception {
         userRepo.loadAllAsMap();
         return new ArrayList<>(userRepo.getAll().values());
     }
 
     /** Load and return all users as map. */
-    public Map<String, User> getAllUsersAsMap() {
+    public Map<String, User> getAllUsersAsMap() throws Exception {
         userRepo.loadAllAsMap();
         return userRepo.getAll();
     }
 
     /** Find by user‐ID. */
-    public User getUserById(String userId) throws IllegalArgumentException {
+    public User getUserById(String userId) throws Exception {
         userRepo.loadAllAsMap();
         return userRepo.getById(userId);
     }
 
     /** Find by username. */
-    public User findByUsername(String username) throws IllegalArgumentException {
+    public User findByUsername(String username) throws Exception {
         userRepo.loadAllAsMap();
         return userRepo.getAll().values().stream()
                 .filter(u -> username.equals(u.getUsername()))
@@ -43,30 +43,30 @@ public class UserService {
     }
 
     /** Create a new user. */
-    public void createUser(User user) throws IllegalArgumentException, IllegalStateException {
+    public void createUser(User user) throws Exception {
         if (user == null || user.getId() == null)
-            throw new IllegalArgumentException("user or user.id is null");
+            throw new Exception("[User Error] - User and its ID must not be null");
         userRepo.loadAllAsMap();
         if (userRepo.getAll().containsKey(user.getId()))
-            throw new IllegalStateException("User already exists: " + user.getId());
+            throw new Exception("[User Error] - User already exists: " + user.getId());
         userRepo.save(user);
         userRepo.saveAllFromMap();
     }
 
     /** Update an existing user. */
-    public void updateUser(User user) throws IllegalArgumentException, IllegalStateException {
+    public void updateUser(User user) throws Exception {
         if (user == null || user.getId() == null)
-            throw new IllegalArgumentException("user or user.id is null");
+            throw new Exception("[User Error] - User and its ID must not be null");
         userRepo.loadAllAsMap();
         if (!userRepo.getAll().containsKey(user.getId()))
-            throw new IllegalStateException("No such user: " + user.getId());
+            throw new Exception("[User Error] - User does not exist: " + user.getId());
         userRepo.update(user);
         userRepo.saveAllFromMap();
     }
 
     /** Delete a user. */
-    public void deleteUser(String userId) throws IllegalArgumentException {
-        if (userId == null) throw new IllegalArgumentException("userId is null");
+    public void deleteUser(String userId) throws Exception {
+        if (userId == null) throw new Exception("[User Error] - User ID must not be null");
         userRepo.loadAllAsMap();
         userRepo.deleteById(userId);
         userRepo.saveAllFromMap();

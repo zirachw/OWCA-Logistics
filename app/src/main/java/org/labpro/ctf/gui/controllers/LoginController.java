@@ -1,6 +1,5 @@
 package org.labpro.ctf.gui.controllers;
 
-import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -23,39 +22,44 @@ public class LoginController {
 
     @FXML
     private void handleLogin(ActionEvent event) {
-        String user = usernameField.getText();
-        String pass = passwordField.getText();
+        try {
+            String user = usernameField.getText();
+            String pass = passwordField.getText();
 
-        User authenticatedUser = appState.getAuthService().authenticate(user, pass);
+            User authenticatedUser = appState.getAuthService().authenticate(user, pass);
 
-        if (authenticatedUser != null) {
-            appState.setCurrentUser(authenticatedUser);
+            if (authenticatedUser != null) {
+                appState.setCurrentUser(authenticatedUser);
 
-            if (authenticatedUser.getUserType().equals("ADMIN")) {
-                appState.setAuthenticated(true);
+                if (authenticatedUser.getUserType().equals("ADMIN")) {
+                    appState.setAuthenticated(true);
+                }
+
+                try {
+                    // sementara buat admin, nanti tambah logic buat ke menu kurir
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
+                    Parent mainRoot = loader.load();
+
+                    MainController mainCtrl = loader.getController();
+
+                    Scene mainScene = new Scene(mainRoot, 1000, 600);
+                    mainScene
+                            .getStylesheets()
+                            .add(getClass().getResource("/css/styles.css").toExternalForm());
+
+                    Stage primaryStage = (Stage) usernameField.getScene().getWindow();
+                    primaryStage.setTitle("MyApp - Dashboard");
+                    primaryStage.setScene(mainScene);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    errorLabel.setText("[Login Error] - Failed to load main view.");
+                }
+            } else {
+                errorLabel.setText("[Login Error] - Invalid username or password.");
             }
-
-            try {
-                // sementara buat admin, nanti tambah logic buat ke menu kurir
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
-                Parent mainRoot = loader.load();
-
-                MainController mainCtrl = loader.getController();
-
-                Scene mainScene = new Scene(mainRoot, 1000, 600);
-                mainScene
-                        .getStylesheets()
-                        .add(getClass().getResource("/css/styles.css").toExternalForm());
-
-                Stage primaryStage = (Stage) usernameField.getScene().getWindow();
-                primaryStage.setTitle("MyApp - Dashboard");
-                primaryStage.setScene(mainScene);
-            } catch (IOException e) {
-                e.printStackTrace();
-                errorLabel.setText("Failed to load main view.");
-            }
-        } else {
-            errorLabel.setText("Invalid username or password.");
+        } catch (Exception e) {
+            e.printStackTrace();
+            errorLabel.setText(e.getMessage());
         }
     }
 }

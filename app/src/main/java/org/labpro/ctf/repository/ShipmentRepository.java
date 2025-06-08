@@ -22,7 +22,7 @@ public class ShipmentRepository extends AbstractRepository<Shipment> {
     }
 
     @Override
-    public void loadAllAsMap() {
+    public void loadAllAsMap() throws Exception {
         super.loadAllAsMap();
 
         assert this.parcelRepository != null : "ParcelRepository must be set before loading!";

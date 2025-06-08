@@ -699,16 +699,6 @@ class SearchFeatureTest {
         }
 
         @Test
-        @DisplayName("Should throw exception for unknown strategy type")
-        void testGetUnknownStrategyType() {
-            assertThrows(
-                    IllegalArgumentException.class,
-                    () -> {
-                        SearchStrategyFactory.getStrategy("unknown");
-                    });
-        }
-
-        @Test
         @DisplayName("Should create strategy for use case")
         void testCreateStrategyForUseCase() {
             SearchStrategy uiStrategy = SearchStrategyFactory.createStrategyForUseCase("ui");

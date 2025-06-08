@@ -5,7 +5,6 @@ import atlantafx.base.theme.NordLight;
 import atlantafx.base.theme.PrimerDark;
 import atlantafx.base.theme.PrimerLight;
 import java.io.File;
-import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.ServiceConfigurationError;
@@ -73,8 +72,8 @@ public class SettingsController {
                 pluginStatusLabel.setText("No AppPlugin found in JAR.");
                 pluginStatusLabel.setTextFill(javafx.scene.paint.Color.ORANGE);
             }
-        } catch (IOException | ServiceConfigurationError e) {
-            pluginStatusLabel.setText("Failed to load plugin: " + e.getMessage());
+        } catch (Exception | ServiceConfigurationError e) {
+            pluginStatusLabel.setText("[Plugin Error] - Failed to load plugin");
             pluginStatusLabel.setTextFill(javafx.scene.paint.Color.RED);
             e.printStackTrace();
         }

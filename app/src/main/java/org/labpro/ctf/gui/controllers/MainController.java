@@ -40,7 +40,7 @@ public class MainController {
     private AppState appState;
 
     @FXML
-    private void initialize() {
+    private void initialize() throws Exception {
         // Initialize AppState
         appState = AppState.getInstance();
 
@@ -94,7 +94,7 @@ public class MainController {
         }
     }
 
-    private void loadBuiltInPages() {
+    private void loadBuiltInPages() throws Exception {
         try {
             // ─ Courier Dashboard page ─
             FXMLLoader courierDashboardLoader =
@@ -135,8 +135,7 @@ public class MainController {
             screenController.addScreen("settings", settingsRoot);
 
         } catch (IOException e) {
-            e.printStackTrace();
-            System.err.println("Failed to load built-in FXML pages: " + e.getMessage());
+            throw new Exception("[Loading Error] - Failed to load built-in pages.");
         }
     }
 
@@ -144,7 +143,7 @@ public class MainController {
         // TODO
     }
 
-    public void registerPluginInstance(AppPlugin plugin) {
+    public void registerPluginInstance(AppPlugin plugin) throws Exception {
         String pluginName = plugin.getPluginName();
 
         plugin.setState(appState);
@@ -152,8 +151,7 @@ public class MainController {
         // Now get the plugin's view
         Node pluginView = plugin.getView();
         if (pluginName == null || pluginView == null) {
-            System.err.println("Plugin " + plugin + " returned null name or view; skipping.");
-            return;
+            throw new Exception("Plugin " + plugin + " returned null name or view; skipping.");
         }
 
         // Register it with the ScreenController
@@ -281,7 +279,7 @@ public class MainController {
     }
 
     @FXML
-    private void handleLogout() {
+    private void handleLogout() throws Exception {
         try {
             // Cleanup clock widget before logging out
             if (clockWidget != null) {
@@ -291,7 +289,7 @@ public class MainController {
             Parent loginRoot = FXMLLoader.load(getClass().getResource("/fxml/login.fxml"));
             sidebar.getScene().setRoot(loginRoot);
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new Exception("[Logout Error] - Failed to load login view.");
         }
     }
 

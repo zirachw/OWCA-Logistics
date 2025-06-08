@@ -33,9 +33,6 @@ public class SearchStrategyFactory {
      */
     public static SearchStrategy getStrategy(String type) {
         SearchStrategy strategy = strategies.get(type.toLowerCase());
-        if (strategy == null) {
-            throw new IllegalArgumentException("Unknown strategy type: " + type);
-        }
         return strategy;
     }
 

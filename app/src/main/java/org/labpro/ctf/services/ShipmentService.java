@@ -25,12 +25,12 @@ public class ShipmentService {
     /**
      * @return all shipments in the system
      */
-    public List<Shipment> getAllShipmentsAsList() {
+    public List<Shipment> getAllShipmentsAsList() throws Exception {
         shipmentRepo.loadAllAsMap();
         return new ArrayList<>(shipmentRepo.getAll().values());
     }
 
-    public Map<String, Shipment> getAllShipmentsAsMap() {
+    public Map<String, Shipment> getAllShipmentsAsMap() throws Exception {
         shipmentRepo.loadAllAsMap();
         return shipmentRepo.getAll();
     }
@@ -39,7 +39,7 @@ public class ShipmentService {
      * @param shipmentId the ID to look up
      * @return the Shipment, or null if none found
      */
-    public Shipment getShipmentById(String shipmentId) throws IllegalArgumentException {
+    public Shipment getShipmentById(String shipmentId) throws Exception {
         if (shipmentId == null) {
             throw new IllegalArgumentException("Shipment ID must not be null");
         }
@@ -52,10 +52,9 @@ public class ShipmentService {
      *
      * @param shipment must have non-null ID and not already exist
      */
-    public void createShipment(Shipment shipment)
-            throws IllegalArgumentException, IllegalStateException {
+    public void createShipment(Shipment shipment) throws Exception {
         if (shipment == null || shipment.getId() == null) {
-            throw new IllegalArgumentException("Shipment and its ID must not be null");
+            throw new Exception("[Shipment Error] - Shipment and its ID must not be null");
         }
         shipmentRepo.loadAllAsMap();
         if (shipmentRepo.getAll().containsKey(shipment.getId())) {
@@ -69,22 +68,23 @@ public class ShipmentService {
     }
 
     /** Update an existing shipment’s details. */
-    public void updateShipment(Shipment shipment)
-            throws IllegalArgumentException, IllegalStateException {
+    public void updateShipment(Shipment shipment) throws Exception {
         if (shipment == null || shipment.getId() == null) {
-            throw new IllegalArgumentException("Shipment and its ID must not be null");
+            throw new Exception("[Shipment Error] - Shipment and its ID must not be null");
         }
         shipmentRepo.loadAllAsMap();
         if (!shipmentRepo.getAll().containsKey(shipment.getId())) {
-            throw new IllegalStateException(
-                    "Cannot update: no shipment with ID " + shipment.getId());
+            throw new Exception(
+                    "[Shipment Error] - Cannot update: no shipment with ID "
+                            + shipment.getId()
+                            + " found");
         }
         shipmentRepo.update(shipment);
         shipmentRepo.saveAllFromMap();
     }
 
     /** Delete a shipment – also “unregister” every parcel in it. */
-    public void deleteShipment(String shipmentId) throws IllegalArgumentException {
+    public void deleteShipment(String shipmentId) throws Exception {
         if (shipmentId == null) {
             throw new IllegalArgumentException("Shipment ID must not be null");
         }
@@ -107,7 +107,7 @@ public class ShipmentService {
         parcelRepo.saveAllFromMap();
     }
 
-    public void failShipment(String shipmentId) {
+    public void failShipment(String shipmentId) throws Exception {
         if (shipmentId == null) {
             return;
         }
@@ -131,8 +131,7 @@ public class ShipmentService {
      * Add an existing parcel into an existing shipment. This also marks the parcel as “registered”
      * (status=true).
      */
-    public void addParcelToShipment(String shipmentId, String parcelId)
-            throws IllegalArgumentException {
+    public void addParcelToShipment(String shipmentId, String parcelId) throws Exception {
         if (shipmentId == null || parcelId == null) {
             throw new IllegalArgumentException("IDs must not be null");
         }
@@ -173,8 +172,7 @@ public class ShipmentService {
      *
      * @return true if removal succeeded, false otherwise
      */
-    public boolean removeParcelFromShipment(String shipmentId, String parcelId)
-            throws IllegalArgumentException {
+    public boolean removeParcelFromShipment(String shipmentId, String parcelId) throws Exception {
         if (shipmentId == null || parcelId == null) {
             throw new IllegalArgumentException("IDs must not be null");
         }
@@ -201,7 +199,7 @@ public class ShipmentService {
         return contained;
     }
 
-    public void assignCourierToShipment(String shipmentId, Courier courier) {
+    public void assignCourierToShipment(String shipmentId, Courier courier) throws Exception {
         if (shipmentId == null || courier == null) {
             throw new IllegalArgumentException("shipmentId and courier must not be null");
         }
@@ -218,7 +216,7 @@ public class ShipmentService {
     }
 
     /** Retrieve all parcels associated with a shipment. */
-    public List<Parcel> getParcelsForShipment(String shipmentId) throws IllegalArgumentException {
+    public List<Parcel> getParcelsForShipment(String shipmentId) throws Exception {
         if (shipmentId == null) {
             throw new IllegalArgumentException("Shipment ID must not be null");
         }
@@ -231,7 +229,7 @@ public class ShipmentService {
     }
 
     /** Find a shipment by its tracking number. */
-    public Shipment findByTrackingNumber(String trackingNumber) throws IllegalArgumentException {
+    public Shipment findByTrackingNumber(String trackingNumber) throws Exception {
         if (trackingNumber == null) {
             throw new IllegalArgumentException("Tracking number must not be null");
         }
@@ -245,7 +243,7 @@ public class ShipmentService {
     }
 
     /** Calculate the total weight of all parcels in a shipment. */
-    public double calculateTotalWeight(String shipmentId) throws IllegalArgumentException {
+    public double calculateTotalWeight(String shipmentId) throws Exception {
         if (shipmentId == null) {
             throw new IllegalArgumentException("Shipment ID must not be null");
         }

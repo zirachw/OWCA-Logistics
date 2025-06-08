@@ -46,7 +46,8 @@ public class ShipmentBuilder implements Builder<Shipment> {
             String senderName,
             String senderPhoneNumber,
             String recipientName,
-            String recipientPhoneNumber) {
+            String recipientPhoneNumber)
+            throws Exception {
         if ("DOMESTIC".equals(shipmentType)) {
             return new DomesticShipment(
                     createId(),
@@ -77,7 +78,7 @@ public class ShipmentBuilder implements Builder<Shipment> {
                     recipientPhoneNumber,
                     customsInformation);
         } else {
-            throw new IllegalArgumentException("Invalid shipment type: " + shipmentType);
+            throw new Exception("[Shipment Error] - Invalid shipment type: " + shipmentType);
         }
     }
 
@@ -85,7 +86,7 @@ public class ShipmentBuilder implements Builder<Shipment> {
         this.customsInformation = customsInformation;
     }
 
-    public String createId() {
+    public String createId() throws Exception {
         List<Shipment> allShipments = shipmentService.getAllShipmentsAsList();
         int maxId = 0;
 
@@ -96,14 +97,16 @@ public class ShipmentBuilder implements Builder<Shipment> {
                     maxId = currentId;
                 }
             } catch (NumberFormatException e) {
-                continue;
+                throw new RuntimeException(
+                        "[Shipment Error] - Invalid ID format for shipment: " + shipment.getId(),
+                        e);
             }
         }
 
         return String.valueOf(maxId + 1);
     }
 
-    public String createTrackingNumber() {
+    public String createTrackingNumber() throws Exception {
         List<Shipment> allShipments = shipmentService.getAllShipmentsAsList();
         int maxId = 0;
 
@@ -117,7 +120,9 @@ public class ShipmentBuilder implements Builder<Shipment> {
                         maxId = currentId;
                     }
                 } catch (NumberFormatException e) {
-                    continue;
+                    throw new Exception(
+                            "[Shipment Error] - Invalid tracking number format for shipment: "
+                                    + trackingNumber);
                 }
             }
         }
