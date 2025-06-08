@@ -13,6 +13,7 @@ import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.user.User;
 import org.labpro.ctf.state.AppState;
+import org.labpro.ctf.utils.DataGenerator;
 
 public class MainApp extends Application {
     @Override
@@ -29,6 +30,11 @@ public class MainApp extends Application {
                         "data/parcels.json", Parcel.class, StorageFormat.JSON);
 
         appState.initializeRepositories(shipmentAdapter, userAdapter, parcelAdapter);
+
+        DataGenerator.generateDummyData(
+                appState.getUserService(),
+                appState.getShipmentService(),
+                appState.getParcelService());
 
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
