@@ -3,10 +3,14 @@ package org.labpro.ctf.model.user;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.util.Objects;
+import org.labpro.ctf.datastore.serializers.LocalDateXmlDeserializer;
+import org.labpro.ctf.datastore.serializers.LocalDateXmlSerializer;
 import org.labpro.ctf.model.Identifiable;
 import org.labpro.ctf.utils.Hash;
 
@@ -22,6 +26,9 @@ public class User implements Identifiable {
     private String passwordHash;
     private Gender gender;
     private Path profilePicturePath;
+
+    @JsonSerialize(using = LocalDateXmlSerializer.class)
+    @JsonDeserialize(using = LocalDateXmlDeserializer.class)
     private LocalDate birthDate;
 
     public User() {}

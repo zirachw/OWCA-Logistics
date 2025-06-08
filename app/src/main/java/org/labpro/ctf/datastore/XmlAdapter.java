@@ -1,9 +1,9 @@
 package org.labpro.ctf.datastore;
 
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,14 +20,21 @@ public class XmlAdapter<T extends Identifiable> implements DataStoreAdapter<T> {
         this.file = new File(filePath);
         this.xmlMapper = new XmlMapper();
 
-        // Register the Java 8 date/time module
+        xmlMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
         xmlMapper.registerModule(new com.fasterxml.jackson.datatype.jsr310.JavaTimeModule());
 
-        // Register custom serializers/deserializers
         SimpleModule pathModule = new SimpleModule();
         pathModule.addSerializer(Path.class, new PathSerializer());
         pathModule.addDeserializer(Path.class, new PathDeserializer());
+
         xmlMapper.registerModule(pathModule);
+
+        if (clazz.getSimpleName().equals("Shipment")
+                || org.labpro.ctf.model.shipment.Shipment.class.isAssignableFrom(clazz)) {
+            xmlMapper.addMixIn(
+                    org.labpro.ctf.model.shipment.Shipment.class,
+                    org.labpro.ctf.datastore.mixins.ShipmentXmlMixin.class);
+        }
 
         this.clazz = clazz;
     }
@@ -38,22 +45,39 @@ public class XmlAdapter<T extends Identifiable> implements DataStoreAdapter<T> {
             if (!file.exists()) {
                 return new HashMap<>();
             }
-            return xmlMapper.readValue(
-                    file,
-                    xmlMapper.getTypeFactory().constructMapType(Map.class, String.class, clazz));
-        } catch (IOException e) {
+
+            XmlMapWrapper<T> wrapper =
+                    xmlMapper.readValue(
+                            file,
+                            xmlMapper
+                                    .getTypeFactory()
+                                    .constructParametricType(XmlMapWrapper.class, clazz));
+
+            Map<String, T> result = wrapper.getMap();
+
+            return result;
+        } catch (Exception e) {
             throw new Exception(
-                    "[Loading Error] - Failed to load XML from " + file.getAbsolutePath());
+                    "[Loading Error] - Failed to load XML from "
+                            + file.getAbsolutePath()
+                            + " for class "
+                            + clazz.getSimpleName(),
+                    e);
         }
     }
 
     @Override
     public void saveAll(Map<String, T> entities) throws Exception {
         try {
-            xmlMapper.writerWithDefaultPrettyPrinter().writeValue(file, entities);
-        } catch (IOException e) {
+            XmlMapWrapper<T> wrapper = new XmlMapWrapper<>(entities);
+            xmlMapper.writerWithDefaultPrettyPrinter().writeValue(file, wrapper);
+        } catch (Exception e) {
             throw new Exception(
-                    "[Saving Error] - Failed to save XML to " + file.getAbsolutePath(), e);
+                    "[Saving Error] - Failed to save XML to "
+                            + file.getAbsolutePath()
+                            + " for class "
+                            + clazz.getSimpleName(),
+                    e);
         }
     }
 }

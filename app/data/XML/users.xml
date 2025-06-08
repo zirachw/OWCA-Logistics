@@ -1,31 +1,45 @@
 <XmlMapWrapper>
-  <singleItem/>
-  <collection>true</collection>
-  <map>
-    <d3f971c6-abeb-4d5a-8727-e438eb4db6fc>
-      <id>d3f971c6-abeb-4d5a-8727-e438eb4db6fc</id>
-      <name>Perry Platypus</name>
-      <username>perry</username>
-      <passwordHash>c6a4b2560aa1e542b9c2f3859f2c3ee9</passwordHash>
-      <gender>MALE</gender>
-      <profilePicturePath>profiles/perry.png</profilePicturePath>
-      <birthDate>2000</birthDate>
-      <birthDate>3</birthDate>
-      <birthDate>15</birthDate>
-      <userType>ADMIN</userType>
-    </d3f971c6-abeb-4d5a-8727-e438eb4db6fc>
-  </map>
   <items>
     <item>
-      <id>d3f971c6-abeb-4d5a-8727-e438eb4db6fc</id>
+      <id>9c02f157-881c-4023-bf9f-dde2eb233dc0</id>
       <name>Perry Platypus</name>
       <username>perry</username>
-      <passwordHash>c6a4b2560aa1e542b9c2f3859f2c3ee9</passwordHash>
+      <passwordHash>ecb20976b5895320b4f05c3aac9421ae</passwordHash>
       <gender>MALE</gender>
       <profilePicturePath>profiles/perry.png</profilePicturePath>
-      <birthDate>2000</birthDate>
-      <birthDate>3</birthDate>
-      <birthDate>15</birthDate>
+      <birthDate>2000-03-15</birthDate>
+      <userType>ADMIN</userType>
+    </item>
+    <item>
+      <id>155fdc0c-53bc-48c8-8f27-733be9ba795d</id>
+      <name>Heinz Doofenshmirtz</name>
+      <username>doof</username>
+      <passwordHash>4777355f3c8799ecfe34c5d64f9a72be</passwordHash>
+      <gender>MALE</gender>
+      <profilePicturePath>profiles/doof.png</profilePicturePath>
+      <birthDate>1975-06-10</birthDate>
+      <enableNotification>false</enableNotification>
+      <userType>COURIER</userType>
+    </item>
+    <item>
+      <id>90bdd5e2-e4d0-4fcf-9cf2-6c268463c34d</id>
+      <name>Candace Flynn</name>
+      <username>candace</username>
+      <passwordHash>31bef6adbf57f3809dc844878db5b88d</passwordHash>
+      <gender>FEMALE</gender>
+      <profilePicturePath>profiles/candace.png</profilePicturePath>
+      <birthDate>1995-07-11</birthDate>
+      <enableNotification>false</enableNotification>
+      <userType>COURIER</userType>
+    </item>
+    <item>
+      <id>317512c6-c184-4a43-a037-8565ee3823a3</id>
+      <name>Major Monogram</name>
+      <username>monogram</username>
+      <passwordHash>7966b3ef4d4ee6a91f1cd816f42e0eeb</passwordHash>
+      <gender>MALE</gender>
+      <profilePicturePath>profiles/monogram.png</profilePicturePath>
+      <birthDate>1970-08-22</birthDate>
       <userType>ADMIN</userType>
     </item>
   </items>

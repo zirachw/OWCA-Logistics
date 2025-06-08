@@ -3,6 +3,6 @@
     "id" : "settings",
     "currentTheme" : "Primer Light",
     "loadedPluginPaths" : [ ],
-    "storageFormat" : "JSON"
+    "storageFormat" : "XML"
   }
 }

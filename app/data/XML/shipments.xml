@@ -1,0 +1,44 @@
+<XmlMapWrapper>
+  <items>
+    <item>
+      <id>1</id>
+      <trackingNumber>CTF1</trackingNumber>
+      <sourceAddress>
+        <streetAddress>Jln2</streetAddress>
+        <city>city</city>
+        <state>state</state>
+        <postalCode>40124</postalCode>
+        <country>Indonesia</country>
+      </sourceAddress>
+      <destinationAddress>
+        <streetAddress>jln3</streetAddress>
+        <city>city</city>
+        <state>state</state>
+        <postalCode>40124</postalCode>
+        <country>Indonesia</country>
+      </destinationAddress>
+      <status>WAITING_CONFIRMATION</status>
+      <createdDate>1749393103607</createdDate>
+      <updatedDate>1749393103607</updatedDate>
+      <senderName>niga</senderName>
+      <senderPhoneNumber>012345678910</senderPhoneNumber>
+      <recipientName>niger</recipientName>
+      <recipientPhoneNumber>012345678910</recipientPhoneNumber>
+      <logStatusList/>
+      <assignedCourierName>Heinz Doofenshmirtz</assignedCourierName>
+      <assignedCourier userType="COURIER">
+        <id>155fdc0c-53bc-48c8-8f27-733be9ba795d</id>
+        <name>Heinz Doofenshmirtz</name>
+        <username>doof</username>
+        <passwordHash>4777355f3c8799ecfe34c5d64f9a72be</passwordHash>
+        <gender>MALE</gender>
+        <profilePicturePath>profiles/doof.png</profilePicturePath>
+        <birthDate>1975-06-10</birthDate>
+        <enableNotification>true</enableNotification>
+        <userType>COURIER</userType>
+      </assignedCourier>
+      <shipmentType>DOMESTIC</shipmentType>
+      <parcels/>
+    </item>
+  </items>
+</XmlMapWrapper>

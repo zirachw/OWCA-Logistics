@@ -20,7 +20,6 @@ import org.labpro.ctf.services.ParcelService;
 import org.labpro.ctf.services.ShipmentService;
 import org.labpro.ctf.services.UserService;
 
-
 // OBSOLETE -- DO NOT USE!
 public class DataGenerator {
     private static final Random random = new Random();
@@ -42,6 +41,7 @@ public class DataGenerator {
 
         // Generate shipments if repository is empty
         if (shipmentService.getAllShipmentsAsList().isEmpty()) {
+            System.out.println("Generating shipments...");
             generateShipments(shipmentService, parcelService);
         }
     }

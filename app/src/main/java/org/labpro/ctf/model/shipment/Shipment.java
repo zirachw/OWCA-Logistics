@@ -88,6 +88,22 @@ public abstract class Shipment implements Identifiable {
         this.logStatusList = logStatusList != null ? logStatusList : new ArrayList<>();
     }
 
+    // Methods for XML serialization support (used by mixin)
+    public List<Parcel> getParcelsList() {
+        return parcels != null ? new ArrayList<>(parcels.values()) : new ArrayList<>();
+    }
+
+    public void setParcelsList(List<Parcel> parcelsList) {
+        this.parcels = new HashMap<>();
+        if (parcelsList != null) {
+            for (Parcel parcel : parcelsList) {
+                if (parcel != null) {
+                    this.parcels.put(parcel.getId(), parcel);
+                }
+            }
+        }
+    }
+
     public void setId(String id) {
         this.id = id;
     }
@@ -210,6 +226,10 @@ public abstract class Shipment implements Identifiable {
         return logStatusList;
     }
 
+    public void setLogStatusList(List<LogStatus> logStatusList) {
+        this.logStatusList = logStatusList;
+    }
+
     @JsonProperty("shipmentType")
     public abstract String getShipmentType();
 
@@ -226,6 +246,10 @@ public abstract class Shipment implements Identifiable {
 
     public String getAssignedCourierName() {
         return assignedCourierName;
+    }
+
+    public void setAssignedCourierName(String assignedCourierName) {
+        this.assignedCourierName = assignedCourierName;
     }
 
     private String validatePhoneNumber(String phoneNumber) throws Exception {

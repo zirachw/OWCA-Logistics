@@ -2,7 +2,7 @@
 
 build:
 	mvn spotless:check
-	mvn clean package
+	mvn clean package -DskipTests
 
 test:
 	mvn test -Dtestfx.robot=glass -Dglass.platform=Monocle -Dmonocle.platform=Headless -Dprism.order=sw
