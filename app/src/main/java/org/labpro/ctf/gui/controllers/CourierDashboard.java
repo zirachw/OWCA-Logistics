@@ -539,6 +539,7 @@ public class CourierDashboard {
             allShipments.addAll(
                     appState.getCourierService()
                             .getShipmentsByCourier(appState.getCurrentUser().getId()));
+            tableView.refresh();
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
