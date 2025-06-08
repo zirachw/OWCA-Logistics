@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -131,7 +130,7 @@ public abstract class Shipment implements Identifiable {
 
     public void setStatus(ShipmentStatus status) {
         // logStatusList.add(
-                // new LogStatus(LocalDateTime.now(), this.status, getStatusMessage(this.status)));
+        // new LogStatus(LocalDateTime.now(), this.status, getStatusMessage(this.status)));
         this.status = status;
     }
 
