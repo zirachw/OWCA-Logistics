@@ -2,9 +2,7 @@ package org.labpro.ctf.model.builder;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import org.labpro.ctf.model.Address;
-import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.CustomsInformation;
 import org.labpro.ctf.model.shipment.DomesticShipment;
 import org.labpro.ctf.model.shipment.InternationalShipment;
@@ -40,7 +38,6 @@ public class ShipmentBuilder implements Builder<Shipment> {
             String shipmentType,
             Address sourceAddress,
             Address destinationAddress,
-            Map<String, Parcel> parcels,
             Date createdDate,
             Date updatedDate,
             String senderName,
@@ -48,13 +45,14 @@ public class ShipmentBuilder implements Builder<Shipment> {
             String recipientName,
             String recipientPhoneNumber)
             throws Exception {
+        Shipment shipment;
         if ("DOMESTIC".equals(shipmentType)) {
             return new DomesticShipment(
                     createId(),
                     createTrackingNumber(),
                     sourceAddress,
                     destinationAddress,
-                    parcels,
+                    null,
                     ShipmentStatus.WAITING_CONFIRMATION,
                     createdDate,
                     updatedDate,
@@ -68,7 +66,7 @@ public class ShipmentBuilder implements Builder<Shipment> {
                     createTrackingNumber(),
                     sourceAddress,
                     destinationAddress,
-                    parcels,
+                    null,
                     ShipmentStatus.WAITING_CONFIRMATION,
                     createdDate,
                     updatedDate,
