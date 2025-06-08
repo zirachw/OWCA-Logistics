@@ -57,9 +57,9 @@ public class AppState {
 
     /** Initialize repositories with provided adapters */
     public void initializeRepositories(
-            DataStoreAdapter<Shipment> shipmentAdapter,
-            DataStoreAdapter<User> userAdapter,
-            DataStoreAdapter<Parcel> parcelAdapter)
+            DataStoreAdapter<Shipment, Map<String, Shipment>> shipmentAdapter,
+            DataStoreAdapter<User, Map<String, User>> userAdapter,
+            DataStoreAdapter<Parcel, Map<String, Parcel>> parcelAdapter)
             throws Exception {
 
         UserRepository userRepo = new UserRepository(userAdapter);

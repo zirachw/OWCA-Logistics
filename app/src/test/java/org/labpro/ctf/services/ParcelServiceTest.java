@@ -28,10 +28,10 @@ class ParcelServiceTest {
         String parcelFile = tempDir.resolve("parcels_test.json").toString();
         String shipmentFile = tempDir.resolve("shipments_test.json").toString();
 
-        DataStoreAdapter<Parcel> parcelAdapter =
-                DataStorageFactory.createAdapter(parcelFile, Parcel.class, StorageFormat.JSON);
-        DataStoreAdapter<Shipment> shipmentAdapter =
+        DataStoreAdapter<Shipment, Map<String, Shipment>> shipmentAdapter =
                 DataStorageFactory.createAdapter(shipmentFile, Shipment.class, StorageFormat.JSON);
+        DataStoreAdapter<Parcel, Map<String, Parcel>> parcelAdapter =
+                DataStorageFactory.createAdapter(parcelFile, Parcel.class, StorageFormat.JSON);
 
         ParcelRepository parcelRepo = new ParcelRepository(parcelAdapter);
         ShipmentRepository shipmentRepo = new ShipmentRepository(shipmentAdapter, parcelRepo);

@@ -1,5 +1,6 @@
 package org.labpro.ctf.repository;
 
+import java.util.Map;
 import org.labpro.ctf.datastore.DataStoreAdapter;
 import org.labpro.ctf.model.parcel.Parcel;
 
@@ -11,7 +12,8 @@ public class ParcelRepository extends AbstractRepository<Parcel> {
      *
      * @param adapter the data store adapter for persisting Parcels
      */
-    public ParcelRepository(DataStoreAdapter<Parcel> adapter) throws Exception {
+    public ParcelRepository(DataStoreAdapter<Parcel, Map<String, Parcel>> adapter)
+            throws Exception {
         super(adapter);
         loadAllAsMap();
     }

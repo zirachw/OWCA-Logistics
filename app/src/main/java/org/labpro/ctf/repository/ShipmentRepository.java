@@ -16,7 +16,8 @@ public class ShipmentRepository extends AbstractRepository<Shipment> {
      *
      * @param adapter the data store adapter for persisting shipments
      */
-    public ShipmentRepository(DataStoreAdapter<Shipment> adapter, ParcelRepository parcelRepo)
+    public ShipmentRepository(
+            DataStoreAdapter<Shipment, Map<String, Shipment>> adapter, ParcelRepository parcelRepo)
             throws Exception {
         super(adapter);
         this.parcelRepository = parcelRepo;

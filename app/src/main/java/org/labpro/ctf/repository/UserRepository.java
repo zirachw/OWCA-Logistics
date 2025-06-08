@@ -1,5 +1,6 @@
 package org.labpro.ctf.repository;
 
+import java.util.Map;
 import org.labpro.ctf.datastore.DataStoreAdapter;
 import org.labpro.ctf.model.user.User;
 
@@ -14,7 +15,7 @@ public class UserRepository extends AbstractRepository<User> {
      *
      * @param adapter the data store adapter for persisting users
      */
-    public UserRepository(DataStoreAdapter<User> adapter) throws Exception {
+    public UserRepository(DataStoreAdapter<User, Map<String, User>> adapter) throws Exception {
         super(adapter);
         loadAllAsMap();
     }

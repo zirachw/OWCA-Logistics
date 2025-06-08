@@ -9,9 +9,8 @@ import java.util.HashMap;
 import java.util.Map;
 import org.labpro.ctf.datastore.serializers.PathDeserializer;
 import org.labpro.ctf.datastore.serializers.PathSerializer;
-import org.labpro.ctf.model.Identifiable;
 
-public class XmlAdapter<T extends Identifiable> implements DataStoreAdapter<T> {
+public class XmlAdapter<T, S> implements DataStoreAdapter<T, S> {
     private final File file;
     private final XmlMapper xmlMapper;
     private final Class<T> clazz;
@@ -33,14 +32,18 @@ public class XmlAdapter<T extends Identifiable> implements DataStoreAdapter<T> {
     }
 
     @Override
-    public Map<String, T> loadAll() throws Exception {
+    @SuppressWarnings("unchecked")
+    public S loadAll() throws Exception {
         try {
             if (!file.exists()) {
-                return new HashMap<>();
+                return (S) new HashMap<String, T>();
             }
-            return xmlMapper.readValue(
-                    file,
-                    xmlMapper.getTypeFactory().constructMapType(Map.class, String.class, clazz));
+            return (S)
+                    xmlMapper.readValue(
+                            file,
+                            xmlMapper
+                                    .getTypeFactory()
+                                    .constructMapType(Map.class, String.class, clazz));
         } catch (IOException e) {
             throw new Exception(
                     "[Loading Error] - Failed to load XML from " + file.getAbsolutePath());
@@ -48,7 +51,7 @@ public class XmlAdapter<T extends Identifiable> implements DataStoreAdapter<T> {
     }
 
     @Override
-    public void saveAll(Map<String, T> entities) throws Exception {
+    public void saveAll(S entities) throws Exception {
         try {
             xmlMapper.writerWithDefaultPrettyPrinter().writeValue(file, entities);
         } catch (IOException e) {

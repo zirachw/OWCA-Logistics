@@ -23,7 +23,7 @@ class UserServiceTest {
     @BeforeEach
     void setUp(@TempDir Path tempDir) throws Exception {
         String userFile = tempDir.resolve("users_test.json").toString();
-        DataStoreAdapter<User> userAdapter =
+        DataStoreAdapter<User, Map<String, User>> userAdapter =
                 DataStorageFactory.createAdapter(userFile, User.class, StorageFormat.JSON);
         UserRepository userRepo = new UserRepository(userAdapter);
         userService = new UserService(userRepo);
