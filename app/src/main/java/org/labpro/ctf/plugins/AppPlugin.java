@@ -7,7 +7,7 @@ import org.labpro.ctf.state.AppState;
  * Every plugin must implement this interface. The host (main app) will call setRepository(...)
  * before calling getView().
  *
- * <p>registered via: META-INF/services/com.example.app.plugins.AppPlugin
+ * <p>registered via: META-INF/services/org.labpro.ctf.plugins.AppPlugin
  */
 public interface AppPlugin {
     /** A unique identifier for the plugin (used as a screen key). */
