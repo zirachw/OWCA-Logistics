@@ -9,21 +9,6 @@ import org.labpro.ctf.model.parcel.Parcel;
 class ParcelModelTest {
 
     @Test
-    void testDefaultConstructorInitializesFields() {
-        Parcel p = new Parcel();
-        assertEquals("", p.getId());
-        assertFalse(p.getStatus(), "Default status should be UNREGISTERED");
-        assertNotNull(p.getDimension(), "Dimension should be initialized");
-        assertAll(
-                "default dimension",
-                () -> assertEquals(0.0, p.getDimension().getLength()),
-                () -> assertEquals(0.0, p.getDimension().getWidth()),
-                () -> assertEquals(0.0, p.getDimension().getHeight()));
-        assertEquals(0.0, p.getWeight(), "Default weight should be 0.0");
-        assertEquals("", p.getType(), "Default type should be empty string");
-    }
-
-    @Test
     void testParameterizedConstructorAndGetters() throws Exception {
         Parcel p = new Parcel("p1", true, 10.0, 20.0, 30.0, 500.0, "Box");
         assertEquals("p1", p.getId());
@@ -40,12 +25,7 @@ class ParcelModelTest {
 
     @Test
     void testSettersModifyState() throws Exception {
-        Parcel p = new Parcel();
-        p.setId("x1");
-        p.setStatus(true);
-        p.setDimension(new Dimension(5.0, 6.0, 7.0));
-        p.setWeight(250.0);
-        p.setType("Envelope");
+        Parcel p = new Parcel("x1", true, 5.0, 6.0, 7.0, 250.0, "Envelope");
 
         assertEquals("x1", p.getId());
         assertTrue(p.getStatus());

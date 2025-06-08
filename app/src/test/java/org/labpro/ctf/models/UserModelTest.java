@@ -15,7 +15,7 @@ import org.labpro.ctf.utils.Hash;
 class UserModelTest {
 
     @Test
-    void testDefaultConstructorAndSettersGetters() {
+    void testDefaultConstructorAndSettersGetters() throws Exception {
         User u = new User();
         assertNull(u.getId());
         assertNull(u.getName());
@@ -43,7 +43,7 @@ class UserModelTest {
     }
 
     @Test
-    void testPasswordHashingAndComparison() {
+    void testPasswordHashingAndComparison() throws Exception {
         User u = new User("id2", "Bob");
         assertFalse(u.comparePassword("anything"));
 
@@ -76,7 +76,7 @@ class UserModelTest {
     }
 
     @Test
-    void testAdminAndCourierConstructors() {
+    void testAdminAndCourierConstructors() throws Exception {
         Admin a = new Admin();
         a.setId("aid");
         a.setName("A");
