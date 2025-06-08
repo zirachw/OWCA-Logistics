@@ -1,14 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<?import atlantafx.base.controls.CustomTextField?>
+<?import atlantafx.base.controls.ModalPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.Pagination?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8.0.221"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="org.labpro.ctf.gui.controllers.ParcelController">
-
-    <Label text="Parcel Management"
-           styleClass="page-header"
-           layoutX="20" layoutY="20"/>
-    <!-- TODO: Add parcel‐related UI elements here. -->
-</AnchorPane>
-
+<StackPane fx:id="stackPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.labpro.ctf.gui.controllers.ParcelController">
+   <children>
+      <ModalPane fx:id="modalPane" opacity="0.0" />
+      <BorderPane>
+      
+      <padding>
+          <Insets bottom="24" left="24" right="24" top="24" />
+      </padding>
+      
+      <top>
+          <VBox spacing="8" BorderPane.alignment="CENTER">
+              <children>
+                  <Label styleClass="page-header" text="Parcel Management">
+                      <font>
+                          <Font name="System Bold" size="18.0" />
+                      </font>
+                      <graphic>
+                          <FontIcon iconLiteral="mdi2p-package-variant-closed" iconSize="18" wrappingWidth="24.0" />
+                      </graphic>
+                  </Label>
+      
+                  <HBox spacing="16.0">
+                      <padding>
+                          <Insets bottom="0" left="0" right="0" top="16.0" />
+                      </padding>
+                      <children>
+                        <CustomTextField fx:id="searchField" prefWidth="240.0" promptText="Search" />
+                          <Button fx:id="createBtn" mnemonicParsing="false" prefWidth="220.0" text="Add New Parcel">
+                              <graphic>
+                                  <FontIcon iconLiteral="mdi2p-plus" iconSize="16" />
+                              </graphic>
+                          </Button>
+                        <ComboBox fx:id="statusFilter" prefWidth="220.0" promptText="Status" />
+                      </children>
+                  </HBox>
+              </children>
+          </VBox>
+      </top>
+      
+      <center>
+          <VBox maxWidth="816.0" spacing="8" BorderPane.alignment="TOP_LEFT">
+              <padding>
+                  <Insets top="16.0" />
+              </padding>
+              <children>
+                  <TableView fx:id="tableView" maxHeight="440.0" maxWidth="816.0" prefHeight="400.0" prefWidth="800.0" VBox.vgrow="ALWAYS">
+                      <columns>
+                          <TableColumn fx:id="colParcelId" prefWidth="115.0" text="Parcel ID" />
+                          <TableColumn fx:id="colDimension" prefWidth="200.0" text="Dimension" />
+                          <TableColumn fx:id="colWeight" prefWidth="100.0" text="Weight (g)" />
+                          <TableColumn fx:id="colType" prefWidth="145.0" text="Type" />
+                        <TableColumn fx:id="colStatus" prefWidth="140.0" text="Status" />
+                          <TableColumn fx:id="colActions" prefWidth="100.0" text="Actions" />
+                      </columns>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </TableView>
+                  <Pagination fx:id="pagination" maxPageIndicatorCount="5" />
+              </children>
+          </VBox>
+      </center>
+      
+      
+      </BorderPane>
+   </children>
+</StackPane>

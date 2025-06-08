@@ -1,8 +1,13 @@
 package org.labpro.ctf.repository;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import org.labpro.ctf.datastore.DataStoreAdapter;
+import org.labpro.ctf.events.ModifiedEvent;
+import org.labpro.ctf.events.ModifiedEvent.OperationType;
 import org.labpro.ctf.model.Identifiable;
 
 /**
@@ -18,11 +23,29 @@ public abstract class AbstractRepository<T extends Identifiable> implements Repo
 
     private final DataStoreAdapter<T> adapter;
     private Map<String, T> entityMap;
+    private final List<Consumer<ModifiedEvent<T>>> listeners = new ArrayList<>();
 
     public AbstractRepository(DataStoreAdapter<T> adapter) {
         assert adapter != null : "DataStoreAdapter must not be null";
         this.adapter = adapter;
-        entityMap = new HashMap<String, T>();
+        this.entityMap = new HashMap<>();
+    }
+
+    @Override
+    public void addOnModified(Consumer<ModifiedEvent<T>> listener) {
+        listeners.add(listener);
+    }
+
+    @Override
+    public void removeOnModified(Consumer<ModifiedEvent<T>> listener) {
+        listeners.remove(listener);
+    }
+
+    private void fireEvent(OperationType type, String id, T entity) {
+        ModifiedEvent<T> evt = new ModifiedEvent<>(type, id, entity);
+        for (Consumer<ModifiedEvent<T>> l : listeners) {
+            l.accept(evt);
+        }
     }
 
     public void loadAllAsMap() throws Exception {
@@ -51,7 +74,10 @@ public abstract class AbstractRepository<T extends Identifiable> implements Repo
         String id = entity.getId();
         assert id != null : "Entity ID must not be null";
         assert !entityMap.containsKey(id) : "Entity with ID " + id + " already exists";
+
         entityMap.put(id, entity);
+
+        fireEvent(OperationType.ADD, id, entity);
     }
 
     @Override
@@ -60,12 +86,17 @@ public abstract class AbstractRepository<T extends Identifiable> implements Repo
         String id = entity.getId();
         assert id != null : "Entity ID must not be null";
         assert entityMap.containsKey(id) : "Cannot update: no entity with ID " + id + " found";
+
         entityMap.put(id, entity);
+
+        fireEvent(OperationType.UPDATE, id, entity);
     }
 
     @Override
     public void deleteById(String id) {
         assert id != null : "ID must not be null";
-        entityMap.remove(id);
+        T old = entityMap.remove(id);
+
+        fireEvent(OperationType.DELETE, id, old);
     }
 }

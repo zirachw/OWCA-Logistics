@@ -1,6 +1,8 @@
 package org.labpro.ctf.repository;
 
 import java.util.Map;
+import java.util.function.Consumer;
+import org.labpro.ctf.events.ModifiedEvent;
 import org.labpro.ctf.model.Identifiable;
 
 /**
@@ -45,4 +47,19 @@ public interface Repository<T extends Identifiable> {
      * @param id must be non-null
      */
     void deleteById(String id);
+
+    /**
+     * Register a listener to be notified after each modification (add/update/delete). If set to
+     * null, no listener is invoked.
+     *
+     * @param listener a Consumer of ModifiedEvent<T>
+     */
+    public void addOnModified(Consumer<ModifiedEvent<T>> listener);
+
+    /**
+     * Remove a listener
+     *
+     * @param listener a Consumer of ModifiedEvent<T>
+     */
+    public void removeOnModified(Consumer<ModifiedEvent<T>> listener);
 }

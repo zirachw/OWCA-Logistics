@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
+import org.labpro.ctf.events.ModifiedEvent;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.repository.ParcelRepository;
@@ -23,6 +25,19 @@ public class ParcelService {
     public ParcelService(ParcelRepository parcelRepo, ShipmentRepository shipmentRepository) {
         this.parcelRepo = parcelRepo;
         this.shipmentRepo = shipmentRepository;
+    }
+
+    /**
+     * Register a listener that will be invoked after any add/update/delete on the underlying parcel
+     * repository.
+     */
+    public void addOnParcelModified(Consumer<ModifiedEvent<Parcel>> listener) {
+        parcelRepo.addOnModified(listener);
+    }
+
+    /** Remove a listener */
+    public void removeOnParcelModified(Consumer<ModifiedEvent<Parcel>> listener) {
+        parcelRepo.removeOnModified(listener);
     }
 
     /**

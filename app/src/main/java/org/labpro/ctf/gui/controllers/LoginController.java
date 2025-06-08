@@ -1,5 +1,6 @@
 package org.labpro.ctf.gui.controllers;
 
+import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -22,12 +23,11 @@ public class LoginController {
 
     @FXML
     private void handleLogin(ActionEvent event) {
+        String user = usernameField.getText();
+        String pass = passwordField.getText();
+
         try {
-            String user = usernameField.getText();
-            String pass = passwordField.getText();
-
             User authenticatedUser = appState.getAuthService().authenticate(user, pass);
-
             if (authenticatedUser != null) {
                 appState.setCurrentUser(authenticatedUser);
 
@@ -42,7 +42,7 @@ public class LoginController {
 
                     MainController mainCtrl = loader.getController();
 
-                    Scene mainScene = new Scene(mainRoot, 1000, 600);
+                    Scene mainScene = new Scene(mainRoot, 1280, 720);
                     mainScene
                             .getStylesheets()
                             .add(getClass().getResource("/css/styles.css").toExternalForm());
@@ -50,15 +50,15 @@ public class LoginController {
                     Stage primaryStage = (Stage) usernameField.getScene().getWindow();
                     primaryStage.setTitle("MyApp - Dashboard");
                     primaryStage.setScene(mainScene);
-                } catch (Exception e) {
+                } catch (IOException e) {
                     e.printStackTrace();
-                    errorLabel.setText("[Login Error] - Failed to load main view.");
+                    errorLabel.setText("Failed to load main view.");
                 }
             } else {
-                errorLabel.setText("[Login Error] - Invalid username or password.");
+                errorLabel.setText("Invalid username or password.");
             }
         } catch (Exception e) {
-            e.printStackTrace();
+
             errorLabel.setText(e.getMessage());
         }
     }

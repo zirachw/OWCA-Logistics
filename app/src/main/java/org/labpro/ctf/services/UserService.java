@@ -3,6 +3,8 @@ package org.labpro.ctf.services;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
+import org.labpro.ctf.events.ModifiedEvent;
 import org.labpro.ctf.model.user.User;
 import org.labpro.ctf.repository.UserRepository;
 
@@ -13,6 +15,19 @@ public class UserService {
 
     public UserService(UserRepository userRepo) {
         this.userRepo = userRepo;
+    }
+
+    /**
+     * Register a listener that will be invoked after any add/update/delete on the underlying user
+     * repository.
+     */
+    public void addOnUserModified(Consumer<ModifiedEvent<User>> listener) {
+        userRepo.addOnModified(listener);
+    }
+
+    /** Remove a listener */
+    public void removeOnUserModified(Consumer<ModifiedEvent<User>> listener) {
+        userRepo.removeOnModified(listener);
     }
 
     /** Load and return all users as list. */

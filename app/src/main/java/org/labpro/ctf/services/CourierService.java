@@ -2,7 +2,9 @@ package org.labpro.ctf.services;
 
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
+import org.labpro.ctf.events.ModifiedEvent;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.shipment.ShipmentStatus;
 import org.labpro.ctf.model.user.Courier;
@@ -24,6 +26,19 @@ public class CourierService {
     public CourierService(UserRepository userRepo, ShipmentRepository shipmentRepo) {
         this.userRepo = userRepo;
         this.shipmentRepo = shipmentRepo;
+    }
+
+    /**
+     * Register a listener that will be invoked after any add/update/delete on the underlying user
+     * repository.
+     */
+    public void addOnUserModified(Consumer<ModifiedEvent<User>> listener) {
+        userRepo.addOnModified(listener);
+    }
+
+    /** Remove a listener */
+    public void removeOnUserModified(Consumer<ModifiedEvent<User>> listener) {
+        userRepo.removeOnModified(listener);
     }
 
     /** Fetch all users of type Courier */
