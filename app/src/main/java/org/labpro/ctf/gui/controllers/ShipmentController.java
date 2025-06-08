@@ -1352,10 +1352,18 @@ public class ShipmentController {
                                     parcelTable
                                             .getColumns()
                                             .addAll(colId, colDimension, colWeight, colType);
-                                    ObservableList<Parcel> parcelData =
-                                            FXCollections.observableArrayList(
-                                                    s.getParcels().values());
-                                    parcelTable.setItems(parcelData);
+                                    ObservableList<Parcel> parcelData;
+                                    try {
+                                        parcelData =
+                                                FXCollections.observableArrayList(
+                                                        appState.getShipmentService()
+                                                                .getParcelsForShipment(s.getId()));
+                                        parcelTable.setItems(parcelData);
+                                    } catch (Exception e) {
+                                        parentController.showNotification(
+                                                "Error loading parcels: " + e.getMessage(),
+                                                NotificationType.ERROR);
+                                    }
 
                                     VBox parcelBox = new VBox(4, parcelLabel, parcelTable);
                                     parcelBox.setPrefWidth(560);
