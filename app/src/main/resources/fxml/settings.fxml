@@ -187,21 +187,29 @@
                </Label>
                
                <VBox spacing="15.0">
-                  <GridPane hgap="15.0" vgap="10.0">
-                     <columnConstraints>
-                        <ColumnConstraints halignment="RIGHT" minWidth="120.0" />
-                        <ColumnConstraints hgrow="ALWAYS" />
-                     </columnConstraints>
-                     
-                     <Label text="Storage Format:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                     <Label text="JSON" textFill="GRAY" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                     
-                     <Label text="Data Location:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                     <Label text="./data/" textFill="GRAY" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                     
-                     <Label text="File Status:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                     <Label text="Auto-save enabled" textFill="GREEN" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  </GridPane>
+                  <!-- Storage Format Selection -->
+                  <HBox alignment="CENTER_LEFT" spacing="15.0">
+                     <Label text="Storage Format:" minWidth="120.0" />
+                     <ComboBox fx:id="storageFormatComboBox" onAction="#handleStorageFormatChange" prefWidth="150.0" />
+                  </HBox>
+                  
+                  <!-- Folder Path Selection -->
+                  <VBox spacing="5.0">
+                     <Label text="Storage Folder:" />
+                     <HBox spacing="10.0" alignment="CENTER_LEFT">
+                        <TextField fx:id="folderPathTextField" onAction="#handleFolderPathChange" prefWidth="300.0" />
+                        <Button fx:id="btnBrowseFolder" text="Browse..." onAction="#handleBrowseFolder" />
+                     </HBox>
+                  </VBox>
+                  
+                  <!-- Status Label -->
+                  <Label fx:id="storageStatusLabel" textFill="GREEN" text="Settings loaded successfully" />
+                  
+                  <!-- File Status (keep this static for now) -->
+                  <HBox alignment="CENTER_LEFT" spacing="15.0">
+                     <Label text="File Status:" minWidth="120.0" />
+                     <Label text="Auto-save enabled" textFill="GREEN" />
+                  </HBox>
                   
                   <VBox spacing="5.0" style="-fx-background-color: -color-accent-subtle; -fx-background-radius: 5; -fx-padding: 15;">
                      <Label text="Important Notes" styleClass="info-header">
@@ -218,7 +226,7 @@
                         <font>
                            <Font size="12.0" />
                         </font>
-                     </Label>
+                        </Label>
                      <Label text="• Backup your data files regularly" textFill="GRAY">
                         <font>
                            <Font size="12.0" />

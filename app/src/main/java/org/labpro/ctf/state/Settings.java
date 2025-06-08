@@ -1,6 +1,8 @@
 package org.labpro.ctf.state;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -14,6 +16,7 @@ public class Settings implements Identifiable {
     private String currentTheme;
     private List<String> loadedPluginPaths;
     private StorageFormat storageFormat;
+    private Path folderPath;
 
     private static JsonAdapter<Settings> adapter =
             new JsonAdapter<>("data/settings.json", Settings.class);
@@ -22,10 +25,21 @@ public class Settings implements Identifiable {
         this.currentTheme = "Primer Dark";
         this.loadedPluginPaths = new ArrayList<>();
         this.storageFormat = StorageFormat.JSON;
+        // Default path karena format def JSON ya di foler JSON
+        this.folderPath = Paths.get("data/JSON/");
     }
 
     public String getId() {
         return id;
+    }
+
+    @JsonProperty("folderPath")
+    public Path getFolderPath() {
+        return folderPath;
+    }
+
+    public void setFolderPath(Path folderPath) {
+        this.folderPath = folderPath;
     }
 
     @JsonProperty("storageFormat")
@@ -55,6 +69,13 @@ public class Settings implements Identifiable {
         this.loadedPluginPaths = loadedPluginPaths;
     }
 
+    /** Get the full path for a specific data type (shipments, parcels, users) */
+    public String getDataPath(String dataType) {
+        String extension = storageFormat == StorageFormat.JSON ? ".json" : ".xml";
+        System.out.println("PATH : " + folderPath.resolve(dataType + extension).toString());
+        return folderPath.resolve(dataType + extension).toString();
+    }
+
     public void save() throws Exception {
         Map<String, Settings> map = Map.of("settings", this);
         adapter.saveAll(map);
@@ -67,7 +88,20 @@ public class Settings implements Identifiable {
         if (settings == null && !map.isEmpty()) {
             settings = map.values().iterator().next();
         }
-        return settings != null ? settings : new Settings();
+
+        // If loaded settings is null or has null folderPath, create new with defaults
+        if (settings == null) {
+            settings = new Settings();
+        } else if (settings.folderPath == null) {
+            // Migrate old settings that don't have folderPath
+            settings.folderPath =
+                    Paths.get(
+                            settings.storageFormat == StorageFormat.JSON
+                                    ? "data/JSON"
+                                    : "data/XML");
+        }
+
+        return settings;
     }
 
     @Override
@@ -76,11 +110,13 @@ public class Settings implements Identifiable {
         if (!(o instanceof Settings)) return false;
         Settings that = (Settings) o;
         return Objects.equals(currentTheme, that.currentTheme)
-                && Objects.equals(loadedPluginPaths, that.loadedPluginPaths);
+                && Objects.equals(loadedPluginPaths, that.loadedPluginPaths)
+                && Objects.equals(storageFormat, that.storageFormat)
+                && Objects.equals(folderPath, that.folderPath);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(currentTheme, loadedPluginPaths);
+        return Objects.hash(currentTheme, loadedPluginPaths, storageFormat, folderPath);
     }
 }

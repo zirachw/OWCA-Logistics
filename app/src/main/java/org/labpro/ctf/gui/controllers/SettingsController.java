@@ -8,6 +8,8 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ServiceConfigurationError;
@@ -23,8 +25,11 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.SelectionMode;
+import javafx.scene.control.TextField;
+import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
+import org.labpro.ctf.datastore.StorageFormat;
 import org.labpro.ctf.plugins.AppPlugin;
 import org.labpro.ctf.state.AppState;
 import org.labpro.ctf.state.Settings;
@@ -35,6 +40,12 @@ public class SettingsController {
     @FXML private Label pluginStatusLabel;
     @FXML private ComboBox<String> themeComboBox;
     @FXML private ListView<String> loadedPluginsList;
+
+    // New storage format controls
+    @FXML private ComboBox<StorageFormat> storageFormatComboBox;
+    @FXML private TextField folderPathTextField;
+    @FXML private Button btnBrowseFolder;
+    @FXML private Label storageStatusLabel;
 
     private MainController parentController;
     private AppState appState;
@@ -69,6 +80,21 @@ public class SettingsController {
         // Set current theme from loaded settings
         themeComboBox.getSelectionModel().select(settings.getCurrentTheme());
 
+        // Initialize storage format selector
+        storageFormatComboBox.setItems(FXCollections.observableArrayList(StorageFormat.values()));
+        storageFormatComboBox.getSelectionModel().select(settings.getStorageFormat());
+
+        // Initialize folder path field
+        Path currentPath = settings.getFolderPath();
+        if (currentPath != null) {
+            folderPathTextField.setText(currentPath.toString());
+        } else {
+            // Set default path based on storage format
+            String defaultPath = getDefaultPath(settings.getStorageFormat());
+            folderPathTextField.setText(defaultPath);
+            settings.setFolderPath(Paths.get(defaultPath));
+        }
+
         // Enable/disable unload button based on selection
         loadedPluginsList
                 .getSelectionModel()
@@ -82,6 +108,93 @@ public class SettingsController {
         btnUnloadPlugin.setDisable(loadedPluginsData.isEmpty());
     }
 
+    /** Get default path based on storage format */
+    private String getDefaultPath(StorageFormat format) {
+        return format == StorageFormat.JSON ? "data/JSON" : "data/XML";
+    }
+
+    /** Handle storage format change */
+    @FXML
+    private void handleStorageFormatChange() {
+        StorageFormat selectedFormat = storageFormatComboBox.getSelectionModel().getSelectedItem();
+        if (selectedFormat != null) {
+            // Update default path based on new format
+            String defaultPath = getDefaultPath(selectedFormat);
+            folderPathTextField.setText(defaultPath);
+
+            // Update settings
+            settings.setStorageFormat(selectedFormat);
+            settings.setFolderPath(Paths.get(defaultPath));
+
+            try {
+                settings.save();
+                storageStatusLabel.setText("Storage format updated to: " + selectedFormat);
+                storageStatusLabel.setTextFill(javafx.scene.paint.Color.GREEN);
+            } catch (Exception e) {
+                storageStatusLabel.setText("Failed to save storage format: " + e.getMessage());
+                storageStatusLabel.setTextFill(javafx.scene.paint.Color.RED);
+                System.err.println("Failed to save storage format: " + e.getMessage());
+            }
+        }
+    }
+
+    /** Handle folder path browse button */
+    @FXML
+    private void handleBrowseFolder() {
+        DirectoryChooser directoryChooser = new DirectoryChooser();
+        directoryChooser.setTitle("Select Storage Folder");
+
+        // Set initial directory based on current path
+        String currentPath = folderPathTextField.getText();
+        if (currentPath != null && !currentPath.isEmpty()) {
+            File currentDir = new File(currentPath);
+            if (currentDir.exists()) {
+                directoryChooser.setInitialDirectory(currentDir);
+            }
+        }
+
+        Window stage = btnBrowseFolder.getScene().getWindow();
+        File selectedDirectory = directoryChooser.showDialog(stage);
+
+        if (selectedDirectory != null) {
+            String selectedPath = selectedDirectory.getAbsolutePath();
+            folderPathTextField.setText(selectedPath);
+
+            // Update settings
+            settings.setFolderPath(Paths.get(selectedPath));
+
+            try {
+                settings.save();
+                storageStatusLabel.setText("Storage folder updated to: " + selectedPath);
+                storageStatusLabel.setTextFill(javafx.scene.paint.Color.GREEN);
+            } catch (Exception e) {
+                storageStatusLabel.setText("Failed to save storage folder: " + e.getMessage());
+                storageStatusLabel.setTextFill(javafx.scene.paint.Color.RED);
+                System.err.println("Failed to save storage folder: " + e.getMessage());
+            }
+        }
+    }
+
+    /** Handle manual folder path entry */
+    @FXML
+    private void handleFolderPathChange() {
+        String newPath = folderPathTextField.getText();
+        if (newPath != null && !newPath.trim().isEmpty()) {
+            settings.setFolderPath(Paths.get(newPath.trim()));
+
+            try {
+                settings.save();
+                storageStatusLabel.setText("Storage folder updated");
+                storageStatusLabel.setTextFill(javafx.scene.paint.Color.GREEN);
+            } catch (Exception e) {
+                storageStatusLabel.setText("Failed to save storage folder: " + e.getMessage());
+                storageStatusLabel.setTextFill(javafx.scene.paint.Color.RED);
+                System.err.println("Failed to save storage folder: " + e.getMessage());
+            }
+        }
+    }
+
+    // ...existing code...
     /** Called when user clicks "Load Plugin JAR…" */
     @FXML
     private void handleLoadPlugin() {

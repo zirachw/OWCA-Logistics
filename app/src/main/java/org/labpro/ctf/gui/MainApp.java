@@ -23,27 +23,21 @@ public class MainApp extends Application {
 
         DataStoreAdapter<Shipment> shipmentAdapter =
                 DataStorageFactory.createAdapter(
-                        "data/XML/shipments.xml",
+                        appState.getUserSettings().getDataPath("shipment"),
                         Shipment.class,
                         appState.getUserSettings().getStorageFormat());
         DataStoreAdapter<User> userAdapter =
                 DataStorageFactory.createAdapter(
-                        "data/XML/users.xml",
+                        appState.getUserSettings().getDataPath("users"),
                         User.class,
                         appState.getUserSettings().getStorageFormat());
         DataStoreAdapter<Parcel> parcelAdapter =
                 DataStorageFactory.createAdapter(
-                        "data/XML/parcels.xml",
+                        appState.getUserSettings().getDataPath("parcels"),
                         Parcel.class,
                         appState.getUserSettings().getStorageFormat());
 
         appState.initializeRepositories(shipmentAdapter, userAdapter, parcelAdapter);
-
-        // // Generate dummy data untuk xml
-        // DataGenerator.generateDummyData(
-        //         appState.getUserService(),
-        //         appState.getShipmentService(),
-        //         appState.getParcelService());
 
         Application.setUserAgentStylesheet(new PrimerDark().getUserAgentStylesheet());
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
