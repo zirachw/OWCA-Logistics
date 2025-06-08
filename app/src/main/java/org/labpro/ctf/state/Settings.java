@@ -3,15 +3,38 @@ package org.labpro.ctf.state;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import org.labpro.ctf.datastore.JsonAdapter;
+import org.labpro.ctf.datastore.StorageFormat;
+import org.labpro.ctf.model.Identifiable;
 
-public class Settings {
+public class Settings implements Identifiable {
+    private String id = "settings";
     private String currentTheme;
     private List<String> loadedPluginPaths;
+    private StorageFormat storageFormat;
+
+    private static JsonAdapter<Settings> adapter =
+            new JsonAdapter<>("data/settings.json", Settings.class);
 
     public Settings() {
         this.currentTheme = "Primer Dark";
         this.loadedPluginPaths = new ArrayList<>();
+        this.storageFormat = StorageFormat.JSON;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    @JsonProperty("storageFormat")
+    public StorageFormat getStorageFormat() {
+        return storageFormat;
+    }
+
+    public void setStorageFormat(StorageFormat storageFormat) {
+        this.storageFormat = storageFormat;
     }
 
     @JsonProperty("currentTheme")
@@ -30,6 +53,21 @@ public class Settings {
 
     public void setLoadedPluginPaths(List<String> loadedPluginPaths) {
         this.loadedPluginPaths = loadedPluginPaths;
+    }
+
+    public void save() throws Exception {
+        Map<String, Settings> map = Map.of("settings", this);
+        adapter.saveAll(map);
+    }
+
+    public static Settings load() throws Exception {
+        Map<String, Settings> map = adapter.loadAll();
+        // Try to get by ID first, otherwise get first element
+        Settings settings = map.get("settings");
+        if (settings == null && !map.isEmpty()) {
+            settings = map.values().iterator().next();
+        }
+        return settings != null ? settings : new Settings();
     }
 
     @Override
