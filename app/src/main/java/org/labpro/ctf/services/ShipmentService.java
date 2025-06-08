@@ -50,6 +50,10 @@ public class ShipmentService {
         return shipmentRepo.getAll();
     }
 
+    public List<Shipment> getAllForRefresh() throws Exception {
+        return new ArrayList<>(shipmentRepo.getAll().values());
+    }
+
     /**
      * @param shipmentId the ID to look up
      * @return the Shipment, or null if none found

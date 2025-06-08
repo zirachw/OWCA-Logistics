@@ -19,7 +19,6 @@ import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
-import javafx.scene.control.TableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -345,7 +344,7 @@ public class CourierController {
     private void refreshTable() {
         allCouriers.clear();
         try {
-            allCouriers.addAll(appState.getCourierService().getAllCouriersAsList());
+            allCouriers.addAll(appState.getCourierService().getAllForRefresh());
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }

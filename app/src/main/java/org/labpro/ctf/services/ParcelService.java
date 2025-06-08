@@ -53,6 +53,10 @@ public class ParcelService {
         return parcelRepo.getAll();
     }
 
+    public List<Parcel> getAllForRefresh() throws Exception {
+        return new ArrayList<>(parcelRepo.getAll().values());
+    }
+
     /**
      * @param parcelId the ID to look up
      * @return the Parcel, or null if none found
