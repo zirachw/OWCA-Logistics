@@ -1,16 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<?import atlantafx.base.controls.ModalPane?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8.0.221"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="org.labpro.ctf.gui.controllers.CourierDashboard">
-
-    <Label text="Courier Management"
-           styleClass="page-header"
-           layoutX="20" layoutY="20"/>
-    <!--
-       TODO: Add your “packets view” UI controls here (tables, etc.).
-    -->
-</AnchorPane>
-
+<StackPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.labpro.ctf.gui.controllers.CourierController">
+   <children>
+      <ModalPane fx:id="modalPane" opacity="0.0" />
+      <BorderPane>
+         <padding>
+            <Insets bottom="24" left="24" right="24" top="24" />
+         </padding>
+         <top>
+            <VBox spacing="8" BorderPane.alignment="CENTER">
+               <children>
+                  <Label styleClass="page-header" text="Courier Dashboard">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                     <graphic>
+                        <FontIcon iconLiteral="mdi2t-truck-fast-outline" iconSize="18" wrappingWidth="24.0" />
+                     </graphic>
+                  </Label>
+               </children>
+            </VBox>
+         </top>
+      </BorderPane>
+   </children>
+</StackPane>
