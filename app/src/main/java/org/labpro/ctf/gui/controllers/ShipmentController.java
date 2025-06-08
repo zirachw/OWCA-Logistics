@@ -17,7 +17,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
@@ -30,6 +29,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.javafx.FontIcon;
+import org.labpro.ctf.gui.components.NotificationPopup.NotificationType;
 import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.impl.ShipmentSearcherImpl;
 import org.labpro.ctf.model.parcel.Parcel;
@@ -397,12 +397,13 @@ public class ShipmentController {
                                 btnDelete.setOnAction(
                                         e -> {
                                             Shipment s = getTableView().getItems().get(getIndex());
+                                            String sTrackingNumber = s.getTrackingNumber();
                                             var alert = new Alert(AlertType.WARNING);
                                             alert.setTitle("Deleting Shipment");
                                             alert.setHeaderText("WARNING: Deleting Shipment");
                                             alert.setContentText(
                                                     "Are you sure want to delete this shipment? (Changes cannot be reverted)\n\nShipment Number: "
-                                                            + s.getTrackingNumber());
+                                                            + sTrackingNumber);
 
                                             ButtonType yesBtn =
                                                     new ButtonType("Yes", ButtonData.YES);
@@ -420,8 +421,23 @@ public class ShipmentController {
                                             if (result.isPresent()
                                                     && result.get().getButtonData()
                                                             == ButtonData.YES) {
-                                                // remove from master list
-                                                allShipments.remove(s);
+                                                try {
+
+                                                    appState.getShipmentService()
+                                                            .deleteShipment(s.getId());
+                                                    // remove from master list
+                                                    allShipments.remove(s);
+                                                } catch (Exception err) {
+                                                    parentController.showNotification(
+                                                            "Error!\n\n" + err.getMessage(),
+                                                            NotificationType.ERROR);
+                                                }
+
+                                                parentController.showNotification(
+                                                        "Success!\n\nShipment "
+                                                                + sTrackingNumber
+                                                                + " deleted",
+                                                        NotificationType.SUCCESS);
                                                 refreshTable();
                                             }
                                         });
@@ -476,17 +492,18 @@ public class ShipmentController {
                                             TableView.CONSTRAINED_RESIZE_POLICY);
 
                                     TableColumn<Parcel, String> colId =
-                                            new TableColumn<>("ID Parcel");
+                                            new TableColumn<>("Parcel ID");
                                     colId.setCellValueFactory(
                                             p -> {
                                                 Parcel px = p.getValue();
                                                 return new SimpleStringProperty(
                                                         px != null ? px.getId() : "");
                                             });
+                                    colId.setPrefWidth(115);
 
-                                    TableColumn<Parcel, String> colDimensi =
-                                            new TableColumn<>("Dimensi");
-                                    colDimensi.setCellValueFactory(
+                                    TableColumn<Parcel, String> colDimension =
+                                            new TableColumn<>("Dimension");
+                                    colDimension.setCellValueFactory(
                                             p -> {
                                                 Parcel px = p.getValue();
                                                 String dims = "";
@@ -495,19 +512,21 @@ public class ShipmentController {
                                                 }
                                                 return new SimpleStringProperty(dims);
                                             });
+                                    colDimension.setPrefWidth(200);
 
-                                    TableColumn<Parcel, String> colBerat =
-                                            new TableColumn<>("Berat");
-                                    colBerat.setCellValueFactory(
+                                    TableColumn<Parcel, String> colWeight =
+                                            new TableColumn<>("Weight");
+
+                                    colWeight.setCellValueFactory(
                                             p -> {
                                                 Parcel px = p.getValue();
                                                 String w = px != null ? px.getWeight() + " g" : "";
                                                 return new SimpleStringProperty(w);
                                             });
+                                    colWeight.setPrefWidth(100);
 
-                                    TableColumn<Parcel, String> colJenis =
-                                            new TableColumn<>("Jenis Barang");
-                                    colJenis.setCellValueFactory(
+                                    TableColumn<Parcel, String> colType = new TableColumn<>("Type");
+                                    colType.setCellValueFactory(
                                             p -> {
                                                 Parcel px = p.getValue();
                                                 return new SimpleStringProperty(
@@ -515,17 +534,19 @@ public class ShipmentController {
                                                                 ? px.getType()
                                                                 : "");
                                             });
+                                    colType.setPrefWidth(145);
 
                                     parcelTable
                                             .getColumns()
-                                            .addAll(colId, colDimensi, colBerat, colJenis);
+                                            .addAll(colId, colDimension, colWeight, colType);
                                     ObservableList<Parcel> parcelData =
                                             FXCollections.observableArrayList(
                                                     s.getParcels().values());
                                     parcelTable.setItems(parcelData);
 
                                     VBox parcelBox = new VBox(4, parcelLabel, parcelTable);
-                                    parcelBox.setPrefWidth(400);
+                                    parcelBox.setPrefWidth(560);
+                                    parcelBox.setPrefHeight(300);
                                     VBox.setVgrow(parcelTable, Priority.ALWAYS);
 
                                     // --- LOG STATUS TABLE ---
@@ -542,6 +563,7 @@ public class ShipmentController {
                                                 return new SimpleObjectProperty<>(
                                                         lg != null ? lg.getTimestamp() : null);
                                             });
+                                    logDate.setPrefWidth(180);
 
                                     TableColumn<LogStatus, String> logStatusCol =
                                             new TableColumn<>("Status");
@@ -572,9 +594,11 @@ public class ShipmentController {
                                                 return new SimpleStringProperty("");
                                             });
 
-                                    TableColumn<LogStatus, String> logPesan =
-                                            new TableColumn<>("Pesan");
-                                    logPesan.setCellValueFactory(
+                                    logStatusCol.setPrefWidth(180);
+
+                                    TableColumn<LogStatus, String> logMessage =
+                                            new TableColumn<>("Message");
+                                    logMessage.setCellValueFactory(
                                             p -> {
                                                 LogStatus lg = p.getValue();
                                                 return new SimpleStringProperty(
@@ -582,28 +606,23 @@ public class ShipmentController {
                                                                 ? lg.getMessage()
                                                                 : "");
                                             });
+                                    logMessage.setPrefWidth(200);
 
-                                    logTable.getColumns().addAll(logDate, logStatusCol, logPesan);
+                                    logTable.getColumns().addAll(logDate, logStatusCol, logMessage);
                                     ObservableList<LogStatus> logs =
                                             FXCollections.observableArrayList(s.getLogStatusList());
                                     logTable.setItems(logs);
 
                                     VBox logBox = new VBox(4, logLabel, logTable);
-                                    logBox.setPrefWidth(400);
+                                    logBox.setPrefWidth(560);
+                                    logBox.setPrefHeight(300);
                                     VBox.setVgrow(logTable, Priority.ALWAYS);
 
-                                    // Layout both tables side by side
-                                    HBox tablesHBox = new HBox(16, parcelBox, logBox);
-                                    tablesHBox.setAlignment(Pos.TOP_LEFT);
-                                    HBox.setHgrow(parcelBox, Priority.ALWAYS);
-                                    HBox.setHgrow(logBox, Priority.ALWAYS);
-
                                     // Wrap up
-                                    VBox content = new VBox(24, title, infoGrid, tablesHBox);
+                                    VBox content = new VBox(24, title, infoGrid, parcelBox, logBox);
                                     content.setPadding(new Insets(16));
                                     content.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-                                    VBox.setVgrow(tablesHBox, Priority.ALWAYS);
-                                    VBox.setMargin(tablesHBox, new Insets(24, 0, 0, 0));
+                                    VBox.setMargin(parcelBox, new Insets(24, 0, 0, 0));
 
                                     modalBox.addContent(content);
                                     modalPane.show(modalBox);

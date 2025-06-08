@@ -29,6 +29,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import org.kordamp.ikonli.javafx.FontIcon;
+import org.labpro.ctf.gui.components.NotificationPopup.NotificationType;
 import org.labpro.ctf.model.impl.CourierSearcherImpl;
 import org.labpro.ctf.model.search.CourierSearchCriteria;
 import org.labpro.ctf.model.user.Courier;
@@ -237,14 +238,16 @@ public class CourierController {
                                 btnDelete.setOnAction(
                                         e -> {
                                             Courier c = getTableView().getItems().get(getIndex());
+                                            String cId = c.getId();
+                                            String cName = c.getName();
                                             var alert = new Alert(AlertType.WARNING);
                                             alert.setTitle("Deleting Courier");
                                             alert.setHeaderText("WARNING: Deleting Courier");
                                             alert.setContentText(
                                                     "Are you sure want to delete this courier? (Changes cannot be reverted)\n\nCourier name: "
-                                                            + c.getName()
+                                                            + cName
                                                             + "\nCourier id: "
-                                                            + c.getId());
+                                                            + cId);
 
                                             ButtonType yesBtn =
                                                     new ButtonType("Yes", ButtonData.YES);
@@ -262,8 +265,25 @@ public class CourierController {
                                             if (result.isPresent()
                                                     && result.get().getButtonData()
                                                             == ButtonData.YES) {
-                                                // remove from master list
-                                                allCouriers.remove(c);
+
+                                                try {
+
+                                                    appState.getCourierService().deleteCourier(cId);
+                                                    // remove from master list
+                                                    allCouriers.remove(c);
+                                                } catch (Exception err) {
+                                                    parentController.showNotification(
+                                                            "Error!\n\n" + err.getMessage(),
+                                                            NotificationType.ERROR);
+                                                }
+
+                                                parentController.showNotification(
+                                                        "Success!\n\nCourier "
+                                                                + cId
+                                                                + " ("
+                                                                + cName
+                                                                + ") deleted",
+                                                        NotificationType.SUCCESS);
 
                                                 refreshTable();
                                             }

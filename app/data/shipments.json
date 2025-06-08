@@ -24,8 +24,19 @@
     "recipientName" : "Recipient 5",
     "recipientPhoneNumber" : "987-654-2004",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourierName" : "Candace Flynn",
     "parcelID" : [ "df49e63c-28c0-4843-a8de-2b1cc7d83f9f", "139b67c9-490a-4dca-900f-ed1682938372" ],
+    "assignedCourier" : {
+      "userType" : "COURIER",
+      "id" : "6860dd83-8c58-4b13-90ac-c0e8f05eb5a9",
+      "name" : "Candace Flynn",
+      "username" : "candace",
+      "passwordHash" : "31bef6adbf57f3809dc844878db5b88d",
+      "gender" : "FEMALE",
+      "profilePicturePath" : "profiles/candace.png",
+      "birthDate" : [ 1995, 7, 11 ],
+      "userType" : "COURIER"
+    },
     "shipmentType" : "DOMESTIC"
   },
   "f1428fdf-5cee-40b7-b545-d9dc55a73a8f" : {
@@ -53,12 +64,13 @@
     "recipientName" : "Int Recipient 1",
     "recipientPhoneNumber" : "789-123-4000",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourierName" : null,
     "customsInformation" : {
       "taxCode" : "CTF-TAX-94531",
       "taxDocumentPath" : "docs/customs/doc_1.pdf"
     },
-    "parcelID" : [ "3f9b49b2-61f5-4b70-aad9-8dce27ce9c72" ],
+    "parcelID" : [ ],
+    "assignedCourier" : null,
     "shipmentType" : "INTERNATIONAL"
   },
   "dfbaa188-d46b-4b09-ac79-facb6a0a3682" : {
@@ -86,12 +98,13 @@
     "recipientName" : "Int Recipient 2",
     "recipientPhoneNumber" : "789-123-4001",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourierName" : null,
     "customsInformation" : {
       "taxCode" : "CTF-TAX-98842",
       "taxDocumentPath" : "docs/customs/doc_2.pdf"
     },
     "parcelID" : [ "139b67c9-490a-4dca-900f-ed1682938372", "6838af86-3d77-4d7f-b54e-80e639235423", "a8a00acc-c9da-4c71-bad7-5ca22b15ea38" ],
+    "assignedCourier" : null,
     "shipmentType" : "INTERNATIONAL"
   },
   "04e8f315-d5d9-4ea4-acbc-1bd2405cc156" : {
@@ -119,37 +132,9 @@
     "recipientName" : "Recipient 1",
     "recipientPhoneNumber" : "987-654-2000",
     "logStatusList" : [ ],
+    "assignedCourierName" : null,
+    "parcelID" : [ "139b67c9-490a-4dca-900f-ed1682938372" ],
     "assignedCourier" : null,
-    "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc", "139b67c9-490a-4dca-900f-ed1682938372" ],
-    "shipmentType" : "DOMESTIC"
-  },
-  "b8c11336-8f18-4e72-a19b-71eda8340f72" : {
-    "id" : "b8c11336-8f18-4e72-a19b-71eda8340f72",
-    "trackingNumber" : "DOM70326",
-    "sourceAddress" : {
-      "streetAddress" : "456 Elm Ave",
-      "city" : "Danville",
-      "state" : "FL",
-      "postalCode" : "33576",
-      "country" : "United States"
-    },
-    "destinationAddress" : {
-      "streetAddress" : "123 Main St",
-      "city" : "Tri-State Area",
-      "state" : "PA",
-      "postalCode" : "53166",
-      "country" : "United States"
-    },
-    "status" : "SHIPPED",
-    "createdDate" : 1749280441010,
-    "updatedDate" : 1749971641010,
-    "senderName" : "Sender 2",
-    "senderPhoneNumber" : "123-456-1001",
-    "recipientName" : "Recipient 2",
-    "recipientPhoneNumber" : "987-654-2001",
-    "logStatusList" : [ ],
-    "assignedCourier" : null,
-    "parcelID" : [ "d68dcba6-2ded-4032-b3fa-9412d3f3ef4b", "6838af86-3d77-4d7f-b54e-80e639235423" ],
     "shipmentType" : "DOMESTIC"
   },
   "3e28eeae-9bb4-4b77-b903-10bca5599007" : {
@@ -177,12 +162,13 @@
     "recipientName" : "Int Recipient 3",
     "recipientPhoneNumber" : "789-123-4002",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourierName" : null,
     "customsInformation" : {
       "taxCode" : "CTF-TAX-56887",
       "taxDocumentPath" : "docs/customs/doc_3.pdf"
     },
-    "parcelID" : [ "3f9b49b2-61f5-4b70-aad9-8dce27ce9c72", "4785ebfc-2dcf-446d-8476-6bcdd0da2edc", "df49e63c-28c0-4843-a8de-2b1cc7d83f9f" ],
+    "parcelID" : [ "3f9b49b2-61f5-4b70-aad9-8dce27ce9c72", "df49e63c-28c0-4843-a8de-2b1cc7d83f9f" ],
+    "assignedCourier" : null,
     "shipmentType" : "INTERNATIONAL"
   },
   "3c7b6e6b-d20f-4094-8bc0-d553c0d7c586" : {
@@ -210,8 +196,9 @@
     "recipientName" : "Recipient 3",
     "recipientPhoneNumber" : "987-654-2002",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourierName" : null,
     "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc" ],
+    "assignedCourier" : null,
     "shipmentType" : "DOMESTIC"
   },
   "7a536453-1028-46c8-a069-77eef17d4646" : {
@@ -239,8 +226,9 @@
     "recipientName" : "Recipient 4",
     "recipientPhoneNumber" : "987-654-2003",
     "logStatusList" : [ ],
-    "assignedCourier" : null,
+    "assignedCourierName" : null,
     "parcelID" : [ "4785ebfc-2dcf-446d-8476-6bcdd0da2edc", "df49e63c-28c0-4843-a8de-2b1cc7d83f9f" ],
+    "assignedCourier" : null,
     "shipmentType" : "DOMESTIC"
   }
 }
