@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -16,6 +18,7 @@ import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.Identifiable;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.user.Courier;
+import org.labpro.ctf.model.shipment.LogStatus;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
@@ -129,6 +132,7 @@ public abstract class Shipment implements Identifiable {
     }
 
     public void setStatus(ShipmentStatus status) {
+        logStatusList.add(new LogStatus(LocalDateTime.now(), this.status, getStatusMessage(this.status)));
         this.status = status;
     }
 
@@ -276,5 +280,22 @@ public abstract class Shipment implements Identifiable {
             throw new Exception(errorMessage);
         }
         return address;
+    }
+
+    private String getStatusMessage(ShipmentStatus status) {
+        switch (status) {
+            case WAITING_CONFIRMATION:
+                return "Waiting for courier confirmation.";
+            case PROCESSING:
+                return "Confirmed by courier but not yet picked up.";
+            case WAITING_COURIER:
+                return "About to be picked up by courier.";
+            case SHIPPED:
+                return "On the way to destination.";
+            case ARRIVED_AT_DESTINATION:
+                return "Arrived at destination.";
+            default:
+                return "Shipment failed.";
+        }
     }
 }
