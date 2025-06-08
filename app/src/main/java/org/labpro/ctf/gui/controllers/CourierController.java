@@ -9,6 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Collection;
 import java.util.Optional;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -28,6 +29,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import org.kordamp.ikonli.javafx.FontIcon;
+import org.labpro.ctf.model.impl.CourierSearcherImpl;
+import org.labpro.ctf.model.search.CourierSearchCriteria;
 import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.model.user.Gender;
 import org.labpro.ctf.state.AppState;
@@ -42,6 +45,7 @@ public class CourierController {
     @FXML private ModalPane modalPane;
     @FXML private CustomTextField searchField;
     @FXML private Button createBtn;
+    @FXML private ComboBox<String> genderFilter;
     @FXML private TableView<Courier> tableView;
 
     @FXML private TableColumn<Courier, Path> colPhoto;
@@ -74,9 +78,16 @@ public class CourierController {
 
         createBtn.setStyle("-fx-background-color: -color-success-subtle;");
 
+        genderFilter.getItems().addAll("All", "Male", "Female", "Other");
+
+        genderFilter.setOnAction(
+                e -> {
+                    applyFilter(searchField.getText(), genderFilter.getValue());
+                });
+
         searchField.setOnAction(
                 e -> {
-                    System.out.println("Entered message: " + searchField.getText());
+                    applyFilter(searchField.getText(), genderFilter.getValue());
                 });
 
         allCouriers.addAll(appState.getCourierService().getAllCouriersAsList());
@@ -254,15 +265,7 @@ public class CourierController {
                                                 // remove from master list
                                                 allCouriers.remove(c);
 
-                                                // recompute pagination & refresh
-                                                int oldIndex = pagination.getCurrentPageIndex();
-                                                setupPagination(); // updates pageCount and factory
-                                                // make sure we’re not past the last page:
-                                                int newPageIndex =
-                                                        Math.min(
-                                                                oldIndex,
-                                                                pagination.getPageCount() - 1);
-                                                pagination.setCurrentPageIndex(newPageIndex);
+                                                refreshTable();
                                             }
                                         });
                                 btnDelete.getStyleClass().addAll(Styles.BUTTON_ICON, Styles.FLAT);
@@ -312,5 +315,37 @@ public class CourierController {
             case OTHER ->
                     "-fx-background-color: -color-bg-subtle; -fx-text-fill: -color-fg-default; -fx-padding: 3 6; -fx-background-radius: 4;";
         };
+    }
+
+    private void refreshTable() {
+        // recompute pagination & refresh
+        int oldIndex = pagination.getCurrentPageIndex();
+        setupPagination(); // updates pageCount and factory
+        // make sure we’re not past the last page:
+        int newPageIndex = Math.min(oldIndex, pagination.getPageCount() - 1);
+        pagination.setCurrentPageIndex(newPageIndex);
+    }
+
+    private void applyFilter(String prompt, String gender) {
+
+        Collection<Courier> allCouriersTemp = appState.getCourierService().getAllCouriersAsList();
+
+        CourierSearcherImpl<Courier> searcher = new CourierSearcherImpl<>(allCouriersTemp);
+
+        CourierSearchCriteria.Builder searchBuilder = new CourierSearchCriteria.Builder();
+
+        if (!prompt.equals("")) {
+            searchBuilder.withTextQuery(prompt);
+        }
+
+        if (gender != null && (gender == "Male" || gender == "Female" || gender == "Other")) {
+            searchBuilder.withGenderFilter(gender);
+        }
+
+        CourierSearchCriteria criteria = searchBuilder.build();
+        Collection<? extends Courier> results = searcher.search(criteria);
+        allCouriers.setAll(results);
+
+        refreshTable();
     }
 }

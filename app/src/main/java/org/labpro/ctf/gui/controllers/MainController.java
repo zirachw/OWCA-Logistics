@@ -14,6 +14,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.javafx.FontIcon;
 import org.labpro.ctf.gui.components.ClockWidget;
+import org.labpro.ctf.gui.components.NotificationPopup;
+import org.labpro.ctf.gui.components.NotificationPopup.NotificationType;
 import org.labpro.ctf.plugins.AppPlugin;
 import org.labpro.ctf.state.AppState;
 
@@ -26,6 +28,8 @@ public class MainController {
     @FXML private Button btnSettings;
     @FXML private Button btnLogout;
     @FXML private StackPane contentArea;
+
+    private NotificationPopup notificationPopup;
 
     private boolean isExpanded = true;
     private static final double EXPANDED_WIDTH = 200;
@@ -43,6 +47,8 @@ public class MainController {
     private void initialize() {
         // Initialize AppState
         appState = AppState.getInstance();
+
+        notificationPopup = new NotificationPopup(contentArea);
 
         sidebar.setPrefWidth(EXPANDED_WIDTH);
         screenController = new ScreenController(contentArea);
@@ -287,5 +293,9 @@ public class MainController {
         if (clockWidget != null) {
             clockWidget.cleanup();
         }
+    }
+
+    public void showNotification(String message, NotificationType type) {
+        notificationPopup.show(message, type);
     }
 }

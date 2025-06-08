@@ -1,6 +1,6 @@
 package org.labpro.ctf.model.search.strategies;
 
-import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.stream.Collectors;
@@ -14,7 +14,7 @@ import org.labpro.ctf.model.user.Courier;
  */
 public class CourierTextSearchStrategy implements CourierSearchStrategy {
 
-    private static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd-MM-yyyy");
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     @Override
     public <T extends Courier> Collection<T> apply(

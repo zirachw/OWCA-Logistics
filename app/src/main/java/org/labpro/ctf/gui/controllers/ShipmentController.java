@@ -11,6 +11,7 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -23,7 +24,6 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseButton;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -444,89 +444,168 @@ public class ShipmentController {
                                 if (!row.isEmpty()
                                         && ev.getButton() == MouseButton.PRIMARY
                                         && ev.getClickCount() == 1) {
-                                    // inside your row-click handler
+
                                     Shipment s = row.getItem();
                                     ModalBox modalBox = new ModalBox("#modalPane");
 
+                                    // Title
                                     Label title =
                                             new Label(
                                                     "Tracking Pengiriman: "
                                                             + s.getTrackingNumber());
                                     title.getStyleClass().add("page-header");
 
+                                    // Info grid
                                     GridPane infoGrid = new GridPane();
                                     infoGrid.setHgap(8);
                                     infoGrid.setVgap(8);
-
-                                    // row 0
                                     infoGrid.add(new Label("Status"), 0, 0);
                                     infoGrid.add(new Label(s.getStatus().name()), 1, 0);
-                                    // row 1
                                     infoGrid.add(new Label("Kurir"), 0, 1);
                                     infoGrid.add(new Label(s.getAssignedCourierName()), 1, 1);
-                                    // row 2
                                     infoGrid.add(new Label("Pengirim"), 0, 2);
                                     infoGrid.add(new Label(s.getSourceAddress().toString()), 1, 2);
-                                    // row 3
                                     infoGrid.add(new Label("Penerima"), 0, 3);
                                     infoGrid.add(
                                             new Label(s.getDestinationAddress().toString()), 1, 3);
 
+                                    // --- PARCEL TABLE ---
                                     Label parcelLabel = new Label("List Parcel");
                                     TableView<Parcel> parcelTable = new TableView<>();
                                     parcelTable.setColumnResizePolicy(
                                             TableView.CONSTRAINED_RESIZE_POLICY);
+
                                     TableColumn<Parcel, String> colId =
                                             new TableColumn<>("ID Parcel");
+                                    colId.setCellValueFactory(
+                                            p -> {
+                                                Parcel px = p.getValue();
+                                                return new SimpleStringProperty(
+                                                        px != null ? px.getId() : "");
+                                            });
+
                                     TableColumn<Parcel, String> colDimensi =
                                             new TableColumn<>("Dimensi");
+                                    colDimensi.setCellValueFactory(
+                                            p -> {
+                                                Parcel px = p.getValue();
+                                                String dims = "";
+                                                if (px != null && px.getDimension() != null) {
+                                                    dims = px.getDimension().toString();
+                                                }
+                                                return new SimpleStringProperty(dims);
+                                            });
+
                                     TableColumn<Parcel, String> colBerat =
                                             new TableColumn<>("Berat");
+                                    colBerat.setCellValueFactory(
+                                            p -> {
+                                                Parcel px = p.getValue();
+                                                String w = px != null ? px.getWeight() + " g" : "";
+                                                return new SimpleStringProperty(w);
+                                            });
+
                                     TableColumn<Parcel, String> colJenis =
                                             new TableColumn<>("Jenis Barang");
+                                    colJenis.setCellValueFactory(
+                                            p -> {
+                                                Parcel px = p.getValue();
+                                                return new SimpleStringProperty(
+                                                        px != null && px.getType() != null
+                                                                ? px.getType()
+                                                                : "");
+                                            });
 
                                     parcelTable
                                             .getColumns()
                                             .addAll(colId, colDimensi, colBerat, colJenis);
+                                    ObservableList<Parcel> parcelData =
+                                            FXCollections.observableArrayList(
+                                                    s.getParcels().values());
+                                    parcelTable.setItems(parcelData);
 
                                     VBox parcelBox = new VBox(4, parcelLabel, parcelTable);
                                     parcelBox.setPrefWidth(400);
                                     VBox.setVgrow(parcelTable, Priority.ALWAYS);
 
+                                    // --- LOG STATUS TABLE ---
                                     Label logLabel = new Label("Log Status");
-                                    TableView<Shipment> logTable = new TableView<>();
+                                    TableView<LogStatus> logTable = new TableView<>();
                                     logTable.setColumnResizePolicy(
                                             TableView.CONSTRAINED_RESIZE_POLICY);
-                                    TableColumn<Shipment, LocalDateTime> logDate =
-                                            new TableColumn<>("Datetime");
-                                    TableColumn<Shipment, String> logStatus =
-                                            new TableColumn<>("Status");
-                                    TableColumn<Shipment, String> logPesan =
-                                            new TableColumn<>("Pesan");
 
-                                    logTable.getColumns().addAll(logDate, logStatus, logPesan);
+                                    TableColumn<LogStatus, LocalDateTime> logDate =
+                                            new TableColumn<>("Datetime");
+                                    logDate.setCellValueFactory(
+                                            p -> {
+                                                LogStatus lg = p.getValue();
+                                                return new SimpleObjectProperty<>(
+                                                        lg != null ? lg.getTimestamp() : null);
+                                            });
+
+                                    TableColumn<LogStatus, String> logStatusCol =
+                                            new TableColumn<>("Status");
+                                    logStatusCol.setCellValueFactory(
+                                            p -> {
+                                                LogStatus lg = p.getValue();
+                                                if (lg != null && lg.getStatus() != null) {
+                                                    String pretty =
+                                                            Arrays.stream(
+                                                                            lg.getStatus()
+                                                                                    .name()
+                                                                                    .split("_"))
+                                                                    .map(
+                                                                            w ->
+                                                                                    Character
+                                                                                                    .toUpperCase(
+                                                                                                            w
+                                                                                                                    .charAt(
+                                                                                                                            0))
+                                                                                            + w.substring(
+                                                                                                            1)
+                                                                                                    .toLowerCase())
+                                                                    .collect(
+                                                                            Collectors.joining(
+                                                                                    " "));
+                                                    return new SimpleStringProperty(pretty);
+                                                }
+                                                return new SimpleStringProperty("");
+                                            });
+
+                                    TableColumn<LogStatus, String> logPesan =
+                                            new TableColumn<>("Pesan");
+                                    logPesan.setCellValueFactory(
+                                            p -> {
+                                                LogStatus lg = p.getValue();
+                                                return new SimpleStringProperty(
+                                                        lg != null && lg.getMessage() != null
+                                                                ? lg.getMessage()
+                                                                : "");
+                                            });
+
+                                    logTable.getColumns().addAll(logDate, logStatusCol, logPesan);
+                                    ObservableList<LogStatus> logs =
+                                            FXCollections.observableArrayList(s.getLogStatusList());
+                                    logTable.setItems(logs);
 
                                     VBox logBox = new VBox(4, logLabel, logTable);
                                     logBox.setPrefWidth(400);
                                     VBox.setVgrow(logTable, Priority.ALWAYS);
 
+                                    // Layout both tables side by side
                                     HBox tablesHBox = new HBox(16, parcelBox, logBox);
                                     tablesHBox.setAlignment(Pos.TOP_LEFT);
                                     HBox.setHgrow(parcelBox, Priority.ALWAYS);
                                     HBox.setHgrow(logBox, Priority.ALWAYS);
 
-                                    VBox content = new VBox(16, title, infoGrid, tablesHBox);
+                                    // Wrap up
+                                    VBox content = new VBox(24, title, infoGrid, tablesHBox);
                                     content.setPadding(new Insets(16));
                                     content.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-
                                     VBox.setVgrow(tablesHBox, Priority.ALWAYS);
+                                    VBox.setMargin(tablesHBox, new Insets(24, 0, 0, 0));
 
                                     modalBox.addContent(content);
-                                    AnchorPane.setTopAnchor(content, 0d);
-                                    AnchorPane.setRightAnchor(content, 0d);
-                                    AnchorPane.setBottomAnchor(content, 0d);
-                                    AnchorPane.setLeftAnchor(content, 0d);
-
                                     modalPane.show(modalBox);
                                 }
                             });

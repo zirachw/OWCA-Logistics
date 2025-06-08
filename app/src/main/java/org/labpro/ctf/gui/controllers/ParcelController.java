@@ -4,6 +4,7 @@ import atlantafx.base.controls.CustomTextField;
 import atlantafx.base.controls.ModalPane;
 import atlantafx.base.theme.Styles;
 import java.time.format.DateTimeFormatter;
+import java.util.Collection;
 import java.util.Optional;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -20,19 +21,23 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import org.kordamp.ikonli.javafx.FontIcon;
+import org.labpro.ctf.gui.components.NotificationPopup.NotificationType;
 import org.labpro.ctf.model.Dimension;
+import org.labpro.ctf.model.impl.ParcelSearcherImpl;
 import org.labpro.ctf.model.parcel.Parcel;
+import org.labpro.ctf.model.search.ParcelSearchCriteria;
 import org.labpro.ctf.state.AppState;
 
 public class ParcelController {
 
     private static final int ROWS_PER_PAGE = 10;
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd-MM-yyyy");
-
     private AppState appState = AppState.getInstance();
 
+    @FXML private StackPane stackPane;
     @FXML private ModalPane modalPane;
     @FXML private CustomTextField searchField;
+    @FXML private ComboBox<String> statusFilter;
     @FXML private Button createBtn;
     @FXML private TableView<Parcel> tableView;
 
@@ -67,9 +72,16 @@ public class ParcelController {
 
         createBtn.setStyle("-fx-background-color: -color-success-subtle;");
 
+        statusFilter.getItems().addAll("All", "Registered", "Unregistered");
+
+        statusFilter.setOnAction(
+                e -> {
+                    applyFilter(searchField.getText(), statusFilter.getValue());
+                });
+
         searchField.setOnAction(
                 e -> {
-                    System.out.println("Entered message: " + searchField.getText());
+                    applyFilter(searchField.getText(), statusFilter.getValue());
                 });
 
         allParcels.addAll(appState.getParcelService().getAllParcelsAsList());
@@ -170,12 +182,13 @@ public class ParcelController {
                                 btnDelete.setOnAction(
                                         e -> {
                                             Parcel p = getTableView().getItems().get(getIndex());
+                                            String pId = p.getId();
                                             var alert = new Alert(AlertType.WARNING);
                                             alert.setTitle("Deleting Parcel");
                                             alert.setHeaderText("WARNING: Deleting Parcel");
                                             alert.setContentText(
                                                     "Are you sure want to delete this Parcel? (Changes cannot be reverted)\n\nParcel ID: "
-                                                            + p.getId());
+                                                            + pId);
 
                                             ButtonType yesBtn =
                                                     new ButtonType("Yes", ButtonData.YES);
@@ -193,8 +206,21 @@ public class ParcelController {
                                             if (result.isPresent()
                                                     && result.get().getButtonData()
                                                             == ButtonData.YES) {
-                                                // remove from master list
-                                                allParcels.remove(p);
+                                                try {
+
+                                                    appState.getParcelService()
+                                                            .deleteParcel(p.getId());
+                                                    // remove from master list
+                                                    allParcels.remove(p);
+                                                } catch (Exception err) {
+                                                    parentController.showNotification(
+                                                            "Error!\n\n" + err.getMessage(),
+                                                            NotificationType.ERROR);
+                                                }
+
+                                                parentController.showNotification(
+                                                        "Success!\n\nParcel " + pId + " deleted",
+                                                        NotificationType.SUCCESS);
 
                                                 refreshTable();
                                             }
@@ -250,5 +276,28 @@ public class ParcelController {
         // make sure we’re not past the last page:
         int newPageIndex = Math.min(oldIndex, pagination.getPageCount() - 1);
         pagination.setCurrentPageIndex(newPageIndex);
+    }
+
+    private void applyFilter(String prompt, String status) {
+
+        Collection<Parcel> allParcelsTemp = appState.getParcelService().getAllParcelsAsList();
+
+        ParcelSearcherImpl<Parcel> searcher = new ParcelSearcherImpl<>(allParcelsTemp);
+
+        ParcelSearchCriteria.Builder searchBuilder = new ParcelSearchCriteria.Builder();
+
+        if (!prompt.equals("")) {
+            searchBuilder.withTextQuery(prompt);
+        }
+
+        if (status != null && (status == "Registered" || status == "Unregistered")) {
+            searchBuilder.withStatusFilter(status);
+        }
+
+        ParcelSearchCriteria criteria = searchBuilder.build();
+        Collection<? extends Parcel> results = searcher.search(criteria);
+        allParcels.setAll(results);
+
+        refreshTable();
     }
 }
