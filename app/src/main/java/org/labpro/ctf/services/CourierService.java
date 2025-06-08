@@ -7,6 +7,7 @@ import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.shipment.ShipmentStatus;
 import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.model.user.User;
+import org.labpro.ctf.repository.ShipmentRepository;
 import org.labpro.ctf.repository.UserRepository;
 
 /**
@@ -18,11 +19,11 @@ import org.labpro.ctf.repository.UserRepository;
 public class CourierService {
 
     private final UserRepository userRepo;
-    private final ShipmentService shipmentService;
+    private final ShipmentRepository shipmentRepo;
 
-    public CourierService(UserRepository userRepo, ShipmentService shipmentService) {
+    public CourierService(UserRepository userRepo, ShipmentRepository shipmentRepo) {
         this.userRepo = userRepo;
-        this.shipmentService = shipmentService;
+        this.shipmentRepo = shipmentRepo;
     }
 
     /** Fetch all users of type Courier */
@@ -59,10 +60,12 @@ public class CourierService {
             throw new IllegalArgumentException("Courier and its ID must not be null");
         }
         userRepo.loadAllAsMap();
+
         if (userRepo.getAll().containsKey(courier.getId())) {
             throw new IllegalStateException("User with ID " + courier.getId() + " already exists");
         }
         userRepo.save(courier);
+
         userRepo.saveAllFromMap();
     }
 
@@ -72,23 +75,28 @@ public class CourierService {
         if (courier == null || courier.getId() == null) {
             throw new IllegalArgumentException("Courier and its ID must not be null");
         }
+
         userRepo.loadAllAsMap();
+        shipmentRepo.loadAllAsMap();
+
         if (!userRepo.getAll().containsKey(courier.getId())) {
             throw new IllegalStateException("Cannot update: no user with ID " + courier.getId());
         }
 
         String courierId = courier.getId();
 
-        Map<String, Shipment> all = shipmentService.getAllShipmentsAsMap();
+        Map<String, Shipment> all = shipmentRepo.getAll();
         for (Shipment s : all.values()) {
             if (courierId.equals(s.getAssignedCourier().getId())) {
                 s.setAssignedCourier(courier);
-                shipmentService.updateShipment(s);
+                shipmentRepo.update(s);
             }
         }
 
         userRepo.update(courier);
+
         userRepo.saveAllFromMap();
+        shipmentRepo.saveAllFromMap();
     }
 
     /**
@@ -100,20 +108,21 @@ public class CourierService {
             throw new IllegalArgumentException("Courier ID must not be null");
         }
 
-        // 1) Load users + shipments
         userRepo.loadAllAsMap();
-        // 2) Remove the courier/user record
+        shipmentRepo.loadAllAsMap();
         userRepo.deleteById(courierId);
-        userRepo.saveAllFromMap();
 
-        // 3) Find and update “in-flight” shipments
-        Map<String, Shipment> all = shipmentService.getAllShipmentsAsMap();
+        Map<String, Shipment> all = shipmentRepo.getAll();
         for (Shipment s : all.values()) {
             if (courierId.equals(s.getAssignedCourier().getId())
                     && s.getStatus() != ShipmentStatus.ARRIVED_AT_DESTINATION) {
-                shipmentService.failShipment(s.getId());
+                s.setStatus(ShipmentStatus.FAILED);
+                shipmentRepo.update(s);
             }
         }
+
+        userRepo.saveAllFromMap();
+        shipmentRepo.saveAllFromMap();
     }
 
     public List<Shipment> getShipmentsByCourier(String courierId) throws IllegalArgumentException {
@@ -121,7 +130,7 @@ public class CourierService {
             throw new IllegalArgumentException("Courier ID must not be null");
         }
 
-        return shipmentService.getAllShipmentsAsList().stream()
+        return shipmentRepo.getAll().values().stream()
                 .filter(
                         s ->
                                 s.getAssignedCourier() != null

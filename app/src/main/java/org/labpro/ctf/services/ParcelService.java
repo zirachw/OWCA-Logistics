@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.repository.ParcelRepository;
+import org.labpro.ctf.repository.ShipmentRepository;
 
 /**
  * Business logic around Parcels.
@@ -17,11 +18,11 @@ import org.labpro.ctf.repository.ParcelRepository;
 public class ParcelService {
 
     private final ParcelRepository parcelRepo;
-    private final ShipmentService shipmentService;
+    private final ShipmentRepository shipmentRepo;
 
-    public ParcelService(ParcelRepository parcelRepo, ShipmentService shipmentService) {
+    public ParcelService(ParcelRepository parcelRepo, ShipmentRepository shipmentRepository) {
         this.parcelRepo = parcelRepo;
-        this.shipmentService = shipmentService;
+        this.shipmentRepo = shipmentRepository;
     }
 
     /**
@@ -60,7 +61,7 @@ public class ParcelService {
         }
         parcelRepo.loadAllAsMap();
         if (parcelRepo.getAll().containsKey(parcel.getId())) {
-            throw new IllegalStateException("Parcel with ID=" + parcel.getId() + " already exists");
+            throw new IllegalStateException("Parcel with ID " + parcel.getId() + " already exists");
         }
         parcelRepo.save(parcel);
         parcelRepo.saveAllFromMap();
@@ -70,17 +71,19 @@ public class ParcelService {
      * Update an existing parcel’s details. Not allowed if that parcel is already part of any
      * shipment that has a courier assigned.
      */
-    public void updateParcel(Parcel updatedParcel) throws IllegalArgumentException, IllegalStateException {
+    public void updateParcel(Parcel updatedParcel)
+            throws IllegalArgumentException, IllegalStateException {
         if (updatedParcel == null || updatedParcel.getId() == null) {
             throw new IllegalArgumentException("Parcel and its ID must not be null");
         }
 
         parcelRepo.loadAllAsMap();
+        shipmentRepo.loadAllAsMap();
 
         String parcelId = updatedParcel.getId();
 
         // Lock if parcel is already assigned to a shipment with a courier
-        for (Shipment s : shipmentService.getAllShipmentsAsMap().values()) {
+        for (Shipment s : shipmentRepo.getAll().values()) {
             if (s.getParcels().containsKey(parcelId) && s.getId() != null) {
                 throw new IllegalStateException(
                         "Cannot update parcel "
@@ -103,15 +106,16 @@ public class ParcelService {
         }
 
         parcelRepo.loadAllAsMap();
+        shipmentRepo.loadAllAsMap();
 
         Optional<Shipment> containingShipment = findShipmentForParcel(parcelId);
         if (containingShipment.isPresent()) {
             Shipment shipment = containingShipment.get();
             shipment.removeParcel(parcelId);
-            shipmentService.updateShipment(shipment);
         }
 
         parcelRepo.deleteById(parcelId);
+        shipmentRepo.saveAllFromMap();
         parcelRepo.saveAllFromMap();
     }
 
@@ -121,12 +125,14 @@ public class ParcelService {
      * @param parcelId the parcel ID to search for
      * @return an Optional containing the Shipment, or empty if unassigned
      */
-    public Optional<Shipment> findShipmentForParcel(String parcelId) throws IllegalArgumentException {
+    public Optional<Shipment> findShipmentForParcel(String parcelId)
+            throws IllegalArgumentException {
         if (parcelId == null) {
             throw new IllegalArgumentException("Parcel ID must not be null");
         }
 
-        for (Shipment s : shipmentService.getAllShipmentsAsMap().values()) {
+        shipmentRepo.loadAllAsMap();
+        for (Shipment s : shipmentRepo.getAll().values()) {
             if (s.getParcels().containsKey(parcelId)) {
                 return Optional.of(s);
             }

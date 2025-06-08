@@ -131,7 +131,8 @@ public class ShipmentService {
      * Add an existing parcel into an existing shipment. This also marks the parcel as “registered”
      * (status=true).
      */
-    public void addParcelToShipment(String shipmentId, String parcelId) throws IllegalArgumentException {
+    public void addParcelToShipment(String shipmentId, String parcelId)
+            throws IllegalArgumentException {
         if (shipmentId == null || parcelId == null) {
             throw new IllegalArgumentException("IDs must not be null");
         }
@@ -145,6 +146,16 @@ public class ShipmentService {
         }
         if (p == null) {
             throw new IllegalArgumentException("Parcel not found: " + parcelId);
+        }
+
+        for (Shipment existingShipment : shipmentRepo.getAll().values()) {
+            if (existingShipment.getParcels().containsKey(parcelId)) {
+                throw new IllegalStateException(
+                        "Parcel "
+                                + parcelId
+                                + " is already assigned to shipment "
+                                + existingShipment.getId());
+            }
         }
 
         s.addParcel(p);
@@ -162,7 +173,8 @@ public class ShipmentService {
      *
      * @return true if removal succeeded, false otherwise
      */
-    public boolean removeParcelFromShipment(String shipmentId, String parcelId) throws IllegalArgumentException {
+    public boolean removeParcelFromShipment(String shipmentId, String parcelId)
+            throws IllegalArgumentException {
         if (shipmentId == null || parcelId == null) {
             throw new IllegalArgumentException("IDs must not be null");
         }

@@ -67,8 +67,8 @@ class ServiceTest {
         userService = new UserService(userRepo);
         authService = new AuthService(userService);
         shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
-        parcelService = new ParcelService(parcelRepo, shipmentService);
-        courierService = new CourierService(userRepo, shipmentService);
+        parcelService = new ParcelService(parcelRepo, shipmentRepo);
+        courierService = new CourierService(userRepo, shipmentRepo);
 
         userRepo.loadAllAsMap();
         parcelRepo.loadAllAsMap();
