@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
@@ -18,7 +17,6 @@ import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.Identifiable;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.user.Courier;
-import org.labpro.ctf.model.shipment.LogStatus;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
@@ -132,7 +130,8 @@ public abstract class Shipment implements Identifiable {
     }
 
     public void setStatus(ShipmentStatus status) {
-        logStatusList.add(new LogStatus(LocalDateTime.now(), this.status, getStatusMessage(this.status)));
+        // logStatusList.add(
+                // new LogStatus(LocalDateTime.now(), this.status, getStatusMessage(this.status)));
         this.status = status;
     }
 
