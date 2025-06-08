@@ -20,21 +20,21 @@ public class ShipmentBuilder implements Builder<Shipment> {
         this.shipmentService = shipmentService;
     }
 
-
     /**
      * Build a new Shipment with the given parameters.
      *
-     * @param shipmentType          the type of shipment (e.g., "DOMESTIC", "INTERNATIONAL")
-     * @param sourceAddress         the address from which the shipment originates
-     * @param destinationAddress    the address to which the shipment is going
-     * @param parcels               a map of parcel IDs to Parcel objects
-     * @param createdDate           the date when the shipment was created
-     * @param updatedDate           the date when the shipment was last updated
-     * @param senderName            the name of the sender
-     * @param senderPhoneNumber     the phone number of the sender
-     * @param recipientName         the name of the recipient
-     * @param recipientPhoneNumber  the phone number of the recipient
-     * @return a new Shipment instance with a unique ID and tracking number and default status WAITING_CONFIRMATION
+     * @param shipmentType the type of shipment (e.g., "DOMESTIC", "INTERNATIONAL")
+     * @param sourceAddress the address from which the shipment originates
+     * @param destinationAddress the address to which the shipment is going
+     * @param parcels a map of parcel IDs to Parcel objects
+     * @param createdDate the date when the shipment was created
+     * @param updatedDate the date when the shipment was last updated
+     * @param senderName the name of the sender
+     * @param senderPhoneNumber the phone number of the sender
+     * @param recipientName the name of the recipient
+     * @param recipientPhoneNumber the phone number of the recipient
+     * @return a new Shipment instance with a unique ID and tracking number and default status
+     *     WAITING_CONFIRMATION
      */
     public Shipment build(
             String shipmentType,
