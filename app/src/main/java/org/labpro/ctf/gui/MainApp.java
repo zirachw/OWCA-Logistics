@@ -8,6 +8,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import org.labpro.ctf.datastore.DataStorageFactory;
 import org.labpro.ctf.datastore.DataStoreAdapter;
@@ -47,6 +48,14 @@ public class MainApp extends Application {
         scene.getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
 
         primaryStage.setTitle("CTF - Login");
+
+        try {
+            Image icon = new Image(getClass().getResourceAsStream("/images/main_logo.png"));
+            primaryStage.getIcons().add(icon);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+
         primaryStage.setScene(scene);
         primaryStage.centerOnScreen();
         primaryStage.show();
