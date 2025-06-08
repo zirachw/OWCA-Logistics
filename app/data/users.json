@@ -17,7 +17,7 @@
     "gender" : "MALE",
     "profilePicturePath" : "profiles/doof.png",
     "birthDate" : [ 1975, 6, 10 ],
-    "enableNotification" : false,
+    "enableNotification" : true,
     "userType" : "COURIER"
   },
   "4" : {
