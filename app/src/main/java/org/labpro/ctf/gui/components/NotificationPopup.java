@@ -26,12 +26,21 @@ public class NotificationPopup {
     }
 
     public void show(String message, NotificationType type) {
+        notification
+                .getStyleClass()
+                .removeAll(Styles.DANGER, Styles.SUCCESS, Styles.WARNING, Styles.ACCENT);
+
+        // always keep elevation
+        if (!notification.getStyleClass().contains(Styles.ELEVATED_2)) {
+            notification.getStyleClass().add(Styles.ELEVATED_2);
+        }
+
         notification.setMessage(message);
-        notification.getStyleClass().add(Styles.ELEVATED_2);
         switch (type) {
             case ERROR:
                 notification.getStyleClass().add(Styles.DANGER);
                 notification.setGraphic(new FontIcon("mdi2a-alert-circle-outline"));
+                System.out.println("ERROR: " + message);
                 break;
             case SUCCESS:
                 notification.getStyleClass().add(Styles.SUCCESS);

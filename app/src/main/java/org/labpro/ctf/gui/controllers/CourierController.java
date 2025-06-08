@@ -240,8 +240,6 @@ public class CourierController {
 
                                             dialog.getDialogPane().setContent(content);
                                             dialog.showAndWait();
-
-                                            System.out.println("Edit clicked: " + c.getName());
                                         });
 
                                 btnEdit.getStyleClass().addAll(Styles.BUTTON_ICON, Styles.FLAT);
@@ -346,7 +344,11 @@ public class CourierController {
 
     private void refreshTable() {
         allCouriers.clear();
-        allCouriers.addAll(appState.getCourierService().getAllCouriersAsList());
+        try {
+            allCouriers.addAll(appState.getCourierService().getAllCouriersAsList());
+        } catch (Exception e) {
+            parentController.showNotification(e.getMessage(), NotificationType.ERROR);
+        }
         // recompute pagination & refresh
         int oldIndex = pagination.getCurrentPageIndex();
         setupPagination(); // updates pageCount and factory
@@ -357,24 +359,29 @@ public class CourierController {
 
     private void applyFilter(String prompt, String gender) {
 
-        Collection<Courier> allCouriersTemp = appState.getCourierService().getAllCouriersAsList();
+        try {
+            Collection<Courier> allCouriersTemp =
+                    appState.getCourierService().getAllCouriersAsList();
 
-        CourierSearcherImpl<Courier> searcher = new CourierSearcherImpl<>(allCouriersTemp);
+            CourierSearcherImpl<Courier> searcher = new CourierSearcherImpl<>(allCouriersTemp);
 
-        CourierSearchCriteria.Builder searchBuilder = new CourierSearchCriteria.Builder();
+            CourierSearchCriteria.Builder searchBuilder = new CourierSearchCriteria.Builder();
 
-        if (!prompt.equals("")) {
-            searchBuilder.withTextQuery(prompt);
+            if (!prompt.equals("")) {
+                searchBuilder.withTextQuery(prompt);
+            }
+
+            if (gender != null && (gender == "Male" || gender == "Female" || gender == "Other")) {
+                searchBuilder.withGenderFilter(gender);
+            }
+
+            CourierSearchCriteria criteria = searchBuilder.build();
+            Collection<? extends Courier> results = searcher.search(criteria);
+            allCouriers.setAll(results);
+
+            refreshTable();
+        } catch (Exception e) {
+            parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
-
-        if (gender != null && (gender == "Male" || gender == "Female" || gender == "Other")) {
-            searchBuilder.withGenderFilter(gender);
-        }
-
-        CourierSearchCriteria criteria = searchBuilder.build();
-        Collection<? extends Courier> results = searcher.search(criteria);
-        allCouriers.setAll(results);
-
-        refreshTable();
     }
 }

@@ -43,11 +43,12 @@
                         <FontIcon iconLiteral="mdi2p-package-variant-closed" iconSize="32" />
                     </graphic>
                     </Button>
-               <Button fx:id="btnCourierDashboard" onAction="#showCourierDashboard" styleClass="nav-btn" text="Dashboard">
-                  <graphic>
-                     <FontIcon iconLiteral="mdi2t-truck-fast-outline" iconSize="32" text="󰏗" />
-                  </graphic>
-               </Button>
+                    <Button fx:id="btnCourierDashboard" onAction="#showCourierDashboard" styleClass="nav-btn">
+                        <text>Dashboard</text>
+                    <graphic>
+                        <FontIcon iconLiteral="mdi2t-truck-fast-outline" iconSize="32" />
+                    </graphic>
+                    </Button>
                     <Region VBox.vgrow="ALWAYS" />
                     <Button fx:id="btnSettings" onAction="#showSettings" styleClass="nav-btn">
                         <text>Settings</text>

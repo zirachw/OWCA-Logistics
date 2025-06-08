@@ -182,8 +182,6 @@ public class ParcelController {
 
                                             dialog.getDialogPane().setContent(content);
                                             dialog.showAndWait();
-
-                                            System.out.println("Edit clicked: " + p.getId());
                                         });
 
                                 btnEdit.getStyleClass().addAll(Styles.BUTTON_ICON, Styles.FLAT);
@@ -276,7 +274,11 @@ public class ParcelController {
 
     private void refreshTable() {
         allParcels.clear();
-        allParcels.addAll(appState.getParcelService().getAllParcelsAsList());
+        try {
+            allParcels.addAll(appState.getParcelService().getAllParcelsAsList());
+        } catch (Exception e) {
+            parentController.showNotification(e.getMessage(), NotificationType.ERROR);
+        }
         // recompute pagination & refresh
         int oldIndex = pagination.getCurrentPageIndex();
         setupPagination(); // updates pageCount and factory
@@ -287,24 +289,28 @@ public class ParcelController {
 
     private void applyFilter(String prompt, String status) {
 
-        Collection<Parcel> allParcelsTemp = appState.getParcelService().getAllParcelsAsList();
+        try {
+            Collection<Parcel> allParcelsTemp = appState.getParcelService().getAllParcelsAsList();
 
-        ParcelSearcherImpl<Parcel> searcher = new ParcelSearcherImpl<>(allParcelsTemp);
+            ParcelSearcherImpl<Parcel> searcher = new ParcelSearcherImpl<>(allParcelsTemp);
 
-        ParcelSearchCriteria.Builder searchBuilder = new ParcelSearchCriteria.Builder();
+            ParcelSearchCriteria.Builder searchBuilder = new ParcelSearchCriteria.Builder();
 
-        if (!prompt.equals("")) {
-            searchBuilder.withTextQuery(prompt);
+            if (!prompt.equals("")) {
+                searchBuilder.withTextQuery(prompt);
+            }
+
+            if (status != null && (status == "Registered" || status == "Unregistered")) {
+                searchBuilder.withStatusFilter(status);
+            }
+
+            ParcelSearchCriteria criteria = searchBuilder.build();
+            Collection<? extends Parcel> results = searcher.search(criteria);
+            allParcels.setAll(results);
+
+            refreshTable();
+        } catch (Exception e) {
+            parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
-
-        if (status != null && (status == "Registered" || status == "Unregistered")) {
-            searchBuilder.withStatusFilter(status);
-        }
-
-        ParcelSearchCriteria criteria = searchBuilder.build();
-        Collection<? extends Parcel> results = searcher.search(criteria);
-        allParcels.setAll(results);
-
-        refreshTable();
     }
 }

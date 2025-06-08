@@ -26,36 +26,40 @@ public class LoginController {
         String user = usernameField.getText();
         String pass = passwordField.getText();
 
-        User authenticatedUser = appState.getAuthService().authenticate(user, pass);
+        try {
+            User authenticatedUser = appState.getAuthService().authenticate(user, pass);
+            if (authenticatedUser != null) {
+                appState.setCurrentUser(authenticatedUser);
 
-        if (authenticatedUser != null) {
-            appState.setCurrentUser(authenticatedUser);
+                if (authenticatedUser.getUserType().equals("ADMIN")) {
+                    appState.setAuthenticated(true);
+                }
 
-            if (authenticatedUser.getUserType().equals("ADMIN")) {
-                appState.setAuthenticated(true);
+                try {
+                    // sementara buat admin, nanti tambah logic buat ke menu kurir
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
+                    Parent mainRoot = loader.load();
+
+                    MainController mainCtrl = loader.getController();
+
+                    Scene mainScene = new Scene(mainRoot, 1280, 720);
+                    mainScene
+                            .getStylesheets()
+                            .add(getClass().getResource("/css/styles.css").toExternalForm());
+
+                    Stage primaryStage = (Stage) usernameField.getScene().getWindow();
+                    primaryStage.setTitle("MyApp - Dashboard");
+                    primaryStage.setScene(mainScene);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    errorLabel.setText("Failed to load main view.");
+                }
+            } else {
+                errorLabel.setText("Invalid username or password.");
             }
+        } catch (Exception e) {
 
-            try {
-                // sementara buat admin, nanti tambah logic buat ke menu kurir
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
-                Parent mainRoot = loader.load();
-
-                MainController mainCtrl = loader.getController();
-
-                Scene mainScene = new Scene(mainRoot, 1280, 720);
-                mainScene
-                        .getStylesheets()
-                        .add(getClass().getResource("/css/styles.css").toExternalForm());
-
-                Stage primaryStage = (Stage) usernameField.getScene().getWindow();
-                primaryStage.setTitle("MyApp - Dashboard");
-                primaryStage.setScene(mainScene);
-            } catch (IOException e) {
-                e.printStackTrace();
-                errorLabel.setText("Failed to load main view.");
-            }
-        } else {
-            errorLabel.setText("Invalid username or password.");
+            errorLabel.setText(e.getMessage());
         }
     }
 }

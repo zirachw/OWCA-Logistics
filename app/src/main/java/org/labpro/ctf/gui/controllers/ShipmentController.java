@@ -95,158 +95,168 @@ public class ShipmentController {
 
         createBtn.setOnAction(
                 e -> {
-                    // 1. Create the dialog
-                    Dialog<Shipment> dialog = new Dialog<>();
-                    dialog.setTitle("Create New Shipment");
-                    dialog.getDialogPane()
-                            .getButtonTypes()
-                            .addAll(
-                                    new ButtonType("Create", ButtonBar.ButtonData.OK_DONE),
-                                    new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE));
+                    try {
+                        // 1. Create the dialog
+                        Dialog<Shipment> dialog = new Dialog<>();
+                        dialog.setTitle("Create New Shipment");
+                        dialog.getDialogPane()
+                                .getButtonTypes()
+                                .addAll(
+                                        new ButtonType("Create", ButtonBar.ButtonData.OK_DONE),
+                                        new ButtonType(
+                                                "Cancel", ButtonBar.ButtonData.CANCEL_CLOSE));
 
-                    // 2. Build form controls
-                    GridPane form = new GridPane();
-                    form.setHgap(10);
-                    form.setVgap(12);
-                    form.setPadding(new Insets(20));
+                        // 2. Build form controls
+                        GridPane form = new GridPane();
+                        form.setHgap(10);
+                        form.setVgap(12);
+                        form.setPadding(new Insets(20));
 
-                    // Text fields
-                    TextField txtSenderName = new TextField();
-                    TextField txtSenderPhone = new TextField();
-                    TextField txtRecipientName = new TextField();
-                    TextField txtRecipientPhone = new TextField();
+                        // Text fields
+                        TextField txtSenderName = new TextField();
+                        TextField txtSenderPhone = new TextField();
+                        TextField txtRecipientName = new TextField();
+                        TextField txtRecipientPhone = new TextField();
 
-                    // Address fields (you could group them in sub-panes or custom controls)
-                    TextField txtSrcStreet = new TextField();
-                    TextField txtSrcCity = new TextField();
-                    TextField txtDstStreet = new TextField();
-                    TextField txtDstCity = new TextField();
+                        // Address fields (you could group them in sub-panes or custom controls)
+                        TextField txtSrcStreet = new TextField();
+                        TextField txtSrcCity = new TextField();
+                        TextField txtDstStreet = new TextField();
+                        TextField txtDstCity = new TextField();
 
-                    // Shipment type
-                    ComboBox<String> cbType = new ComboBox<>();
-                    cbType.getItems().addAll("Domestic", "International");
-                    cbType.getSelectionModel().selectFirst();
+                        // Shipment type
+                        ComboBox<String> cbType = new ComboBox<>();
+                        cbType.getItems().addAll("Domestic", "International");
+                        cbType.getSelectionModel().selectFirst();
 
-                    // Parcels multi-select
-                    ObservableList<Parcel> parcels =
-                            FXCollections.observableArrayList(
-                                    appState.getParcelService().getAllParcelsAsList());
-                    ListView<Parcel> lvParcels = new ListView<>(parcels);
-                    lvParcels.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-                    lvParcels.setCellFactory(
-                            tv ->
-                                    new ListCell<>() {
-                                        @Override
-                                        protected void updateItem(Parcel p, boolean empty) {
-                                            super.updateItem(p, empty);
-                                            setText(
-                                                    empty || p == null
-                                                            ? null
-                                                            : p.getId() + " – " + p.getType());
-                                        }
-                                    });
-                    lvParcels.setPrefHeight(120);
+                        // Parcels multi-select
+                        ObservableList<Parcel> parcels =
+                                FXCollections.observableArrayList(
+                                        appState.getParcelService().getAllParcelsAsList());
+                        ListView<Parcel> lvParcels = new ListView<>(parcels);
+                        lvParcels.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+                        lvParcels.setCellFactory(
+                                tv ->
+                                        new ListCell<>() {
+                                            @Override
+                                            protected void updateItem(Parcel p, boolean empty) {
+                                                super.updateItem(p, empty);
+                                                setText(
+                                                        empty || p == null
+                                                                ? null
+                                                                : p.getId() + " – " + p.getType());
+                                            }
+                                        });
+                        lvParcels.setPrefHeight(120);
 
-                    // Courier selection
-                    ObservableList<Courier> couriers =
-                            FXCollections.observableArrayList(
-                                    appState.getCourierService().getAllCouriersAsList());
-                    ComboBox<Courier> cbCourier = new ComboBox<>(couriers);
-                    cbCourier.setCellFactory(
-                            tv ->
-                                    new ListCell<>() {
-                                        @Override
-                                        protected void updateItem(Courier c, boolean empty) {
-                                            super.updateItem(c, empty);
-                                            setText(empty || c == null ? null : c.getName());
-                                        }
-                                    });
-                    cbCourier.setButtonCell(cbCourier.getCellFactory().call(null));
+                        // Courier selection
+                        ObservableList<Courier> couriers =
+                                FXCollections.observableArrayList(
+                                        appState.getCourierService().getAllCouriersAsList());
+                        ComboBox<Courier> cbCourier = new ComboBox<>(couriers);
+                        cbCourier.setCellFactory(
+                                tv ->
+                                        new ListCell<>() {
+                                            @Override
+                                            protected void updateItem(Courier c, boolean empty) {
+                                                super.updateItem(c, empty);
+                                                setText(empty || c == null ? null : c.getName());
+                                            }
+                                        });
+                        cbCourier.setButtonCell(cbCourier.getCellFactory().call(null));
 
-                    // Lay out labels and controls
-                    int row = 0;
-                    form.add(new Label("Sender Name"), 0, row);
-                    form.add(txtSenderName, 1, row++);
-                    form.add(new Label("Sender Phone"), 0, row);
-                    form.add(txtSenderPhone, 1, row++);
-                    form.add(new Label("Recipient Name"), 0, row);
-                    form.add(txtRecipientName, 1, row++);
-                    form.add(new Label("Recipient Phone"), 0, row);
-                    form.add(txtRecipientPhone, 1, row++);
-                    form.add(new Label("Source Street"), 0, row);
-                    form.add(txtSrcStreet, 1, row++);
-                    form.add(new Label("Source City"), 0, row);
-                    form.add(txtSrcCity, 1, row++);
-                    form.add(new Label("Destination Street"), 0, row);
-                    form.add(txtDstStreet, 1, row++);
-                    form.add(new Label("Destination City"), 0, row);
-                    form.add(txtDstCity, 1, row++);
-                    form.add(new Label("Shipment Type"), 0, row);
-                    form.add(cbType, 1, row++);
-                    form.add(new Label("Select Parcels"), 0, row);
-                    form.add(lvParcels, 1, row++);
-                    form.add(new Label("Assign Courier"), 0, row);
-                    form.add(cbCourier, 1, row++);
+                        // Lay out labels and controls
+                        int row = 0;
+                        form.add(new Label("Sender Name"), 0, row);
+                        form.add(txtSenderName, 1, row++);
+                        form.add(new Label("Sender Phone"), 0, row);
+                        form.add(txtSenderPhone, 1, row++);
+                        form.add(new Label("Recipient Name"), 0, row);
+                        form.add(txtRecipientName, 1, row++);
+                        form.add(new Label("Recipient Phone"), 0, row);
+                        form.add(txtRecipientPhone, 1, row++);
+                        form.add(new Label("Source Street"), 0, row);
+                        form.add(txtSrcStreet, 1, row++);
+                        form.add(new Label("Source City"), 0, row);
+                        form.add(txtSrcCity, 1, row++);
+                        form.add(new Label("Destination Street"), 0, row);
+                        form.add(txtDstStreet, 1, row++);
+                        form.add(new Label("Destination City"), 0, row);
+                        form.add(txtDstCity, 1, row++);
+                        form.add(new Label("Shipment Type"), 0, row);
+                        form.add(cbType, 1, row++);
+                        form.add(new Label("Select Parcels"), 0, row);
+                        form.add(lvParcels, 1, row++);
+                        form.add(new Label("Assign Courier"), 0, row);
+                        form.add(cbCourier, 1, row++);
 
-                    dialog.getDialogPane().setContent(form);
+                        dialog.getDialogPane().setContent(form);
 
-                    // 3. Convert result to a Shipment when 'Create' is clicked
-                    dialog.setResultConverter(
-                            btn -> {
-                                if (btn.getButtonData() == ButtonBar.ButtonData.OK_DONE) {
-                                    // Build source/dest Address
-                                    Address src =
-                                            new Address(
-                                                    txtSrcStreet.getText(),
-                                                    txtSrcCity.getText(),
-                                                    "",
-                                                    "",
-                                                    "");
-                                    Address dst =
-                                            new Address(
-                                                    txtDstStreet.getText(),
-                                                    txtDstCity.getText(),
-                                                    "",
-                                                    "",
-                                                    "");
+                        // 3. Convert result to a Shipment when 'Create' is clicked
+                        dialog.setResultConverter(
+                                btn -> {
+                                    if (btn.getButtonData() == ButtonBar.ButtonData.OK_DONE) {
+                                        // Build source/dest Address
+                                        Address src =
+                                                new Address(
+                                                        txtSrcStreet.getText(),
+                                                        txtSrcCity.getText(),
+                                                        "",
+                                                        "",
+                                                        "");
+                                        Address dst =
+                                                new Address(
+                                                        txtDstStreet.getText(),
+                                                        txtDstCity.getText(),
+                                                        "",
+                                                        "",
+                                                        "");
 
-                                    // Choose shipment class
-                                    Shipment newShipment =
-                                            cbType.getValue().equals("Domestic")
-                                                    ? new DomesticShipment()
-                                                    : new InternationalShipment();
+                                        // Choose shipment class
+                                        Shipment newShipment =
+                                                cbType.getValue().equals("Domestic")
+                                                        ? new DomesticShipment()
+                                                        : new InternationalShipment();
 
-                                    newShipment.setSenderName(txtSenderName.getText());
-                                    newShipment.setSenderPhoneNumber(txtSenderPhone.getText());
-                                    newShipment.setRecipientName(txtRecipientName.getText());
-                                    newShipment.setRecipientPhoneNumber(
-                                            txtRecipientPhone.getText());
-                                    newShipment.setSourceAddress(src);
-                                    newShipment.setDestinationAddress(dst);
-                                    newShipment.setCreatedDate(new Date());
-                                    newShipment.setUpdatedDate(new Date());
-                                    newShipment.setStatus(ShipmentStatus.WAITING_CONFIRMATION);
+                                        newShipment.setSenderName(txtSenderName.getText());
+                                        newShipment.setSenderPhoneNumber(txtSenderPhone.getText());
+                                        newShipment.setRecipientName(txtRecipientName.getText());
+                                        newShipment.setRecipientPhoneNumber(
+                                                txtRecipientPhone.getText());
+                                        newShipment.setSourceAddress(src);
+                                        newShipment.setDestinationAddress(dst);
+                                        newShipment.setCreatedDate(new Date());
+                                        newShipment.setUpdatedDate(new Date());
+                                        newShipment.setStatus(ShipmentStatus.WAITING_CONFIRMATION);
 
-                                    // Add selected parcels
-                                    lvParcels
-                                            .getSelectionModel()
-                                            .getSelectedItems()
-                                            .forEach(newShipment::addParcel);
+                                        // Add selected parcels
+                                        lvParcels
+                                                .getSelectionModel()
+                                                .getSelectedItems()
+                                                .forEach(newShipment::addParcel);
 
-                                    // Assign courier
-                                    newShipment.setAssignedCourier(cbCourier.getValue());
+                                        // Assign courier
+                                        newShipment.setAssignedCourier(cbCourier.getValue());
 
-                                    return newShipment;
-                                }
-                                return null;
-                            });
+                                        return newShipment;
+                                    }
+                                    return null;
+                                });
 
-                    // 4. Show and handle
-                    Optional<Shipment> result = dialog.showAndWait();
-                    result.ifPresent(
-                            shipment -> {
-                                appState.getShipmentService().createShipment(shipment);
-                            });
+                        // 4. Show and handle
+                        Optional<Shipment> result = dialog.showAndWait();
+                        result.ifPresent(
+                                shipment -> {
+                                    try {
+                                        appState.getShipmentService().createShipment(shipment);
+                                    } catch (Exception err) {
+                                        parentController.showNotification(
+                                                err.getMessage(), NotificationType.ERROR);
+                                    }
+                                });
+                    } catch (Exception err) {
+                        parentController.showNotification(err.getMessage(), NotificationType.ERROR);
+                    }
                 });
 
         // populate filters
@@ -395,9 +405,6 @@ public class ShipmentController {
 
                                             dialog.getDialogPane().setContent(content);
                                             dialog.showAndWait();
-
-                                            System.out.println(
-                                                    "Edit clicked: " + s.getTrackingNumber());
                                         });
 
                                 btnEdit.getStyleClass().addAll(Styles.BUTTON_ICON, Styles.FLAT);
@@ -641,7 +648,6 @@ public class ShipmentController {
     }
 
     private Node createPage(int pageIndex) {
-        System.out.println("PAGE CREATED");
         int from = pageIndex * ROWS_PER_PAGE;
         int to = Math.min(from + ROWS_PER_PAGE, allShipments.size());
         tableView.setItems(FXCollections.observableArrayList(allShipments.subList(from, to)));
@@ -682,7 +688,11 @@ public class ShipmentController {
 
     private void refreshTable() {
         allShipments.clear();
-        allShipments.addAll(appState.getShipmentService().getAllShipmentsAsList());
+        try {
+            allShipments.addAll(appState.getShipmentService().getAllShipmentsAsList());
+        } catch (Exception e) {
+            parentController.showNotification(e.getMessage(), NotificationType.ERROR);
+        }
         // recompute pagination & refresh
         int oldIndex = pagination.getCurrentPageIndex();
         setupPagination(); // updates pageCount and factory
@@ -693,29 +703,33 @@ public class ShipmentController {
 
     private void applyFilter(String prompt, String shipmentType, String shipmentStatus) {
 
-        ShipmentStatus curStatusFilter = getShipmentStatus(statusFilter.getValue());
-        Collection<Shipment> allShipmentsTemp =
-                appState.getShipmentService().getAllShipmentsAsList();
+        try {
+            ShipmentStatus curStatusFilter = getShipmentStatus(statusFilter.getValue());
+            Collection<Shipment> allShipmentsTemp =
+                    appState.getShipmentService().getAllShipmentsAsList();
 
-        ShipmentSearcherImpl<Shipment> searcher = new ShipmentSearcherImpl<>(allShipmentsTemp);
+            ShipmentSearcherImpl<Shipment> searcher = new ShipmentSearcherImpl<>(allShipmentsTemp);
 
-        SearchCriteria.Builder searchBuilder = new SearchCriteria.Builder();
+            SearchCriteria.Builder searchBuilder = new SearchCriteria.Builder();
 
-        if (!prompt.equals("")) {
-            searchBuilder.withTextQuery(prompt);
+            if (!prompt.equals("")) {
+                searchBuilder.withTextQuery(prompt);
+            }
+            if (curStatusFilter != null) {
+                searchBuilder.withStatusFilter(curStatusFilter);
+            }
+            if (shipmentType != null
+                    && (shipmentType == "Domestic" || shipmentType == "International")) {
+                searchBuilder.withShipmentTypeFilter(shipmentType);
+            }
+
+            SearchCriteria criteria = searchBuilder.build();
+            Collection<? extends Shipment> results = searcher.search(criteria);
+            allShipments.setAll(results);
+
+            refreshTable();
+        } catch (Exception e) {
+            parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
-        if (curStatusFilter != null) {
-            searchBuilder.withStatusFilter(curStatusFilter);
-        }
-        if (shipmentType != null
-                && (shipmentType == "Domestic" || shipmentType == "International")) {
-            searchBuilder.withShipmentTypeFilter(shipmentType);
-        }
-
-        SearchCriteria criteria = searchBuilder.build();
-        Collection<? extends Shipment> results = searcher.search(criteria);
-        allShipments.setAll(results);
-
-        refreshTable();
     }
 }

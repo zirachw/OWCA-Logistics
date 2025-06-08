@@ -248,7 +248,7 @@ public class SettingsController {
 
         // Remove from parent controller (sidebar and screen controller)
         if (parentController != null) {
-            parentController.unregisterPlugin(pluginName);
+            // parentController.unregisterPlugin(pluginName);
         }
     }
 }
