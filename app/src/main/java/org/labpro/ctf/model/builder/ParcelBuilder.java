@@ -26,6 +26,23 @@ public class ParcelBuilder implements Builder<Parcel> {
         return new Parcel(createId(), false, length, width, height, weight, type);
     }
 
+    /**
+     * Build a new Parcel with the given id and parameters.
+     *
+     * @param id the unique ID for the parcel
+     * @param length the length of the parcel
+     * @param width the width of the parcel
+     * @param height the height of the parcel
+     * @param weight the weight of the parcel
+     * @param type the type of the parcel (e.g., "box", "envelope")
+     * @return a new UNREGISTERED Parcel instance with a unique ID
+     */
+    public Parcel build(
+            String id, double length, double width, double height, double weight, String type)
+            throws Exception {
+        return new Parcel(id, false, length, width, height, weight, type);
+    }
+
     public String createId() throws Exception {
         List<Parcel> allParcels = parcelService.getAllParcelsAsList();
         int maxId = 0;

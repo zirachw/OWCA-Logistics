@@ -3,6 +3,7 @@ package org.labpro.ctf.services;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.util.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -44,7 +45,7 @@ class ShipmentServiceTest {
     }
 
     // Helper to create a shipment
-    private DomesticShipment makeShipment(String trackingNumber) {
+    private DomesticShipment makeShipment(String trackingNumber) throws Exception {
         Address src = new Address("Street1", "City", "State", "ZIP", "Country");
         Address dst = new Address("Street2", "City", "State", "ZIP", "Country");
         return new DomesticShipment(
@@ -57,9 +58,9 @@ class ShipmentServiceTest {
                 new Date(),
                 new Date(),
                 "Sender",
-                "000",
+                "000000000000",
                 "Recipient",
-                "111");
+                "111111111111");
     }
 
     // --- getAllShipmentsAsList and asMap ---
@@ -77,6 +78,7 @@ class ShipmentServiceTest {
         Courier c = new Courier(UUID.randomUUID().toString(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1990, 1, 15));
 
         Shipment s1 = makeShipment("T1");
         Shipment s2 = makeShipment("T2");
@@ -110,6 +112,7 @@ class ShipmentServiceTest {
         Courier c = new Courier(UUID.randomUUID().toString(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1989, 2, 20));
 
         Shipment s = makeShipment("ABC");
         s.setAssignedCourier(c);
@@ -123,7 +126,7 @@ class ShipmentServiceTest {
     // --- createShipment ---
 
     @Test
-    void testCreateShipmentValidation() {
+    void testCreateShipmentValidation() throws Exception {
         assertThrows(Exception.class, () -> shipmentService.createShipment(null));
         Shipment s = makeShipment("X");
         s.setId(null);
@@ -135,6 +138,7 @@ class ShipmentServiceTest {
         Courier c = new Courier(UUID.randomUUID().toString(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1988, 3, 25));
 
         Shipment s = makeShipment("DUP");
         s.setAssignedCourier(c);
@@ -146,7 +150,7 @@ class ShipmentServiceTest {
     // --- updateShipment ---
 
     @Test
-    void testUpdateShipmentValidation() {
+    void testUpdateShipmentValidation() throws Exception {
         assertThrows(Exception.class, () -> shipmentService.updateShipment(null));
         Shipment s = makeShipment("U1");
         s.setId(null);
@@ -154,7 +158,7 @@ class ShipmentServiceTest {
     }
 
     @Test
-    void testUpdateNonexistentShipmentThrows() {
+    void testUpdateNonexistentShipmentThrows() throws Exception {
         Shipment s = makeShipment("U2");
         assertThrows(Exception.class, () -> shipmentService.updateShipment(s));
     }
@@ -164,6 +168,7 @@ class ShipmentServiceTest {
         Courier c = new Courier(UUID.randomUUID().toString(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1987, 4, 30));
 
         Shipment s = makeShipment("UPD");
         s.setAssignedCourier(c);
@@ -191,6 +196,7 @@ class ShipmentServiceTest {
         Courier c = new Courier(UUID.randomUUID().toString(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1986, 5, 5));
 
         Shipment s = makeShipment("DEL");
         s.setAssignedCourier(c);
@@ -223,6 +229,7 @@ class ShipmentServiceTest {
         Courier c = new Courier(UUID.randomUUID().toString(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1985, 6, 10));
 
         Shipment s = makeShipment("A");
         s.setAssignedCourier(c);
@@ -241,6 +248,7 @@ class ShipmentServiceTest {
         Courier c = new Courier(UUID.randomUUID().toString(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1984, 7, 15));
 
         Shipment s = makeShipment("ADD");
         s.setAssignedCourier(c);
@@ -268,6 +276,7 @@ class ShipmentServiceTest {
         Courier c = new Courier(UUID.randomUUID().toString(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1983, 8, 20));
 
         Shipment s = makeShipment("R");
         s.setAssignedCourier(c);
@@ -283,6 +292,7 @@ class ShipmentServiceTest {
         Courier c = new Courier(UUID.randomUUID().toString(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1982, 9, 25));
 
         Parcel p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 50, "T");
         parcelService.createParcel(p);
@@ -323,6 +333,7 @@ class ShipmentServiceTest {
         Courier c = new Courier(UUID.randomUUID().toString(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1981, 10, 30));
 
         Shipment s = makeShipment("FIND");
         s.setAssignedCourier(c);
@@ -351,6 +362,7 @@ class ShipmentServiceTest {
         Courier c = new Courier(UUID.randomUUID().toString(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1980, 11, 5));
 
         Shipment s = makeShipment("WT");
         s.setAssignedCourier(c);

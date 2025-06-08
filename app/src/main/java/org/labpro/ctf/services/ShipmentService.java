@@ -285,4 +285,56 @@ public class ShipmentService {
         }
         return total;
     }
+
+    /** Retrive all unregistered parcels in the repository */
+    public List<Parcel> getUnregisteredParcels() throws Exception {
+        parcelRepo.loadAllAsMap();
+        List<Parcel> unregistered = new ArrayList<>();
+        for (Parcel p : parcelRepo.getAll().values()) {
+            if (p.getStatus() == false) {
+                unregistered.add(p);
+            }
+        }
+        return unregistered;
+    }
+
+    public List<ShipmentStatus> getAllowedNextStatus(
+            ShipmentStatus currentStatus, boolean authenticated) throws Exception {
+        List<ShipmentStatus> allowedStatuses = new ArrayList<>();
+
+        if (authenticated && currentStatus == ShipmentStatus.WAITING_CONFIRMATION) {
+            allowedStatuses.add(ShipmentStatus.FAILED);
+            return allowedStatuses;
+        }
+
+        switch (currentStatus) {
+            case WAITING_CONFIRMATION:
+                allowedStatuses.add(ShipmentStatus.PROCESSING);
+                allowedStatuses.add(ShipmentStatus.FAILED);
+                break;
+            case PROCESSING:
+                allowedStatuses.add(ShipmentStatus.WAITING_COURIER);
+                allowedStatuses.add(ShipmentStatus.FAILED);
+                break;
+            case WAITING_COURIER:
+                allowedStatuses.add(ShipmentStatus.SHIPPED);
+                allowedStatuses.add(ShipmentStatus.FAILED);
+                break;
+            case SHIPPED:
+                allowedStatuses.add(ShipmentStatus.ARRIVED_AT_DESTINATION);
+                allowedStatuses.add(ShipmentStatus.FAILED);
+                break;
+            case ARRIVED_AT_DESTINATION:
+                // No allowed transitions - terminal state
+                break;
+            case FAILED:
+                // No allowed transitions - terminal state
+                break;
+            default:
+                // Handle unexpected status values
+                throw new IllegalArgumentException("Unknown shipment status: " + currentStatus);
+        }
+
+        return allowedStatuses;
+    }
 }
