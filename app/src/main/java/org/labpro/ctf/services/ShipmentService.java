@@ -82,6 +82,10 @@ public class ShipmentService {
                     "Shipment with ID " + shipment.getId() + " already exists");
         }
 
+        if (shipment.getAssignedCourier() == null) {
+            throw new Exception(
+                    "[Shipment Error] - Courier must not be null\n\nPlease choose a courier!");
+        }
         shipment.getAssignedCourier().enableNotification();
         shipmentRepo.save(shipment);
         shipmentRepo.saveAllFromMap();

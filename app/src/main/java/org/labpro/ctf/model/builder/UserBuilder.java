@@ -75,7 +75,7 @@ public class UserBuilder implements Builder<User> {
             String userType,
             String name,
             String username,
-            String password,
+            String hashedPassword,
             Gender gender,
             LocalDate birthDate,
             Path profilePicturePath)
@@ -83,7 +83,7 @@ public class UserBuilder implements Builder<User> {
         if ("ADMIN".equals(userType)) {
             Admin admin = new Admin(id, name);
             admin.setUsername(username);
-            admin.setPassword(password);
+            admin.setPasswordHash(hashedPassword);
             admin.setGender(gender);
             admin.setBirthDate(birthDate);
             admin.setProfilePicturePath(profilePicturePath);
@@ -91,7 +91,7 @@ public class UserBuilder implements Builder<User> {
         } else if ("COURIER".equals(userType)) {
             Courier courier = new Courier(id, name);
             courier.setUsername(username);
-            courier.setPassword(password);
+            courier.setPasswordHash(hashedPassword);
             courier.setGender(gender);
             courier.setBirthDate(birthDate);
             courier.setProfilePicturePath(profilePicturePath);
