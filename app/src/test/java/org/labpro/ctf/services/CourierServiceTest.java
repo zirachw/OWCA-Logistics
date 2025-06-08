@@ -46,7 +46,7 @@ class CourierServiceTest {
 
         userService = new UserService(userRepo);
         shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
-        courierService = new CourierService(userRepo, shipmentService);
+        courierService = new CourierService(userRepo, shipmentRepo);
 
         userRepo.loadAllAsMap();
         parcelRepo.loadAllAsMap();
