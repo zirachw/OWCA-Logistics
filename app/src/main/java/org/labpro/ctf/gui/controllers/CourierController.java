@@ -349,6 +349,7 @@ public class CourierController {
         allCouriers.clear();
         try {
             allCouriers.addAll(appState.getCourierService().getAllForRefresh());
+            tableView.refresh();
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }

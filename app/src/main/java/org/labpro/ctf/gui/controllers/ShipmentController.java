@@ -959,6 +959,7 @@ public class ShipmentController {
         allShipments.clear();
         try {
             allShipments.addAll(appState.getShipmentService().getAllForRefresh());
+            tableView.refresh();
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }

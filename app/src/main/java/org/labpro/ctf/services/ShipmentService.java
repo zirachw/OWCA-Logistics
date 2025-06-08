@@ -286,18 +286,6 @@ public class ShipmentService {
         return total;
     }
 
-    /** Retrive all unregistered parcels in the repository */
-    public List<Parcel> getUnregisteredParcels() throws Exception {
-        parcelRepo.loadAllAsMap();
-        List<Parcel> unregistered = new ArrayList<>();
-        for (Parcel p : parcelRepo.getAll().values()) {
-            if (p.getStatus() == false) {
-                unregistered.add(p);
-            }
-        }
-        return unregistered;
-    }
-
     public List<ShipmentStatus> getAllowedNextStatus(
             ShipmentStatus currentStatus, boolean authenticated) throws Exception {
         List<ShipmentStatus> allowedStatuses = new ArrayList<>();

@@ -279,6 +279,7 @@ public class ParcelController {
         allParcels.clear();
         try {
             allParcels.addAll(appState.getParcelService().getAllForRefresh());
+            tableView.refresh();
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
