@@ -8,6 +8,7 @@ import java.util.Collection;
 import java.util.Optional;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -17,12 +18,16 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseButton;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.util.StringConverter;
 import org.kordamp.ikonli.javafx.FontIcon;
+import org.labpro.ctf.gui.components.NotificationPopup;
 import org.labpro.ctf.gui.components.NotificationPopup.NotificationType;
 import org.labpro.ctf.model.Dimension;
+import org.labpro.ctf.model.builder.ParcelBuilder;
 import org.labpro.ctf.model.impl.ParcelSearcherImpl;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.search.ParcelSearchCriteria;
@@ -81,6 +86,101 @@ public class ParcelController {
         createBtn.getStyleClass().addAll(Styles.BUTTON_OUTLINED, Styles.SUCCESS);
 
         createBtn.setStyle("-fx-background-color: -color-success-subtle;");
+
+        createBtn.setOnAction(
+                e -> {
+                    try {
+                        Dialog<Parcel> dialog = new Dialog<>();
+                        dialog.setTitle("Add New Parcel");
+                        dialog.getDialogPane().setMinWidth(500);
+                        dialog.getDialogPane().setMaxHeight(400);
+                        ButtonType createType =
+                                new ButtonType("Create", ButtonBar.ButtonData.OK_DONE);
+                        dialog.getDialogPane()
+                                .getButtonTypes()
+                                .addAll(
+                                        createType,
+                                        new ButtonType(
+                                                "Cancel", ButtonBar.ButtonData.CANCEL_CLOSE));
+
+                        // --- Form fields ---
+                        // Left column - Personal Information
+                        Spinner<Double> lengthSpinner = createPositiveDoubleSpinner(1.0, 1000);
+                        Spinner<Double> widthSpinner = createPositiveDoubleSpinner(1.0, 1000);
+                        Spinner<Double> heightSpinner = createPositiveDoubleSpinner(1.0, 1000);
+                        Spinner<Double> weightSpinner = createPositiveDoubleSpinner(1.0, 1000000);
+
+                        CustomTextField parcelType = new CustomTextField();
+                        parcelType.setPromptText("e.g., 'box', 'envelope'");
+                        parcelType.setLeft(new FontIcon("mdi2p-package-variant"));
+
+                        // --- Grid layout for form ---
+                        GridPane leftGrid = new GridPane();
+                        leftGrid.setHgap(10);
+                        leftGrid.setVgap(12);
+                        leftGrid.add(new Label("Length (cm)"), 0, 0);
+                        leftGrid.add(lengthSpinner, 1, 0);
+                        leftGrid.add(new Label("Width (cm)"), 0, 1);
+                        leftGrid.add(widthSpinner, 1, 1);
+                        leftGrid.add(new Label("Height (cm)"), 0, 2);
+                        leftGrid.add(heightSpinner, 1, 2);
+                        leftGrid.add(new Label("Weight (g)"), 0, 3);
+                        leftGrid.add(weightSpinner, 1, 3);
+                        leftGrid.add(new Label("Type"), 0, 4);
+                        leftGrid.add(parcelType, 1, 4);
+
+                        HBox formBox = new HBox(40, leftGrid);
+                        formBox.setPadding(new Insets(20));
+
+                        // --- Scrollable wrapper ---
+                        VBox content = new VBox(20, formBox);
+                        ScrollPane scrollPane = new ScrollPane(content);
+                        scrollPane.setFitToWidth(true);
+                        scrollPane.setMaxHeight(600);
+                        StackPane dialogStackPane = new StackPane();
+                        NotificationPopup dialogNotification =
+                                new NotificationPopup(dialogStackPane);
+                        dialogStackPane.getChildren().add(scrollPane);
+                        dialog.getDialogPane().setContent(dialogStackPane);
+
+                        Button createButton =
+                                (Button) dialog.getDialogPane().lookupButton(createType);
+                        createButton.addEventFilter(
+                                ActionEvent.ACTION,
+                                event -> {
+                                    try {
+
+                                        ParcelBuilder parcelBuilder =
+                                                new ParcelBuilder(appState.getParcelService());
+
+                                        Parcel p =
+                                                parcelBuilder.build(
+                                                        lengthSpinner.getValue(),
+                                                        widthSpinner.getValue(),
+                                                        heightSpinner.getValue(),
+                                                        weightSpinner.getValue(),
+                                                        parcelType.getText());
+
+                                        appState.getParcelService().createParcel(p);
+
+                                        refreshTable();
+                                        parentController.showNotification(
+                                                "Parcel created successfully",
+                                                NotificationType.SUCCESS);
+                                        dialog.close();
+
+                                    } catch (Exception ex) {
+                                        event.consume(); // keep dialog open
+                                        dialogNotification.show(
+                                                ex.getMessage(), NotificationType.ERROR);
+                                    }
+                                });
+
+                        dialog.show();
+                    } catch (Exception err) {
+                        parentController.showNotification(err.getMessage(), NotificationType.ERROR);
+                    }
+                });
 
         statusFilter.getItems().addAll("All", "Registered", "Unregistered");
 
@@ -166,25 +266,125 @@ public class ParcelController {
                                 btnEdit.setOnAction(
                                         e -> {
                                             Parcel p = getTableView().getItems().get(getIndex());
+                                            try {
+                                                Dialog<Parcel> dialog = new Dialog<>();
+                                                dialog.setTitle("Edit Parcel");
+                                                dialog.getDialogPane().setMinWidth(500);
+                                                dialog.getDialogPane().setMaxHeight(400);
+                                                ButtonType createType =
+                                                        new ButtonType(
+                                                                "Edit",
+                                                                ButtonBar.ButtonData.OK_DONE);
+                                                dialog.getDialogPane()
+                                                        .getButtonTypes()
+                                                        .addAll(
+                                                                createType,
+                                                                new ButtonType(
+                                                                        "Cancel",
+                                                                        ButtonBar.ButtonData
+                                                                                .CANCEL_CLOSE));
 
-                                            Dialog<Void> dialog = new Dialog<>();
-                                            dialog.setTitle("Edit Parcel");
+                                                // --- Form fields ---
+                                                // Left column - Personal Information
+                                                Dimension parcelDimension = p.getDimension();
+                                                Spinner<Double> lengthSpinner =
+                                                        createPositiveDoubleSpinner(
+                                                                parcelDimension.getLength(), 1000);
+                                                Spinner<Double> widthSpinner =
+                                                        createPositiveDoubleSpinner(
+                                                                parcelDimension.getWidth(), 1000);
+                                                Spinner<Double> heightSpinner =
+                                                        createPositiveDoubleSpinner(
+                                                                parcelDimension.getHeight(), 1000);
+                                                Spinner<Double> weightSpinner =
+                                                        createPositiveDoubleSpinner(
+                                                                p.getWeight(), 1000000);
 
-                                            ButtonType closeButtonType =
-                                                    new ButtonType(
-                                                            "Close",
-                                                            ButtonBar.ButtonData.CANCEL_CLOSE);
-                                            dialog.getDialogPane()
-                                                    .getButtonTypes()
-                                                    .add(closeButtonType);
+                                                CustomTextField parcelType = new CustomTextField();
+                                                parcelType.setPromptText("e.g., 'box', 'envelope'");
+                                                parcelType.setText(p.getType());
+                                                parcelType.setLeft(
+                                                        new FontIcon("mdi2p-package-variant"));
 
-                                            VBox content = new VBox(10);
-                                            content.setPadding(new Insets(10));
-                                            content.getChildren()
-                                                    .add(new Label("Editing Parcel: " + p.getId()));
+                                                // --- Grid layout for form ---
+                                                GridPane leftGrid = new GridPane();
+                                                leftGrid.setHgap(10);
+                                                leftGrid.setVgap(12);
+                                                leftGrid.add(new Label("Length (cm)"), 0, 0);
+                                                leftGrid.add(lengthSpinner, 1, 0);
+                                                leftGrid.add(new Label("Width (cm)"), 0, 1);
+                                                leftGrid.add(widthSpinner, 1, 1);
+                                                leftGrid.add(new Label("Height (cm)"), 0, 2);
+                                                leftGrid.add(heightSpinner, 1, 2);
+                                                leftGrid.add(new Label("Weight (g)"), 0, 3);
+                                                leftGrid.add(weightSpinner, 1, 3);
+                                                leftGrid.add(new Label("Type"), 0, 4);
+                                                leftGrid.add(parcelType, 1, 4);
 
-                                            dialog.getDialogPane().setContent(content);
-                                            dialog.showAndWait();
+                                                HBox formBox = new HBox(40, leftGrid);
+                                                formBox.setPadding(new Insets(20));
+
+                                                // --- Scrollable wrapper ---
+                                                VBox content = new VBox(20, formBox);
+                                                ScrollPane scrollPane = new ScrollPane(content);
+                                                scrollPane.setFitToWidth(true);
+                                                scrollPane.setMaxHeight(600);
+                                                StackPane dialogStackPane = new StackPane();
+                                                NotificationPopup dialogNotification =
+                                                        new NotificationPopup(dialogStackPane);
+                                                dialogStackPane.getChildren().add(scrollPane);
+                                                dialog.getDialogPane().setContent(dialogStackPane);
+
+                                                Button createButton =
+                                                        (Button)
+                                                                dialog.getDialogPane()
+                                                                        .lookupButton(createType);
+                                                createButton.addEventFilter(
+                                                        ActionEvent.ACTION,
+                                                        event -> {
+                                                            try {
+
+                                                                ParcelBuilder parcelBuilder =
+                                                                        new ParcelBuilder(
+                                                                                appState
+                                                                                        .getParcelService());
+
+                                                                Parcel parcel =
+                                                                        parcelBuilder.build(
+                                                                                p.getId(),
+                                                                                lengthSpinner
+                                                                                        .getValue(),
+                                                                                widthSpinner
+                                                                                        .getValue(),
+                                                                                heightSpinner
+                                                                                        .getValue(),
+                                                                                weightSpinner
+                                                                                        .getValue(),
+                                                                                parcelType
+                                                                                        .getText());
+
+                                                                appState.getParcelService()
+                                                                        .updateParcel(parcel);
+
+                                                                refreshTable();
+                                                                parentController.showNotification(
+                                                                        "Parcel updated successfully",
+                                                                        NotificationType.SUCCESS);
+                                                                dialog.close();
+
+                                                            } catch (Exception ex) {
+                                                                event.consume(); // keep dialog open
+                                                                dialogNotification.show(
+                                                                        ex.getMessage(),
+                                                                        NotificationType.ERROR);
+                                                            }
+                                                        });
+
+                                                dialog.show();
+                                            } catch (Exception err) {
+                                                parentController.showNotification(
+                                                        err.getMessage(), NotificationType.ERROR);
+                                            }
                                         });
 
                                 btnEdit.getStyleClass().addAll(Styles.BUTTON_ICON, Styles.FLAT);
@@ -321,5 +521,37 @@ public class ParcelController {
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
+    }
+
+    private Spinner<Double> createPositiveDoubleSpinner(double initialValue, double maxValue) {
+        SpinnerValueFactory.DoubleSpinnerValueFactory factory =
+                new SpinnerValueFactory.DoubleSpinnerValueFactory(1.0, maxValue, initialValue, 0.1);
+
+        Spinner<Double> spinner = new Spinner<>(factory);
+        spinner.setEditable(true);
+
+        StringConverter<Double> converter = factory.getConverter();
+
+        TextFormatter<Double> formatter =
+                new TextFormatter<>(
+                        converter,
+                        factory.getValue(),
+                        change -> {
+                            String text = change.getControlNewText();
+                            if (text.isEmpty()) {
+                                return change; // allow clearing so user can type
+                            }
+                            try {
+                                double val = Double.parseDouble(text);
+                                return val >= 0.0 ? change : null;
+                            } catch (NumberFormatException ex) {
+                                return null;
+                            }
+                        });
+
+        spinner.getEditor().setTextFormatter(formatter);
+        factory.valueProperty().bindBidirectional(formatter.valueProperty());
+
+        return spinner;
     }
 }

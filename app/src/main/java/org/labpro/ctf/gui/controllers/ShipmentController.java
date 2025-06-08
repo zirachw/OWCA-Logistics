@@ -1,6 +1,7 @@
 package org.labpro.ctf.gui.controllers;
 
 import atlantafx.base.controls.CustomTextField;
+import atlantafx.base.controls.MaskTextField;
 import atlantafx.base.controls.ModalPane;
 import atlantafx.base.layout.ModalBox;
 import atlantafx.base.theme.Styles;
@@ -37,6 +38,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
+import javafx.util.StringConverter;
 import org.kordamp.ikonli.javafx.FontIcon;
 import org.labpro.ctf.gui.components.NotificationPopup;
 import org.labpro.ctf.gui.components.NotificationPopup.NotificationType;
@@ -150,16 +152,16 @@ public class ShipmentController {
                         senderName.setPromptText("e.g. John Doe");
                         senderName.setLeft(new FontIcon("mdi2a-account"));
 
-                        CustomTextField senderPhone = new CustomTextField();
-                        senderPhone.setPromptText("+62 812-3456-7890");
+                        CustomTextField senderPhone = new MaskTextField("999999999999");
+                        senderPhone.setPromptText("081234567890");
                         senderPhone.setLeft(new FontIcon("mdi2p-phone"));
 
                         CustomTextField recipientName = new CustomTextField();
                         recipientName.setPromptText("e.g. Jane Smith");
                         recipientName.setLeft(new FontIcon("mdi2a-account"));
 
-                        CustomTextField recipientPhone = new CustomTextField();
-                        recipientPhone.setPromptText("+62 813-9876-5432");
+                        CustomTextField recipientPhone = new MaskTextField("999999999999");
+                        recipientPhone.setPromptText("081234567890");
                         recipientPhone.setLeft(new FontIcon("mdi2p-phone"));
 
                         ComboBox<String> typeCombo = new ComboBox<>();
@@ -202,7 +204,6 @@ public class ShipmentController {
                         CustomTextField srcCountry = new CustomTextField();
                         srcCountry.setPromptText("Country");
                         srcCountry.setLeft(new FontIcon("mdi2f-flag"));
-                        srcCountry.setText("Indonesia"); // Default value
                         srcPostalCountryBox.getChildren().addAll(srcPostalCode, srcCountry);
 
                         // Destination Address Group
@@ -668,22 +669,6 @@ public class ShipmentController {
                                                                         ButtonBar.ButtonData
                                                                                 .CANCEL_CLOSE));
 
-                                                // --- Data sources ---
-                                                ObservableList<Parcel> allParcels =
-                                                        FXCollections.observableArrayList(
-                                                                appState.getParcelService()
-                                                                        .getAllParcelsAsList());
-                                                FilteredList<Parcel> filteredParcels =
-                                                        new FilteredList<>(allParcels, p -> true);
-                                                Set<Parcel> selectedParcels = new HashSet<>();
-
-                                                ObservableList<Courier> allCouriers =
-                                                        FXCollections.observableArrayList(
-                                                                appState.getCourierService()
-                                                                        .getAllCouriersAsList());
-                                                FilteredList<Courier> filteredCouriers =
-                                                        new FilteredList<>(allCouriers, c -> true);
-
                                                 // --- Form fields ---
                                                 // Left column - Personal Information
                                                 CustomTextField senderName = new CustomTextField();
@@ -691,8 +676,9 @@ public class ShipmentController {
                                                 senderName.setText(s.getSenderName());
                                                 senderName.setLeft(new FontIcon("mdi2a-account"));
 
-                                                CustomTextField senderPhone = new CustomTextField();
-                                                senderPhone.setPromptText("+62 812-3456-7890");
+                                                CustomTextField senderPhone =
+                                                        new MaskTextField("999999999999");
+                                                senderPhone.setPromptText("081234567890");
                                                 senderPhone.setText(s.getSenderPhoneNumber());
                                                 senderPhone.setLeft(new FontIcon("mdi2p-phone"));
 
@@ -704,8 +690,8 @@ public class ShipmentController {
                                                         new FontIcon("mdi2a-account"));
 
                                                 CustomTextField recipientPhone =
-                                                        new CustomTextField();
-                                                recipientPhone.setPromptText("+62 813-9876-5432");
+                                                        new MaskTextField("999999999999");
+                                                recipientPhone.setPromptText("081234567890");
                                                 recipientPhone.setText(s.getRecipientPhoneNumber());
                                                 recipientPhone.setLeft(new FontIcon("mdi2p-phone"));
 
@@ -722,6 +708,90 @@ public class ShipmentController {
                                                                 (isDomestic
                                                                         ? "Domestic"
                                                                         : "International"));
+
+                                                ComboBox<ShipmentStatus> statusCombo =
+                                                        new ComboBox<>();
+                                                statusCombo.setConverter(
+                                                        new StringConverter<>() {
+                                                            @Override
+                                                            public String toString(
+                                                                    ShipmentStatus status) {
+                                                                if (status == null) return "";
+                                                                // split on underscore, capitalize
+                                                                // each word, join
+                                                                // with spaces
+                                                                return Arrays.stream(
+                                                                                status.name()
+                                                                                        .split("_"))
+                                                                        .map(
+                                                                                w -> {
+                                                                                    String lower =
+                                                                                            w
+                                                                                                    .toLowerCase();
+                                                                                    return Character
+                                                                                                    .toUpperCase(
+                                                                                                            lower
+                                                                                                                    .charAt(
+                                                                                                                            0))
+                                                                                            + lower
+                                                                                                    .substring(
+                                                                                                            1);
+                                                                                })
+                                                                        .collect(
+                                                                                Collectors.joining(
+                                                                                        " "));
+                                                            }
+
+                                                            @Override
+                                                            public ShipmentStatus fromString(
+                                                                    String string) {
+                                                                // not needed unless you're editing
+                                                                // free-form text
+                                                                return null;
+                                                            }
+                                                        });
+
+                                                // 2) also tell the drop-down list cells how to
+                                                // render
+                                                statusCombo.setCellFactory(
+                                                        lv ->
+                                                                new ListCell<>() {
+                                                                    @Override
+                                                                    protected void updateItem(
+                                                                            ShipmentStatus item,
+                                                                            boolean empty) {
+                                                                        super.updateItem(
+                                                                                item, empty);
+                                                                        setText(
+                                                                                empty
+                                                                                                || item
+                                                                                                        == null
+                                                                                        ? null
+                                                                                        : statusCombo
+                                                                                                .getConverter()
+                                                                                                .toString(
+                                                                                                        item));
+                                                                    }
+                                                                });
+
+                                                try {
+                                                    statusCombo.setItems(
+                                                            FXCollections.observableArrayList(
+                                                                    appState.getShipmentService()
+                                                                            .getAllowedNextStatus(
+                                                                                    s.getStatus(),
+                                                                                    true)));
+                                                    statusCombo
+                                                            .getSelectionModel()
+                                                            .select(s.getStatus());
+                                                } catch (Exception err) {
+                                                    parentController.showNotification(
+                                                            err.getMessage(),
+                                                            NotificationType.ERROR);
+                                                    return;
+                                                }
+
+                                                typeCombo.getSelectionModel().selectFirst();
 
                                                 // Tax fields for international shipments
                                                 CustomTextField taxCode = new CustomTextField();
@@ -907,11 +977,13 @@ public class ShipmentController {
                                                 leftGrid.add(recipientPhone, 1, 3);
                                                 leftGrid.add(new Label("Shipment Type"), 0, 4);
                                                 leftGrid.add(typeCombo, 1, 4);
-                                                leftGrid.add(taxCodeLabel, 0, 5);
-                                                leftGrid.add(taxCode, 1, 5);
-                                                leftGrid.add(taxDocLabel, 0, 6);
+                                                leftGrid.add(new Label("Status"), 0, 5);
+                                                leftGrid.add(statusCombo, 1, 5);
+                                                leftGrid.add(taxCodeLabel, 0, 6);
+                                                leftGrid.add(taxCode, 1, 6);
+                                                leftGrid.add(taxDocLabel, 0, 7);
                                                 HBox taxDocBox = new HBox(5, taxDocPath, browseBtn);
-                                                leftGrid.add(taxDocBox, 1, 6);
+                                                leftGrid.add(taxDocBox, 1, 7);
 
                                                 GridPane rightGrid = new GridPane();
                                                 rightGrid.setHgap(10);
@@ -938,139 +1010,8 @@ public class ShipmentController {
                                                 HBox formBox = new HBox(40, leftGrid, rightGrid);
                                                 formBox.setPadding(new Insets(20));
 
-                                                // --- Tabs for Parcels & Courier ---
-                                                TabPane tabPane = new TabPane();
-                                                tabPane.setTabClosingPolicy(
-                                                        TabPane.TabClosingPolicy.UNAVAILABLE);
-
-                                                // Parcels tab
-                                                CustomTextField parcelSearch =
-                                                        new CustomTextField();
-                                                parcelSearch.setPromptText("Search parcels...");
-                                                parcelSearch
-                                                        .textProperty()
-                                                        .addListener(
-                                                                (obs, old, nw) -> {
-                                                                    filteredParcels.setPredicate(
-                                                                            p ->
-                                                                                    nw == null
-                                                                                            || nw
-                                                                                                    .isEmpty()
-                                                                                            || p.getId()
-                                                                                                    .toLowerCase()
-                                                                                                    .contains(
-                                                                                                            nw
-                                                                                                                    .toLowerCase())
-                                                                                            || p.getType()
-                                                                                                    .toLowerCase()
-                                                                                                    .contains(
-                                                                                                            nw
-                                                                                                                    .toLowerCase()));
-                                                                });
-                                                ListView<Parcel> parcelList =
-                                                        new ListView<>(filteredParcels);
-                                                parcelList.setPrefHeight(180);
-                                                parcelList.setCellFactory(
-                                                        tv ->
-                                                                new ListCell<>() {
-                                                                    private final CheckBox chk =
-                                                                            new CheckBox();
-
-                                                                    {
-                                                                        chk.selectedProperty()
-                                                                                .addListener(
-                                                                                        (o,
-                                                                                                ov,
-                                                                                                nv) -> {
-                                                                                            if (getItem()
-                                                                                                    != null) {
-                                                                                                if (nv)
-                                                                                                    selectedParcels
-                                                                                                            .add(
-                                                                                                                    getItem());
-                                                                                                else
-                                                                                                    selectedParcels
-                                                                                                            .remove(
-                                                                                                                    getItem());
-                                                                                            }
-                                                                                        });
-                                                                    }
-
-                                                                    @Override
-                                                                    protected void updateItem(
-                                                                            Parcel p,
-                                                                            boolean empty) {
-                                                                        super.updateItem(p, empty);
-                                                                        if (empty || p == null) {
-                                                                            setGraphic(null);
-                                                                        } else {
-                                                                            chk.setText(
-                                                                                    p.getId()
-                                                                                            + " – "
-                                                                                            + p
-                                                                                                    .getType());
-                                                                            chk.setSelected(
-                                                                                    selectedParcels
-                                                                                            .contains(
-                                                                                                    p));
-                                                                            setGraphic(chk);
-                                                                        }
-                                                                    }
-                                                                });
-                                                VBox parcelBox =
-                                                        new VBox(8, parcelSearch, parcelList);
-                                                parcelBox.setPadding(new Insets(10));
-                                                tabPane.getTabs()
-                                                        .add(new Tab("Parcels", parcelBox));
-
-                                                // Courier tab
-                                                CustomTextField courierSearch =
-                                                        new CustomTextField();
-                                                courierSearch.setPromptText("Search couriers...");
-                                                courierSearch
-                                                        .textProperty()
-                                                        .addListener(
-                                                                (obs, old, nw) -> {
-                                                                    filteredCouriers.setPredicate(
-                                                                            c ->
-                                                                                    nw == null
-                                                                                            || nw
-                                                                                                    .isEmpty()
-                                                                                            || c.getName()
-                                                                                                    .toLowerCase()
-                                                                                                    .contains(
-                                                                                                            nw
-                                                                                                                    .toLowerCase()));
-                                                                });
-                                                ListView<Courier> courierList =
-                                                        new ListView<>(filteredCouriers);
-                                                courierList.setPrefHeight(180);
-                                                courierList
-                                                        .getSelectionModel()
-                                                        .setSelectionMode(SelectionMode.SINGLE);
-                                                courierList.setCellFactory(
-                                                        tv ->
-                                                                new ListCell<>() {
-                                                                    @Override
-                                                                    protected void updateItem(
-                                                                            Courier c,
-                                                                            boolean empty) {
-                                                                        super.updateItem(c, empty);
-                                                                        setText(
-                                                                                empty || c == null
-                                                                                        ? null
-                                                                                        : c
-                                                                                                .getName());
-                                                                    }
-                                                                });
-                                                VBox courierBox =
-                                                        new VBox(8, courierSearch, courierList);
-                                                courierBox.setPadding(new Insets(10));
-                                                tabPane.getTabs()
-                                                        .add(new Tab("Courier", courierBox));
-
                                                 // --- Scrollable wrapper ---
-                                                VBox content = new VBox(20, formBox, tabPane);
+                                                VBox content = new VBox(20, formBox);
                                                 ScrollPane scrollPane = new ScrollPane(content);
                                                 scrollPane.setFitToWidth(true);
                                                 scrollPane.setMaxHeight(600);
@@ -1110,15 +1051,6 @@ public class ShipmentController {
                                                                                         .getText(),
                                                                                 dstCountry
                                                                                         .getText());
-
-                                                                // Convert selected parcels to Map
-                                                                Map<String, Parcel> parcelsMap =
-                                                                        new HashMap<>();
-                                                                selectedParcels.forEach(
-                                                                        p ->
-                                                                                parcelsMap.put(
-                                                                                        p.getId(),
-                                                                                        p));
 
                                                                 // Get current date
                                                                 Date now = new Date();
@@ -1161,13 +1093,18 @@ public class ShipmentController {
                                                                 // Build the shipment
                                                                 Shipment sh =
                                                                         shipmentBuilder.build(
+                                                                                s.getId(),
+                                                                                s
+                                                                                        .getTrackingNumber(),
+                                                                                statusCombo
+                                                                                        .getValue(),
                                                                                 typeCombo
                                                                                         .getValue()
                                                                                         .toUpperCase(),
                                                                                 srcAddress,
                                                                                 destinationAddress,
-                                                                                parcelsMap,
-                                                                                now,
+                                                                                s.getParcels(),
+                                                                                s.getCreatedDate(),
                                                                                 now,
                                                                                 senderName
                                                                                         .getText(),
@@ -1178,18 +1115,15 @@ public class ShipmentController {
                                                                                 recipientPhone
                                                                                         .getText());
 
-                                                                Courier selectedCourier =
-                                                                        courierList
-                                                                                .getSelectionModel()
-                                                                                .getSelectedItem();
-                                                                if (selectedCourier != null) {
-                                                                    s.setAssignedCourier(
-                                                                            selectedCourier);
-                                                                }
-
                                                                 // Save the shipment
                                                                 appState.getShipmentService()
                                                                         .updateShipment(sh);
+                                                                if (sh.getStatus()
+                                                                        == ShipmentStatus.FAILED) {
+                                                                    appState.getShipmentService()
+                                                                            .failShipment(
+                                                                                    s.getId());
+                                                                }
                                                                 refreshTable();
                                                                 parentController.showNotification(
                                                                         "Shipment updated successfully",
@@ -1337,7 +1271,7 @@ public class ShipmentController {
                                     infoGrid.add(new Label(s.getSourceAddress().toString()), 3, 2);
                                     infoGrid.add(new Label("Destination Name"), 2, 3);
                                     infoGrid.add(new Label(s.getSenderName()), 3, 3);
-                                    infoGrid.add(new Label("Destionation Phone"), 2, 4);
+                                    infoGrid.add(new Label("Destination Phone"), 2, 4);
                                     infoGrid.add(new Label(s.getSenderPhoneNumber()), 3, 4);
                                     infoGrid.add(new Label("Destination Address"), 2, 5);
                                     infoGrid.add(

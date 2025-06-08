@@ -190,10 +190,7 @@ public class CourierDashboard {
         colAction.setCellFactory(
                 tc ->
                         new TableCell<Shipment, Void>() {
-                            private final ComboBox<ShipmentStatus> statusCombo =
-                                    new ComboBox<>(
-                                            FXCollections.observableArrayList(
-                                                    ShipmentStatus.values()));
+                            private final ComboBox<ShipmentStatus> statusCombo = new ComboBox<>();
                             private final Button confirmBtn = new Button("Confirm");
                             private final HBox container = new HBox(8, statusCombo, confirmBtn);
 
@@ -280,11 +277,31 @@ public class CourierDashboard {
                                                             btnType -> {
                                                                 if (btnType.getButtonData()
                                                                         == ButtonData.OK_DONE) {
-                                                                    // TODO: persist via
-                                                                    // service
+                                                                    s.setStatus(newStatus);
+                                                                    try {
+                                                                        appState.getShipmentService()
+                                                                                .updateShipment(s);
+                                                                        if (newStatus
+                                                                                == ShipmentStatus
+                                                                                        .FAILED) {
+                                                                            appState.getShipmentService()
+                                                                                    .failShipment(
+                                                                                            s
+                                                                                                    .getId());
+                                                                        }
+                                                                    } catch (Exception err) {
+                                                                        parentController
+                                                                                .showNotification(
+                                                                                        err
+                                                                                                .getMessage(),
+                                                                                        NotificationType
+                                                                                                .ERROR);
+                                                                        return;
+                                                                    }
+                                                                    refreshTable();
                                                                     parentController
                                                                             .showNotification(
-                                                                                    "Will change status to "
+                                                                                    "Success change status to "
                                                                                             + statusCombo
                                                                                                     .getConverter()
                                                                                                     .toString(
@@ -305,7 +322,17 @@ public class CourierDashboard {
                                     Shipment s = getTableView().getItems().get(getIndex());
                                     // pre-select current status
                                     statusCombo.getSelectionModel().select(s.getStatus());
-                                    setGraphic(container);
+                                    try {
+                                        statusCombo.setItems(
+                                                FXCollections.observableArrayList(
+                                                        appState.getShipmentService()
+                                                                .getAllowedNextStatus(
+                                                                        s.getStatus(), false)));
+                                        setGraphic(container);
+                                    } catch (Exception e) {
+                                        parentController.showNotification(
+                                                e.getMessage(), NotificationType.ERROR);
+                                    }
                                 }
                             }
                         });
