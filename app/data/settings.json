@@ -1,0 +1,8 @@
+{
+  "settings" : {
+    "id" : "settings",
+    "currentTheme" : "Primer Light",
+    "loadedPluginPaths" : [ ],
+    "storageFormat" : "JSON"
+  }
+}

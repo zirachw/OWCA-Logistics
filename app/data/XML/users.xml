@@ -1,0 +1,32 @@
+<XmlMapWrapper>
+  <singleItem/>
+  <collection>true</collection>
+  <map>
+    <d3f971c6-abeb-4d5a-8727-e438eb4db6fc>
+      <id>d3f971c6-abeb-4d5a-8727-e438eb4db6fc</id>
+      <name>Perry Platypus</name>
+      <username>perry</username>
+      <passwordHash>c6a4b2560aa1e542b9c2f3859f2c3ee9</passwordHash>
+      <gender>MALE</gender>
+      <profilePicturePath>profiles/perry.png</profilePicturePath>
+      <birthDate>2000</birthDate>
+      <birthDate>3</birthDate>
+      <birthDate>15</birthDate>
+      <userType>ADMIN</userType>
+    </d3f971c6-abeb-4d5a-8727-e438eb4db6fc>
+  </map>
+  <items>
+    <item>
+      <id>d3f971c6-abeb-4d5a-8727-e438eb4db6fc</id>
+      <name>Perry Platypus</name>
+      <username>perry</username>
+      <passwordHash>c6a4b2560aa1e542b9c2f3859f2c3ee9</passwordHash>
+      <gender>MALE</gender>
+      <profilePicturePath>profiles/perry.png</profilePicturePath>
+      <birthDate>2000</birthDate>
+      <birthDate>3</birthDate>
+      <birthDate>15</birthDate>
+      <userType>ADMIN</userType>
+    </item>
+  </items>
+</XmlMapWrapper>

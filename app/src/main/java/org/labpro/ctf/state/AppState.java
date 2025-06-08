@@ -34,8 +34,9 @@ public class AppState {
 
     // Application state
     private User currentUser;
-    private String currentTheme = "light";
     private boolean authenticated = false;
+    private Settings userSettings;
+    private String currentTheme;
 
     // Plugin persistence - simple in-memory storage
     private static List<AppPlugin> persistedPlugins = new ArrayList<>();
@@ -45,7 +46,15 @@ public class AppState {
     private List<AppPlugin> loadedPlugins = new ArrayList<>();
 
     private AppState() {
-        // Private constructor
+        try {
+            userSettings = Settings.load();
+            this.currentTheme = userSettings.getCurrentTheme();
+            System.out.println("Loaded settings - Theme: " + this.currentTheme);
+        } catch (Exception e) {
+            System.err.println("Failed to load settings: " + e.getMessage());
+            userSettings = new Settings();
+            this.currentTheme = userSettings.getCurrentTheme();
+        }
     }
 
     public static synchronized AppState getInstance() {
@@ -120,14 +129,6 @@ public class AppState {
 
     public void setAuthenticated(boolean authenticated) {
         this.authenticated = authenticated;
-    }
-
-    public String getCurrentTheme() {
-        return this.currentTheme;
-    }
-
-    public void setCurrentTheme(String theme) {
-        this.currentTheme = theme;
     }
 
     // ===== PLUGIN MANAGEMENT =====
@@ -259,5 +260,21 @@ public class AppState {
         persistedPluginJarPaths.clear();
         // Clear singleton
         instance = null;
+    }
+
+    public Settings getUserSettings() {
+        return userSettings;
+    }
+
+    public void setCurrentTheme(String theme) {
+        this.currentTheme = theme;
+        if (userSettings != null) {
+            userSettings.setCurrentTheme(theme);
+            try {
+                userSettings.save();
+            } catch (Exception e) {
+                System.err.println("Failed to save theme setting: " + e.getMessage());
+            }
+        }
     }
 }

@@ -3,6 +3,7 @@ package org.labpro.ctf.services;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.util.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.labpro.ctf.datastore.DataStorageFactory;
 import org.labpro.ctf.datastore.DataStoreAdapter;
 import org.labpro.ctf.datastore.StorageFormat;
+import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.DomesticShipment;
 import org.labpro.ctf.model.shipment.Shipment;
@@ -28,10 +30,10 @@ class ParcelServiceTest {
         String parcelFile = tempDir.resolve("parcels_test.json").toString();
         String shipmentFile = tempDir.resolve("shipments_test.json").toString();
 
-        DataStoreAdapter<Parcel> parcelAdapter =
-                DataStorageFactory.createAdapter(parcelFile, Parcel.class, StorageFormat.JSON);
         DataStoreAdapter<Shipment> shipmentAdapter =
                 DataStorageFactory.createAdapter(shipmentFile, Shipment.class, StorageFormat.JSON);
+        DataStoreAdapter<Parcel> parcelAdapter =
+                DataStorageFactory.createAdapter(parcelFile, Parcel.class, StorageFormat.JSON);
 
         ParcelRepository parcelRepo = new ParcelRepository(parcelAdapter);
         ShipmentRepository shipmentRepo = new ShipmentRepository(shipmentAdapter, parcelRepo);
@@ -41,20 +43,20 @@ class ParcelServiceTest {
         parcelService = new ParcelService(parcelRepo, shipmentRepo);
     }
 
-    private DomesticShipment makeShipment() {
+    private DomesticShipment makeShipment() throws Exception {
         return new DomesticShipment(
                 UUID.randomUUID().toString(),
                 "TN" + UUID.randomUUID().toString().substring(0, 5),
-                null,
-                null,
+                new Address("123 Main St", "City", "State", "12345", "Country"),
+                new Address("456 Elm St", "City", "State", "67890", "Country"),
                 new HashMap<>(),
                 ShipmentStatus.PROCESSING,
                 new Date(),
                 new Date(),
                 "Sndr",
-                "000",
+                "000000000000",
                 "Rcpt",
-                "111");
+                "111111111111");
     }
 
     @Test
@@ -126,6 +128,7 @@ class ParcelServiceTest {
         Courier c1 = new Courier(UUID.randomUUID().toString(), "C1");
         c1.setUsername("u1");
         c1.setPassword("p");
+        c1.setBirthDate(LocalDate.of(1988, 1, 15));
 
         DomesticShipment s = makeShipment();
         s.setAssignedCourier(c1);
@@ -145,6 +148,7 @@ class ParcelServiceTest {
         Courier c1 = new Courier(UUID.randomUUID().toString(), "C1");
         c1.setUsername("u1");
         c1.setPassword("p");
+        c1.setBirthDate(LocalDate.of(1989, 2, 20));
 
         DomesticShipment s = makeShipment();
         s.setAssignedCourier(c1);

@@ -68,18 +68,22 @@ public abstract class Shipment implements Identifiable {
             String senderName,
             String senderPhoneNumber,
             String recipientName,
-            String recipientPhoneNumber) {
+            String recipientPhoneNumber)
+            throws Exception {
         this.id = id;
         this.trackingNumber = trackingNumber;
-        this.sourceAddress = sourceAddress;
-        this.destinationAddress = destinationAddress;
+        this.sourceAddress =
+                validateText(sourceAddress, "Source address must not be null or empty");
+        this.destinationAddress =
+                validateText(destinationAddress, "Destination address must not be null or empty");
         this.status = status;
         this.createdDate = createdDate;
         this.updatedDate = updatedDate;
-        this.senderName = senderName;
-        this.senderPhoneNumber = senderPhoneNumber;
-        this.recipientName = recipientName;
-        this.recipientPhoneNumber = recipientPhoneNumber;
+        this.senderName = validateText(senderName, "Sender name must not be null or empty");
+        this.senderPhoneNumber = validatePhoneNumber(senderPhoneNumber);
+        this.recipientName = validateText(recipientName, "Sender name must not be null or empty");
+        ;
+        this.recipientPhoneNumber = validatePhoneNumber(recipientPhoneNumber);
         this.parcels = parcels != null ? parcels : new HashMap<>();
         this.logStatusList = logStatusList != null ? logStatusList : new ArrayList<>();
     }
@@ -222,5 +226,31 @@ public abstract class Shipment implements Identifiable {
 
     public String getAssignedCourierName() {
         return assignedCourierName;
+    }
+
+    private String validatePhoneNumber(String phoneNumber) throws Exception {
+        if (phoneNumber == null || phoneNumber.isEmpty()) {
+            throw new Exception("Phone number must not be null or empty");
+        }
+
+        // Simple validation: check if the phone number contains only digits and has a length of 12
+        if (!phoneNumber.matches("\\d{12}")) {
+            throw new Exception("Phone number must be a 12-digit number");
+        }
+        return phoneNumber;
+    }
+
+    private String validateText(String text, String errorMessage) throws Exception {
+        if (text == null || text.trim().isEmpty()) {
+            throw new Exception(errorMessage);
+        }
+        return text;
+    }
+
+    private Address validateText(Address address, String errorMessage) throws Exception {
+        if (address == null || address.getFullAddress().trim().isEmpty()) {
+            throw new Exception(errorMessage);
+        }
+        return address;
     }
 }

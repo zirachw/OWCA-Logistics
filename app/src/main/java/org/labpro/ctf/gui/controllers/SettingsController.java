@@ -8,6 +8,8 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
 import javafx.application.Application;
@@ -25,6 +27,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Window;
 import org.labpro.ctf.plugins.AppPlugin;
 import org.labpro.ctf.state.AppState;
+import org.labpro.ctf.state.Settings;
 
 public class SettingsController {
     @FXML private Button btnLoadPlugin;
@@ -36,6 +39,7 @@ public class SettingsController {
     private MainController parentController;
     private AppState appState;
     private ObservableList<String> loadedPluginsData;
+    private Settings settings;
 
     public void setParentController(MainController parentController) {
         this.parentController = parentController;
@@ -46,6 +50,13 @@ public class SettingsController {
         // Initialize AppState
         appState = AppState.getInstance();
 
+        try {
+            settings = Settings.load();
+        } catch (Exception e) {
+            System.err.println("Failed to load settings: " + e.getMessage());
+            settings = new Settings(); // Use defaults
+        }
+
         // Initialize loaded plugins list
         loadedPluginsData = FXCollections.observableArrayList();
         loadedPluginsList.setItems(loadedPluginsData);
@@ -55,11 +66,8 @@ public class SettingsController {
         themeComboBox.setItems(
                 FXCollections.observableArrayList(
                         "Primer Light", "Primer Dark", "Nord Light", "Nord Dark"));
-        // default to what's currently set (TODO: change to the saved settings)
-        themeComboBox.getSelectionModel().select("Primer Dark");
-
-        // Update loaded plugins display
-        updateLoadedPluginsDisplay();
+        // Set current theme from loaded settings
+        themeComboBox.getSelectionModel().select(settings.getCurrentTheme());
 
         // Enable/disable unload button based on selection
         loadedPluginsList
@@ -131,6 +139,7 @@ public class SettingsController {
 
             if (foundAny) {
                 updateLoadedPluginsDisplay();
+                savePluginPaths();
                 pluginStatusLabel.setText(
                         "Plugin(s) loaded successfully: " + loadedPlugins.toString());
                 pluginStatusLabel.setTextFill(javafx.scene.paint.Color.GREEN);
@@ -206,6 +215,14 @@ public class SettingsController {
             default:
                 // fallback or log
         }
+
+        settings.setCurrentTheme(choice);
+        try {
+            settings.save();
+        } catch (Exception e) {
+            System.err.println("Failed to save settings: " + e.getMessage());
+        }
+
         // TODO: save user choice to app state
         if (appState != null) {
             appState.setCurrentTheme(choice);
@@ -247,10 +264,29 @@ public class SettingsController {
 
         // Remove from app state (this will also update persistence)
         appState.removePlugin(pluginName);
+        savePluginPaths();
 
         // Remove from parent controller (sidebar and screen controller)
         if (parentController != null) {
             parentController.unregisterPlugin(pluginName);
+        }
+    }
+
+    private void savePluginPaths() {
+        List<String> pluginPaths = new ArrayList<>();
+        // Get plugin paths from app state or maintain them separately
+        for (AppPlugin plugin : appState.getLoadedPlugins()) {
+            String jarPath = appState.getPluginJarPath(plugin.getPluginName());
+            if (jarPath != null) {
+                pluginPaths.add(jarPath);
+            }
+        }
+
+        settings.setLoadedPluginPaths(pluginPaths);
+        try {
+            settings.save();
+        } catch (Exception e) {
+            System.err.println("Failed to save plugin paths: " + e.getMessage());
         }
     }
 }

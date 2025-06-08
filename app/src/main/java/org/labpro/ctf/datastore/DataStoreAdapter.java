@@ -8,7 +8,7 @@ import org.labpro.ctf.model.Identifiable;
  * underlying storage mechanism (database, file, memory, etc.) and provides a common interface for
  * repositories to use.
  *
- * @param <T> the type of entity stored by this adapter, must implement Identifiable
+ * @param <T> the type of entity stored by this adapter
  */
 public interface DataStoreAdapter<T extends Identifiable> {
 

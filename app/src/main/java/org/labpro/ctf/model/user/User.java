@@ -44,17 +44,25 @@ public class User implements Identifiable {
         this.name = name;
     }
 
-    public void setName(String name) {
+    public void setName(String name) throws Exception {
+        if (name == null || name.isEmpty()) {
+            throw new Exception("Name cannot be null or empty");
+        }
         this.name = name;
     }
 
-    public void setUsername(String username) {
+    public void setUsername(String username) throws Exception {
+        if (username == null || username.isEmpty()) {
+            throw new Exception("Username cannot be null or empty");
+        }
         this.username = username;
     }
 
-    public void setPassword(String plainTextPassword) {
-        if (plainTextPassword != null) {
+    public void setPassword(String plainTextPassword) throws Exception {
+        if (plainTextPassword != null && !plainTextPassword.isEmpty()) {
             this.passwordHash = Hash.encrypt(plainTextPassword);
+        } else {
+            throw new Exception("Password cannot be null or empty");
         }
     }
 
@@ -66,7 +74,10 @@ public class User implements Identifiable {
         this.profilePicturePath = profilePicturePath;
     }
 
-    public void setBirthDate(LocalDate birthDate) {
+    public void setBirthDate(LocalDate birthDate) throws Exception {
+        if (birthDate == null) {
+            throw new Exception("Birth date must not be null");
+        }
         this.birthDate = birthDate;
     }
 

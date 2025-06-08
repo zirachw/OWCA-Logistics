@@ -58,6 +58,49 @@ public class UserBuilder implements Builder<User> {
         }
     }
 
+    /**
+     * Build a new User (Admin or Courier) with the given id and parameters.
+     *
+     * @param userType the type of user ("ADMIN" or "COURIER")
+     * @param name the name of the user
+     * @param username the username of the user
+     * @param password the password of the
+     * @param gender the gender of the user
+     * @param birthDate the birth date of the user
+     * @param profilePicturePath the path to the user's profile picture
+     * @return a new User instance with a unique ID
+     */
+    public User build(
+            String id,
+            String userType,
+            String name,
+            String username,
+            String password,
+            Gender gender,
+            LocalDate birthDate,
+            Path profilePicturePath)
+            throws Exception {
+        if ("ADMIN".equals(userType)) {
+            Admin admin = new Admin(id, name);
+            admin.setUsername(username);
+            admin.setPassword(password);
+            admin.setGender(gender);
+            admin.setBirthDate(birthDate);
+            admin.setProfilePicturePath(profilePicturePath);
+            return admin;
+        } else if ("COURIER".equals(userType)) {
+            Courier courier = new Courier(id, name);
+            courier.setUsername(username);
+            courier.setPassword(password);
+            courier.setGender(gender);
+            courier.setBirthDate(birthDate);
+            courier.setProfilePicturePath(profilePicturePath);
+            return courier;
+        } else {
+            throw new Exception("[User Error] - Invalid user type: " + userType);
+        }
+    }
+
     public String createId() throws Exception {
         List<User> allUsers = userService.getAllUsersAsList();
         int maxId = 0;

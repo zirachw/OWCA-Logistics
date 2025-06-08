@@ -107,9 +107,12 @@ class ServiceTest {
         Admin a = new Admin(generateId(), "A");
         a.setUsername("u1");
         a.setPassword("p1");
+        a.setBirthDate(LocalDate.of(1990, 6, 15));
+
         Courier c = new Courier(generateId(), "C");
         c.setUsername("u2");
         c.setPassword("p2");
+        c.setBirthDate(LocalDate.of(1985, 7, 20));
 
         userService.createUser(a);
         userService.createUser(c);
@@ -127,8 +130,16 @@ class ServiceTest {
 
     @Test
     void testUserServiceGetAllUsers() throws Exception {
-        userService.createUser(new Admin(generateId(), "X"));
-        userService.createUser(new Courier(generateId(), "Y"));
+        Admin admin = new Admin(generateId(), "X");
+        admin.setUsername("adminX");
+        admin.setBirthDate(LocalDate.of(1992, 1, 1));
+
+        Courier courier = new Courier(generateId(), "Y");
+        courier.setUsername("courierY");
+        courier.setBirthDate(LocalDate.of(1988, 12, 31));
+
+        userService.createUser(admin);
+        userService.createUser(courier);
         List<User> all = userService.getAllUsersAsList();
         assertEquals(2, all.size());
     }
@@ -138,6 +149,7 @@ class ServiceTest {
         Admin a = new Admin(generateId(), "Auth");
         a.setUsername("auth");
         a.setPassword("pw");
+        a.setBirthDate(LocalDate.of(1987, 4, 10));
         userService.createUser(a);
 
         assertNull(authService.authenticate("wrong", "pw"));
@@ -154,6 +166,7 @@ class ServiceTest {
         Courier c = new Courier(generateId(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1986, 3, 25));
 
         DomesticShipment s = makeShipment("TKN1");
         s.setAssignedCourier(c);
@@ -171,6 +184,7 @@ class ServiceTest {
         Courier c = new Courier(generateId(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1985, 8, 14));
 
         DomesticShipment s1 = makeShipment("AAA");
         DomesticShipment s2 = makeShipment("BBB");
@@ -194,6 +208,7 @@ class ServiceTest {
         Courier c = new Courier(generateId(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1984, 9, 30));
 
         DomesticShipment s = makeShipment("ZZZ");
         s.setAssignedCourier(c);
@@ -219,6 +234,7 @@ class ServiceTest {
         Courier c = new Courier(generateId(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1983, 10, 5));
 
         DomesticShipment s = makeShipment("RMV");
         s.setAssignedCourier(c);
@@ -240,6 +256,7 @@ class ServiceTest {
         Courier c = new Courier(generateId(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1982, 11, 10));
 
         DomesticShipment s = makeShipment("DEL");
         s.setAssignedCourier(c);
@@ -264,6 +281,7 @@ class ServiceTest {
         Courier c = new Courier(generateId(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1981, 12, 15));
 
         DomesticShipment s = makeShipment("LCK");
         s.setAssignedCourier(c);
@@ -283,6 +301,7 @@ class ServiceTest {
         Courier c = new Courier(generateId(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1980, 1, 20));
 
         DomesticShipment s = makeShipment("FND");
         s.setAssignedCourier(c);
@@ -302,6 +321,7 @@ class ServiceTest {
         Courier c = new Courier(generateId(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1979, 2, 25));
 
         DomesticShipment s = makeShipment("CG1");
         s.setAssignedCourier(c);
@@ -322,6 +342,7 @@ class ServiceTest {
         Courier c = new Courier(generateId(), "C2");
         c.setUsername("c2");
         c.setPassword("pw");
+        c.setBirthDate(LocalDate.of(1978, 3, 30));
         userService.createUser(c);
 
         DomesticShipment s1 = makeShipment("T1");
@@ -347,7 +368,7 @@ class ServiceTest {
         return UUID.randomUUID().toString();
     }
 
-    private DomesticShipment makeShipment(String tn) {
+    private DomesticShipment makeShipment(String tn) throws Exception {
         Address src = new Address("S", "City", "State", "ZIP", "Country");
         Address dst = new Address("D", "City", "State", "ZIP", "Country");
         return new DomesticShipment(
@@ -360,8 +381,8 @@ class ServiceTest {
                 new Date(),
                 new Date(),
                 "Sndr",
-                "000",
+                "000000000000",
                 "Rcpt",
-                "111");
+                "111111111111");
     }
 }

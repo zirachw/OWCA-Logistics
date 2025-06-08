@@ -483,7 +483,6 @@ public class ShipmentController {
                                                         typeCombo.getValue().toUpperCase(),
                                                         sourceAddress,
                                                         destinationAddress,
-                                                        parcelsMap,
                                                         now,
                                                         now,
                                                         senderName.getText(),
@@ -499,7 +498,12 @@ public class ShipmentController {
 
                                         // Save the shipment
                                         appState.getShipmentService().createShipment(s);
-                                        allShipments.add(s);
+                                        for (Parcel entry : parcelsMap.values()) {
+                                            String parcelId = entry.getId();
+                                            appState.getShipmentService()
+                                                    .addParcelToShipment(s.getId(), parcelId);
+                                        }
+
                                         refreshTable();
                                         parentController.showNotification(
                                                 "Shipment created successfully",
@@ -1251,6 +1255,8 @@ public class ShipmentController {
                                                                 + sTrackingNumber
                                                                 + " deleted",
                                                         NotificationType.SUCCESS);
+
+                                                refreshTable();
                                             }
                                         });
                                 btnDelete.getStyleClass().addAll(Styles.BUTTON_ICON, Styles.FLAT);

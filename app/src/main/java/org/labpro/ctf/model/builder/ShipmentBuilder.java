@@ -40,7 +40,6 @@ public class ShipmentBuilder implements Builder<Shipment> {
             String shipmentType,
             Address sourceAddress,
             Address destinationAddress,
-            Map<String, Parcel> parcels,
             Date createdDate,
             Date updatedDate,
             String senderName,
@@ -54,7 +53,7 @@ public class ShipmentBuilder implements Builder<Shipment> {
                     createTrackingNumber(),
                     sourceAddress,
                     destinationAddress,
-                    parcels,
+                    null,
                     ShipmentStatus.WAITING_CONFIRMATION,
                     createdDate,
                     updatedDate,
@@ -68,8 +67,76 @@ public class ShipmentBuilder implements Builder<Shipment> {
                     createTrackingNumber(),
                     sourceAddress,
                     destinationAddress,
-                    parcels,
+                    null,
                     ShipmentStatus.WAITING_CONFIRMATION,
+                    createdDate,
+                    updatedDate,
+                    senderName,
+                    senderPhoneNumber,
+                    recipientName,
+                    recipientPhoneNumber,
+                    customsInformation);
+        } else {
+            throw new Exception("[Shipment Error] - Invalid shipment type: " + shipmentType);
+        }
+    }
+
+    /**
+     * Build a new Shipment with the given id, tracking number, status, and other parameters.
+     *
+     * @param id the unique ID for the shipment
+     * @param trackingNumber the tracking number for the shipment
+     * @param status the status of the shipment (e.g., "WAITING_CONFIRMATION")
+     * @param shipmentType the type of shipment (e.g., "DOMESTIC", "INTERNATIONAL")
+     * @param sourceAddress the address from which the shipment originates
+     * @param destinationAddress the address to which the shipment is going
+     * @param parcels a map of parcel IDs to Parcel objects
+     * @param createdDate the date when the shipment was created
+     * @param updatedDate the date when the shipment was last updated
+     * @param senderName the name of the sender
+     * @param senderPhoneNumber the phone number of the sender
+     * @param recipientName the name of the recipient
+     * @param recipientPhoneNumber the phone number of the recipient
+     * @return a new Shipment instance with a unique ID and tracking number and default status
+     *     WAITING_CONFIRMATION
+     */
+    public Shipment build(
+            String id,
+            String trackingNumber,
+            ShipmentStatus status,
+            String shipmentType,
+            Address sourceAddress,
+            Address destinationAddress,
+            Map<String, Parcel> parcels,
+            Date createdDate,
+            Date updatedDate,
+            String senderName,
+            String senderPhoneNumber,
+            String recipientName,
+            String recipientPhoneNumber)
+            throws Exception {
+        if ("DOMESTIC".equals(shipmentType)) {
+            return new DomesticShipment(
+                    id,
+                    trackingNumber,
+                    sourceAddress,
+                    destinationAddress,
+                    parcels,
+                    status,
+                    createdDate,
+                    updatedDate,
+                    senderName,
+                    senderPhoneNumber,
+                    recipientName,
+                    recipientPhoneNumber);
+        } else if ("INTERNATIONAL".equals(shipmentType)) {
+            return new InternationalShipment(
+                    id,
+                    trackingNumber,
+                    sourceAddress,
+                    destinationAddress,
+                    parcels,
+                    status,
                     createdDate,
                     updatedDate,
                     senderName,
