@@ -326,26 +326,87 @@ public class CourierDashboard {
                                     // Title
                                     Label title =
                                             new Label(
-                                                    "Tracking Pengiriman: "
-                                                            + s.getTrackingNumber());
+                                                    "Shipment Tracking: " + s.getTrackingNumber());
                                     title.getStyleClass().add("page-header");
+                                    Label badge =
+                                            new Label(
+                                                    Arrays.stream(s.getStatus().name().split("_"))
+                                                            .map(
+                                                                    word -> {
+                                                                        String lower =
+                                                                                word.toLowerCase();
+                                                                        return Character
+                                                                                        .toUpperCase(
+                                                                                                lower
+                                                                                                        .charAt(
+                                                                                                                0))
+                                                                                + lower.substring(
+                                                                                        1);
+                                                                    })
+                                                            .collect(Collectors.joining(" ")));
+                                    badge.setStyle(getBadgeStyle(s.getStatus()));
 
                                     // Info grid
                                     GridPane infoGrid = new GridPane();
                                     infoGrid.setHgap(8);
                                     infoGrid.setVgap(8);
-                                    infoGrid.add(new Label("Status"), 0, 0);
-                                    infoGrid.add(new Label(s.getStatus().name()), 1, 0);
-                                    infoGrid.add(new Label("Kurir"), 0, 1);
-                                    infoGrid.add(new Label(s.getAssignedCourierName()), 1, 1);
-                                    infoGrid.add(new Label("Pengirim"), 0, 2);
-                                    infoGrid.add(new Label(s.getSourceAddress().toString()), 1, 2);
-                                    infoGrid.add(new Label("Penerima"), 0, 3);
+                                    infoGrid.add(new Label("Tracking Number"), 0, 0);
+                                    infoGrid.add(new Label(s.getTrackingNumber()), 1, 0);
+                                    infoGrid.add(new Label("Status"), 0, 1);
+                                    infoGrid.add(badge, 1, 1);
+                                    infoGrid.add(new Label("Courier"), 0, 2);
+                                    infoGrid.add(new Label(s.getAssignedCourierName()), 1, 2);
+                                    infoGrid.add(new Label("Date created"), 0, 3);
                                     infoGrid.add(
-                                            new Label(s.getDestinationAddress().toString()), 1, 3);
+                                            new Label(DATE_FORMAT.format(s.getCreatedDate())),
+                                            1,
+                                            3);
+                                    infoGrid.add(new Label("Date updated"), 0, 4);
+                                    infoGrid.add(
+                                            new Label(DATE_FORMAT.format(s.getCreatedDate())),
+                                            1,
+                                            4);
+                                    infoGrid.add(new Label("Type"), 0, 5);
+                                    infoGrid.add(new Label(s.getShipmentType()), 1, 5);
+
+                                    // Right side
+                                    infoGrid.add(new Label("Sender Name"), 2, 0);
+                                    infoGrid.add(new Label(s.getSenderName()), 3, 0);
+                                    infoGrid.add(new Label("Sender Phone"), 2, 1);
+                                    infoGrid.add(new Label(s.getSenderPhoneNumber()), 3, 1);
+                                    infoGrid.add(new Label("Sender Address"), 2, 2);
+                                    infoGrid.add(new Label(s.getSourceAddress().toString()), 3, 2);
+                                    infoGrid.add(new Label("Destination Name"), 2, 3);
+                                    infoGrid.add(new Label(s.getSenderName()), 3, 3);
+                                    infoGrid.add(new Label("Destionation Phone"), 2, 4);
+                                    infoGrid.add(new Label(s.getSenderPhoneNumber()), 3, 4);
+                                    infoGrid.add(new Label("Destination Address"), 2, 5);
+                                    infoGrid.add(
+                                            new Label(s.getDestinationAddress().toString()), 3, 5);
+
+                                    if (s.getShipmentType() == "INTERNATIONAL") {
+                                        InternationalShipment intShipment =
+                                                (InternationalShipment) s;
+                                        infoGrid.add(new Label("Tax Code"), 0, 6);
+                                        infoGrid.add(
+                                                new Label(
+                                                        intShipment
+                                                                .getCustomsInformation()
+                                                                .getTaxCode()),
+                                                1,
+                                                6);
+                                        infoGrid.add(new Label("Tax Document"), 2, 6);
+                                        infoGrid.add(
+                                                new Label(
+                                                        intShipment
+                                                                .getCustomsInformation()
+                                                                .getTaxDocumentPath()),
+                                                3,
+                                                6);
+                                    }
 
                                     // --- PARCEL TABLE ---
-                                    Label parcelLabel = new Label("List Parcel");
+                                    Label parcelLabel = new Label("Parcel List");
                                     TableView<Parcel> parcelTable = new TableView<>();
                                     parcelTable.setColumnResizePolicy(
                                             TableView.CONSTRAINED_RESIZE_POLICY);
@@ -542,6 +603,7 @@ public class CourierDashboard {
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
+        pagination.setDisable(allShipments.size() == 0);
         // recompute pagination & refresh
         int oldIndex = pagination.getCurrentPageIndex();
         setupPagination(); // updates pageCount and factory
@@ -555,7 +617,8 @@ public class CourierDashboard {
         try {
             ShipmentStatus curStatusFilter = getShipmentStatus(statusFilter.getValue());
             Collection<Shipment> allShipmentsTemp =
-                    appState.getShipmentService().getAllShipmentsAsList();
+                    appState.getCourierService()
+                            .getShipmentsByCourier(appState.getCurrentUser().getId());
 
             ShipmentSearcherImpl<Shipment> searcher = new ShipmentSearcherImpl<>(allShipmentsTemp);
 

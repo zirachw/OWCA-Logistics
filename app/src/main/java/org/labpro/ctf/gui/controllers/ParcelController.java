@@ -282,6 +282,7 @@ public class ParcelController {
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
+        pagination.setDisable(allParcels.size() == 0);
         // recompute pagination & refresh
         int oldIndex = pagination.getCurrentPageIndex();
         setupPagination(); // updates pageCount and factory
