@@ -2,6 +2,7 @@ package org.labpro.ctf.services;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -115,14 +116,20 @@ public class ShipmentService {
             return;
         }
 
-        for (Parcel p : s.getParcels().values()) {
+        // Save the parcel IDs from the shipment before removing it
+        Map<String, Parcel> parcelsToUnregister = new HashMap<>(s.getParcels());
+
+        // Delete the shipment first
+        shipmentRepo.deleteById(shipmentId);
+        shipmentRepo.saveAllFromMap();
+
+        // Then unregister each parcel if it's not in any other shipment
+        for (Parcel p : parcelsToUnregister.values()) {
             p.setStatus(false);
             parcelRepo.update(p);
         }
 
-        shipmentRepo.deleteById(shipmentId);
-
-        shipmentRepo.saveAllFromMap();
+        // Save parcel changes
         parcelRepo.saveAllFromMap();
     }
 
