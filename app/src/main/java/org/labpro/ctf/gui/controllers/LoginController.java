@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import org.labpro.ctf.model.user.User;
 import org.labpro.ctf.state.AppState;
@@ -54,7 +55,16 @@ public class LoginController {
                             .add(getClass().getResource("/css/styles.css").toExternalForm());
 
                     Stage primaryStage = (Stage) usernameField.getScene().getWindow();
-                    primaryStage.setTitle("MyApp - Dashboard");
+
+                    try {
+                        Image icon =
+                                new Image(getClass().getResourceAsStream("/images/main_logo.png"));
+                        primaryStage.getIcons().add(icon);
+                    } catch (Exception e) {
+                        System.err.println(e.getMessage());
+                    }
+
+                    primaryStage.setTitle("CTF - Dashboard");
                     primaryStage.setScene(mainScene);
                 } catch (IOException e) {
                     e.printStackTrace();
