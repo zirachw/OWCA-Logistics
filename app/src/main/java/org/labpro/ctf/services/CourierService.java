@@ -58,6 +58,13 @@ public class CourierService {
                 .collect(Collectors.toMap(Courier::getId, c -> c));
     }
 
+    public List<Courier> getAllForRefresh() throws Exception {
+        return userRepo.getAll().values().stream()
+                .filter(u -> u instanceof Courier)
+                .map(u -> (Courier) u)
+                .collect(Collectors.toList());
+    }
+
     /** Lookup a single Courier by ID (or null if not found / not a Courier) */
     public Courier getCourierById(String courierId) throws Exception {
         if (courierId == null) {

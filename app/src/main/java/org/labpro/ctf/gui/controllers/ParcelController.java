@@ -14,7 +14,6 @@ import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonBar.ButtonData;
-import javafx.scene.control.TableCell;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.HBox;
@@ -275,7 +274,7 @@ public class ParcelController {
     private void refreshTable() {
         allParcels.clear();
         try {
-            allParcels.addAll(appState.getParcelService().getAllParcelsAsList());
+            allParcels.addAll(appState.getParcelService().getAllForRefresh());
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }

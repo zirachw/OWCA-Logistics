@@ -689,7 +689,7 @@ public class ShipmentController {
     private void refreshTable() {
         allShipments.clear();
         try {
-            allShipments.addAll(appState.getShipmentService().getAllShipmentsAsList());
+            allShipments.addAll(appState.getShipmentService().getAllForRefresh());
         } catch (Exception e) {
             parentController.showNotification(e.getMessage(), NotificationType.ERROR);
         }
