@@ -103,8 +103,8 @@ public class ShipmentService {
 
         shipmentRepo.deleteById(shipmentId);
 
-        parcelRepo.saveAllFromMap();
         shipmentRepo.saveAllFromMap();
+        parcelRepo.saveAllFromMap();
     }
 
     public void failShipment(String shipmentId) {
@@ -164,8 +164,8 @@ public class ShipmentService {
         shipmentRepo.update(s);
         parcelRepo.update(p);
 
-        parcelRepo.saveAllFromMap();
         shipmentRepo.saveAllFromMap();
+        parcelRepo.saveAllFromMap();
     }
 
     /**
@@ -195,8 +195,8 @@ public class ShipmentService {
             shipmentRepo.update(s);
             parcelRepo.update(p);
 
-            parcelRepo.saveAllFromMap();
             shipmentRepo.saveAllFromMap();
+            parcelRepo.saveAllFromMap();
         }
         return contained;
     }
