@@ -24,7 +24,8 @@ public class DataGenerator {
     private static final Random random = new Random();
 
     public static void generateDummyData(
-            UserService userService, ShipmentService shipmentService, ParcelService parcelService) {
+            UserService userService, ShipmentService shipmentService, ParcelService parcelService)
+            throws Exception {
 
         // Generate users if repository is empty
         if (userService.getAllUsersAsList().isEmpty()) {
@@ -42,7 +43,7 @@ public class DataGenerator {
         }
     }
 
-    private static void generateUsers(UserService userService) {
+    private static void generateUsers(UserService userService) throws Exception {
         // Create admin users
         Admin admin1 = new Admin(generateId(), "Perry Platypus");
         admin1.setUsername("perry");
@@ -79,7 +80,7 @@ public class DataGenerator {
     }
 
     private static void generateShipments(
-            ShipmentService shipmentService, ParcelService parcelService) {
+            ShipmentService shipmentService, ParcelService parcelService) throws Exception {
         Map<String, Parcel> allParcels = parcelService.getAllParcelsAsMap();
 
         // Create domestic shipments
@@ -161,7 +162,7 @@ public class DataGenerator {
         }
     }
 
-    private static void generateParcels(ParcelService parcelService) {
+    private static void generateParcels(ParcelService parcelService) throws Exception {
         String[] parcelTypes = {"Document", "Package", "Box", "Envelope", "Crate"};
 
         for (int i = 0; i < 10; i++) {

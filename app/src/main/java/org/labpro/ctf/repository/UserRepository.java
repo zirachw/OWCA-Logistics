@@ -14,7 +14,7 @@ public class UserRepository extends AbstractRepository<User> {
      *
      * @param adapter the data store adapter for persisting users
      */
-    public UserRepository(DataStoreAdapter<User> adapter) {
+    public UserRepository(DataStoreAdapter<User> adapter) throws Exception {
         super(adapter);
         loadAllAsMap();
     }

@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.labpro.ctf.datastore.DataStorageFactory;
+import org.labpro.ctf.datastore.DataStoreAdapter;
 import org.labpro.ctf.datastore.StorageFormat;
 import org.labpro.ctf.model.user.Admin;
 import org.labpro.ctf.model.user.Courier;
@@ -21,13 +22,13 @@ class AuthServiceTest {
     private UserService userService;
 
     @BeforeEach
-    void setUp(@TempDir Path tempDir) {
+    void setUp(@TempDir Path tempDir) throws Exception {
         // Prepare a real UserService backed by in-memory adapter
         String userFile = tempDir.resolve("users_test.json").toString();
-        var userAdapter =
+        DataStoreAdapter<User> userAdapter =
                 DataStorageFactory.createAdapter(
                         userFile, org.labpro.ctf.model.user.User.class, StorageFormat.JSON);
-        var userRepo = new UserRepository(userAdapter);
+        UserRepository userRepo = new UserRepository(userAdapter);
         userService = new UserService(userRepo);
         authService = new AuthService(userService);
         userRepo.loadAllAsMap();
@@ -35,13 +36,13 @@ class AuthServiceTest {
 
     @Test
     void testAuthenticateWithNullInputs() {
-        assertThrows(IllegalArgumentException.class, () -> authService.authenticate(null, null));
-        assertThrows(IllegalArgumentException.class, () -> authService.authenticate("user", null));
-        assertThrows(IllegalArgumentException.class, () -> authService.authenticate(null, "pass"));
+        assertThrows(Exception.class, () -> authService.authenticate(null, null));
+        assertThrows(Exception.class, () -> authService.authenticate("user", null));
+        assertThrows(Exception.class, () -> authService.authenticate(null, "pass"));
     }
 
     @Test
-    void testAuthenticateFallbackWithoutUserService() {
+    void testAuthenticateFallbackWithoutUserService() throws Exception {
         User dummy = authService.authenticate("admin", "password");
         assertNull(dummy);
 
@@ -51,7 +52,7 @@ class AuthServiceTest {
     }
 
     @Test
-    void testAuthenticateWithRealUserService() {
+    void testAuthenticateWithRealUserService() throws Exception {
         // 1.) Create an admin and a courier
         Admin admin = new Admin("idA", "Alice");
         admin.setUsername("alice");
@@ -82,7 +83,7 @@ class AuthServiceTest {
     }
 
     @Test
-    void testSetUserServiceDynamically() {
+    void testSetUserServiceDynamically() throws Exception {
         assertNull(authService.authenticate("alice", "alicepw"));
         Admin admin = new Admin("dynId", "Dynamic");
         admin.setUsername("dyn");

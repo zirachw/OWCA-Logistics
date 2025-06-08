@@ -13,8 +13,6 @@ public class Address {
     private static final int MAX_CITY_LENGTH = 100;
     private static final int MIN_POSTAL_CODE_LENGTH = 1;
     private static final int MAX_POSTAL_CODE_LENGTH = 20;
-    private static final int MIN_COUNTRY_LENGTH = 1;
-    private static final int MAX_COUNTRY_LENGTH = 100;
 
     private static final Pattern POSTAL_CODE_PATTERN = Pattern.compile("^[A-Za-z0-9\\s-]+$");
     private static final Pattern NAME_PATTERN = Pattern.compile("^[A-Za-z\\s.,'-]+$");
@@ -61,7 +59,7 @@ public class Address {
      * @param other Address to copy from
      * @throws NullPointerException if other is null
      */
-    public Address(Address other) {
+    public Address(Address other) throws NullPointerException {
         validateNotNull(other, "Cannot copy from null address");
         this.streetAddress = other.streetAddress;
         this.city = other.city;
@@ -79,14 +77,14 @@ public class Address {
      * @param message Error message if null
      * @throws NullPointerException if object is null
      */
-    private void validateNotNull(Object obj, String message) {
+    private void validateNotNull(Object obj, String message) throws NullPointerException {
         if (obj == null) {
             throw new NullPointerException(message);
         }
     }
 
-    private void validateStringLength(
-            String value, int minLength, int maxLength, String fieldName) {
+    private void validateStringLength(String value, int minLength, int maxLength, String fieldName)
+            throws IllegalArgumentException {
         if (value.length() < minLength) {
             throw new IllegalArgumentException(
                     String.format(
@@ -102,14 +100,16 @@ public class Address {
     }
 
     private void validatePattern(
-            String value, Pattern pattern, String fieldName, String allowedChars) {
+            String value, Pattern pattern, String fieldName, String allowedChars)
+            throws IllegalArgumentException {
         if (!pattern.matcher(value).matches()) {
             throw new IllegalArgumentException(
                     String.format("%s contains invalid characters. %s", fieldName, allowedChars));
         }
     }
 
-    private void validateContainsAlphanumeric(String value, String fieldName) {
+    private void validateContainsAlphanumeric(String value, String fieldName)
+            throws IllegalArgumentException {
         if (value.matches("^[\\s.,'-/#]*$")) {
             throw new IllegalArgumentException(
                     String.format(
@@ -117,14 +117,15 @@ public class Address {
         }
     }
 
-    private void validateContainsLetters(String value, String fieldName) {
+    private void validateContainsLetters(String value, String fieldName)
+            throws IllegalArgumentException {
         if (value.matches("^[\\s.,''-]*$")) {
             throw new IllegalArgumentException(
                     String.format("%s must contain at least some letters", fieldName));
         }
     }
 
-    private void validateNoNumbers(String value, String fieldName) {
+    private void validateNoNumbers(String value, String fieldName) throws IllegalArgumentException {
         if (value.matches(".*\\d.*")) {
             throw new IllegalArgumentException(
                     String.format("%s cannot contain numbers", fieldName));
@@ -135,13 +136,14 @@ public class Address {
         return value == null ? "" : value.trim();
     }
 
-    private void validateNotEmpty(String value, String message) {
+    private void validateNotEmpty(String value, String message) throws IllegalArgumentException {
         if (value.isEmpty()) {
             throw new IllegalArgumentException(message);
         }
     }
 
-    private void validateOptionalNameField(String value, String fieldName) {
+    private void validateOptionalNameField(String value, String fieldName)
+            throws IllegalArgumentException {
         if (value.isEmpty()) return;
 
         validateStringLength(value, MIN_CITY_LENGTH, MAX_CITY_LENGTH, fieldName);

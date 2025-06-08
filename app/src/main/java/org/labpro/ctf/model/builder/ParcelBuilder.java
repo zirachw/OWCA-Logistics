@@ -21,11 +21,12 @@ public class ParcelBuilder implements Builder<Parcel> {
      * @param type the type of the parcel (e.g., "box", "envelope")
      * @return a new UNREGISTERED Parcel instance with a unique ID
      */
-    public Parcel build(double length, double width, double height, double weight, String type) {
+    public Parcel build(double length, double width, double height, double weight, String type)
+            throws Exception {
         return new Parcel(createId(), false, length, width, height, weight, type);
     }
 
-    public String createId() {
+    public String createId() throws Exception {
         List<Parcel> allParcels = parcelService.getAllParcelsAsList();
         int maxId = 0;
 
@@ -36,7 +37,8 @@ public class ParcelBuilder implements Builder<Parcel> {
                     maxId = currentId;
                 }
             } catch (NumberFormatException e) {
-                continue;
+                throw new Exception(
+                        "[Parcel Error] - Invalid ID format for parcel: " + parcel.getId());
             }
         }
         return String.valueOf(maxId + 1);

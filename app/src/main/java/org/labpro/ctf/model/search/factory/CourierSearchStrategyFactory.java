@@ -27,9 +27,6 @@ public class CourierSearchStrategyFactory {
      */
     public static CourierSearchStrategy getStrategy(String type) {
         CourierSearchStrategy strategy = strategies.get(type.toLowerCase());
-        if (strategy == null) {
-            throw new IllegalArgumentException("Unknown courier search strategy type: " + type);
-        }
         return strategy;
     }
 

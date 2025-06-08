@@ -43,12 +43,12 @@ public class ParcelService {
     /**
      * @return all parcels in the system
      */
-    public List<Parcel> getAllParcelsAsList() {
+    public List<Parcel> getAllParcelsAsList() throws Exception {
         parcelRepo.loadAllAsMap();
         return new ArrayList<>(parcelRepo.getAll().values());
     }
 
-    public Map<String, Parcel> getAllParcelsAsMap() {
+    public Map<String, Parcel> getAllParcelsAsMap() throws Exception {
         parcelRepo.loadAllAsMap();
         return parcelRepo.getAll();
     }
@@ -57,9 +57,9 @@ public class ParcelService {
      * @param parcelId the ID to look up
      * @return the Parcel, or null if none found
      */
-    public Parcel getParcelById(String parcelId) throws IllegalArgumentException {
+    public Parcel getParcelById(String parcelId) throws Exception {
         if (parcelId == null) {
-            throw new IllegalArgumentException("parcelId must not be null");
+            throw new Exception("[Parcel Error] - Parcel ID must not be null");
         }
         parcelRepo.loadAllAsMap();
         return parcelRepo.getById(parcelId);
@@ -70,13 +70,14 @@ public class ParcelService {
      *
      * @param parcel must have non‐null ID and not already exist
      */
-    public void createParcel(Parcel parcel) throws IllegalArgumentException, IllegalStateException {
+    public void createParcel(Parcel parcel) throws Exception {
         if (parcel == null || parcel.getId() == null) {
-            throw new IllegalArgumentException("Parcel and its ID must not be null");
+            throw new Exception("[Parcel Error] - Parcel and its ID must not be null");
         }
         parcelRepo.loadAllAsMap();
         if (parcelRepo.getAll().containsKey(parcel.getId())) {
-            throw new IllegalStateException("Parcel with ID " + parcel.getId() + " already exists");
+            throw new Exception(
+                    "[Parcel Error] - Parcel with ID " + parcel.getId() + " already exists");
         }
         parcelRepo.save(parcel);
         parcelRepo.saveAllFromMap();
@@ -86,10 +87,9 @@ public class ParcelService {
      * Update an existing parcel’s details. Not allowed if that parcel is already part of any
      * shipment that has a courier assigned.
      */
-    public void updateParcel(Parcel updatedParcel)
-            throws IllegalArgumentException, IllegalStateException {
+    public void updateParcel(Parcel updatedParcel) throws Exception {
         if (updatedParcel == null || updatedParcel.getId() == null) {
-            throw new IllegalArgumentException("Parcel and its ID must not be null");
+            throw new Exception("[Parcel Error] - Parcel and its ID must not be null");
         }
 
         parcelRepo.loadAllAsMap();
@@ -100,11 +100,12 @@ public class ParcelService {
         // Lock if parcel is already assigned to a shipment with a courier
         for (Shipment s : shipmentRepo.getAll().values()) {
             if (s.getParcels().containsKey(parcelId) && s.getId() != null) {
-                throw new IllegalStateException(
-                        "Cannot update parcel "
+                throw new Exception(
+                        "[Parcel Error] - Cannot update: parcel "
                                 + parcelId
-                                + " because it’s already assigned to courier "
-                                + s.getId());
+                                + " is already assigned to shipment "
+                                + s.getId()
+                                + " with a courier assigned.");
             }
         }
 
@@ -115,9 +116,9 @@ public class ParcelService {
     /**
      * Delete a parcel outright. If it’s part of a shipment, it will simply be gone from both ends.
      */
-    public void deleteParcel(String parcelId) throws IllegalArgumentException {
+    public void deleteParcel(String parcelId) throws Exception {
         if (parcelId == null) {
-            throw new IllegalArgumentException("Parcel ID must not be null");
+            throw new Exception("[Parcel Error] - Parcel ID must not be null");
         }
 
         parcelRepo.loadAllAsMap();
@@ -140,10 +141,9 @@ public class ParcelService {
      * @param parcelId the parcel ID to search for
      * @return an Optional containing the Shipment, or empty if unassigned
      */
-    public Optional<Shipment> findShipmentForParcel(String parcelId)
-            throws IllegalArgumentException {
+    public Optional<Shipment> findShipmentForParcel(String parcelId) throws Exception {
         if (parcelId == null) {
-            throw new IllegalArgumentException("Parcel ID must not be null");
+            throw new Exception("[Parcel Error] - Parcel ID must not be null");
         }
 
         shipmentRepo.loadAllAsMap();

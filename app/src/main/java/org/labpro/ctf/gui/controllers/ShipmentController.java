@@ -64,6 +64,10 @@ public class ShipmentController {
 
     private MainController parentController;
 
+    public MainController getParentController() {
+        return parentController;
+    }
+
     public void setParentController(MainController parentController) {
         this.parentController = parentController;
     }

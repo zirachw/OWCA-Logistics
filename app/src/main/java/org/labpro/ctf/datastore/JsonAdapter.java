@@ -11,8 +11,6 @@ import java.util.Map;
 import org.labpro.ctf.datastore.serializers.PathDeserializer;
 import org.labpro.ctf.datastore.serializers.PathSerializer;
 import org.labpro.ctf.model.Identifiable;
-import org.labpro.ctf.model.shipment.*;
-import org.labpro.ctf.model.user.*;
 
 public class JsonAdapter<T extends Identifiable> implements DataStoreAdapter<T> {
     private final File file;
@@ -37,9 +35,8 @@ public class JsonAdapter<T extends Identifiable> implements DataStoreAdapter<T> 
         this.clazz = clazz;
     }
 
-    // ...existing code...
     @Override
-    public Map<String, T> loadAll() {
+    public Map<String, T> loadAll() throws Exception {
         try {
             if (!file.exists()) {
                 return new HashMap<>();
@@ -48,21 +45,18 @@ public class JsonAdapter<T extends Identifiable> implements DataStoreAdapter<T> 
                     file,
                     mapper.getTypeFactory().constructMapType(HashMap.class, String.class, clazz));
         } catch (IOException e) {
-            System.err.println("Error loading JSON from " + file.getAbsolutePath());
-            System.err.println("Error details: " + e.getMessage());
-            e.printStackTrace();
-            throw new RuntimeException("Failed to load JSON", e);
+            throw new Exception(
+                    "[Loading Error] - Failed to load JSON from " + file.getAbsolutePath());
         }
     }
 
     @Override
-    public void saveAll(Map<String, T> entities) {
+    public void saveAll(Map<String, T> entities) throws Exception {
         try {
             mapper.writerWithDefaultPrettyPrinter().writeValue(file, entities);
         } catch (IOException e) {
-            System.err.println("Error saving JSON to " + file.getAbsolutePath());
-            System.err.println("Error details: " + e.getMessage());
-            throw new RuntimeException("Failed to save JSON", e);
+            throw new Exception(
+                    "[Saving Error] - Failed to save JSON to " + file.getAbsolutePath());
         }
     }
 }

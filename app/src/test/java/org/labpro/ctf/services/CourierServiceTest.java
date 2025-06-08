@@ -8,12 +8,15 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.labpro.ctf.datastore.DataStorageFactory;
+import org.labpro.ctf.datastore.DataStoreAdapter;
 import org.labpro.ctf.datastore.StorageFormat;
+import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.DomesticShipment;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.shipment.ShipmentStatus;
 import org.labpro.ctf.model.user.Admin;
 import org.labpro.ctf.model.user.Courier;
+import org.labpro.ctf.model.user.User;
 import org.labpro.ctf.repository.ParcelRepository;
 import org.labpro.ctf.repository.ShipmentRepository;
 import org.labpro.ctf.repository.UserRepository;
@@ -25,23 +28,23 @@ class CourierServiceTest {
     private UserService userService;
 
     @BeforeEach
-    void setUp(@TempDir Path tempDir) {
+    void setUp(@TempDir Path tempDir) throws Exception {
         String userFile = tempDir.resolve("users_test.json").toString();
         String parcelFile = tempDir.resolve("parcels_test.json").toString();
         String shipmentFile = tempDir.resolve("shipments_test.json").toString();
 
-        var userAdapter =
+        DataStoreAdapter<User> userAdapter =
                 DataStorageFactory.createAdapter(
                         userFile, org.labpro.ctf.model.user.User.class, StorageFormat.JSON);
-        var parcelAdapter =
+        DataStoreAdapter<Parcel> parcelAdapter =
                 DataStorageFactory.createAdapter(
                         parcelFile, org.labpro.ctf.model.parcel.Parcel.class, StorageFormat.JSON);
-        var shipmentAdapter =
+        DataStoreAdapter<Shipment> shipmentAdapter =
                 DataStorageFactory.createAdapter(shipmentFile, Shipment.class, StorageFormat.JSON);
 
-        var userRepo = new UserRepository(userAdapter);
-        var parcelRepo = new ParcelRepository(parcelAdapter);
-        var shipmentRepo = new ShipmentRepository(shipmentAdapter, parcelRepo);
+        UserRepository userRepo = new UserRepository(userAdapter);
+        ParcelRepository parcelRepo = new ParcelRepository(parcelAdapter);
+        ShipmentRepository shipmentRepo = new ShipmentRepository(shipmentAdapter, parcelRepo);
         shipmentRepo.setParcelRepository(parcelRepo);
 
         userService = new UserService(userRepo);
@@ -74,7 +77,7 @@ class CourierServiceTest {
     }
 
     @Test
-    void testGetAllCouriersEmptyAndAfterCreate() {
+    void testGetAllCouriersEmptyAndAfterCreate() throws Exception {
         assertTrue(courierService.getAllCouriersAsList().isEmpty());
         assertTrue(courierService.getAllCouriersAsMap().isEmpty());
 
@@ -97,8 +100,8 @@ class CourierServiceTest {
     }
 
     @Test
-    void testGetCourierByIdValidationAndLookup() {
-        assertThrows(IllegalArgumentException.class, () -> courierService.getCourierById(null));
+    void testGetCourierByIdValidationAndLookup() throws Exception {
+        assertThrows(Exception.class, () -> courierService.getCourierById(null));
         assertNull(courierService.getCourierById("no"));
 
         Courier c = new Courier(generateId(), "C2");
@@ -111,28 +114,28 @@ class CourierServiceTest {
     }
 
     @Test
-    void testCreateCourierValidationAndDuplicate() {
-        assertThrows(IllegalArgumentException.class, () -> courierService.createCourier(null));
+    void testCreateCourierValidationAndDuplicate() throws Exception {
+        assertThrows(Exception.class, () -> courierService.createCourier(null));
         Courier bad = new Courier(null, "X");
-        assertThrows(IllegalArgumentException.class, () -> courierService.createCourier(bad));
+        assertThrows(Exception.class, () -> courierService.createCourier(bad));
 
         Courier c = new Courier(generateId(), "C3");
         c.setUsername("u3");
         c.setPassword("p");
         courierService.createCourier(c);
-        assertThrows(IllegalStateException.class, () -> courierService.createCourier(c));
+        assertThrows(Exception.class, () -> courierService.createCourier(c));
     }
 
     @Test
-    void testUpdateCourierValidationAndNonexistent() {
-        assertThrows(IllegalArgumentException.class, () -> courierService.updateCourier(null));
+    void testUpdateCourierValidationAndNonexistent() throws Exception {
+        assertThrows(Exception.class, () -> courierService.updateCourier(null));
         Courier bad = new Courier(null, "X");
-        assertThrows(IllegalArgumentException.class, () -> courierService.updateCourier(bad));
+        assertThrows(Exception.class, () -> courierService.updateCourier(bad));
 
         Courier c = new Courier(generateId(), "C4");
         c.setUsername("u4");
         c.setPassword("p");
-        assertThrows(IllegalStateException.class, () -> courierService.updateCourier(c));
+        assertThrows(Exception.class, () -> courierService.updateCourier(c));
 
         courierService.createCourier(c);
         c.setName("NewName");
@@ -142,8 +145,8 @@ class CourierServiceTest {
     }
 
     @Test
-    void testDeleteCourierValidationAndCascade() {
-        assertThrows(IllegalArgumentException.class, () -> courierService.deleteCourier(null));
+    void testDeleteCourierValidationAndCascade() throws Exception {
+        assertThrows(Exception.class, () -> courierService.deleteCourier(null));
 
         Courier c = new Courier(generateId(), "C5");
         c.setUsername("u5");
@@ -176,9 +179,8 @@ class CourierServiceTest {
     }
 
     @Test
-    void testGetShipmentsByCourierValidationAndFilter() {
-        assertThrows(
-                IllegalArgumentException.class, () -> courierService.getShipmentsByCourier(null));
+    void testGetShipmentsByCourierValidationAndFilter() throws Exception {
+        assertThrows(Exception.class, () -> courierService.getShipmentsByCourier(null));
 
         Courier c1 = new Courier(generateId(), "C6");
         c1.setUsername("u6");
