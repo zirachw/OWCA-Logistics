@@ -16,7 +16,7 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<StackPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.labpro.ctf.gui.controllers.ShipmentController">
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.labpro.ctf.gui.controllers.ShipmentController">
    <children>
       <ModalPane fx:id="modalPane" opacity="0.0" />
       <BorderPane>

@@ -77,6 +77,12 @@ public class ShipmentController {
 
     @FXML
     private void initialize() {
+        appState.getShipmentService()
+                .addOnUserModified(
+                        event -> {
+                            refreshTable();
+                        });
+
         searchField.setLeft(new FontIcon("mdi2m-magnify"));
 
         createBtn.getStyleClass().addAll(Styles.BUTTON_OUTLINED, Styles.SUCCESS);
@@ -236,8 +242,6 @@ public class ShipmentController {
                     result.ifPresent(
                             shipment -> {
                                 appState.getShipmentService().createShipment(shipment);
-                                allShipments.add(shipment);
-                                refreshTable();
                             });
                 });
 
@@ -274,7 +278,6 @@ public class ShipmentController {
                             searchField.getText(), typeFilter.getValue(), statusFilter.getValue());
                 });
 
-        allShipments.addAll(appState.getShipmentService().getAllShipmentsAsList());
         // set up table columns
         colTracking.setCellValueFactory(new PropertyValueFactory<>("trackingNumber"));
         colDestination.setCellValueFactory(new PropertyValueFactory<>("destinationAddress"));
@@ -425,8 +428,7 @@ public class ShipmentController {
 
                                                     appState.getShipmentService()
                                                             .deleteShipment(s.getId());
-                                                    // remove from master list
-                                                    allShipments.remove(s);
+
                                                 } catch (Exception err) {
                                                     parentController.showNotification(
                                                             "Error!\n\n" + err.getMessage(),
@@ -438,7 +440,6 @@ public class ShipmentController {
                                                                 + sTrackingNumber
                                                                 + " deleted",
                                                         NotificationType.SUCCESS);
-                                                refreshTable();
                                             }
                                         });
                                 btnDelete.getStyleClass().addAll(Styles.BUTTON_ICON, Styles.FLAT);
@@ -631,11 +632,12 @@ public class ShipmentController {
                     return row;
                 });
 
-        setupPagination();
         pagination.setCurrentPageIndex(0);
+        refreshTable();
     }
 
     private Node createPage(int pageIndex) {
+        System.out.println("PAGE CREATED");
         int from = pageIndex * ROWS_PER_PAGE;
         int to = Math.min(from + ROWS_PER_PAGE, allShipments.size());
         tableView.setItems(FXCollections.observableArrayList(allShipments.subList(from, to)));
@@ -675,6 +677,8 @@ public class ShipmentController {
     }
 
     private void refreshTable() {
+        allShipments.clear();
+        allShipments.addAll(appState.getShipmentService().getAllShipmentsAsList());
         // recompute pagination & refresh
         int oldIndex = pagination.getCurrentPageIndex();
         setupPagination(); // updates pageCount and factory

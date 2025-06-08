@@ -5,6 +5,9 @@ import java.util.Objects;
 
 @JsonTypeName("COURIER")
 public class Courier extends User {
+
+    private boolean enableNotification = false;
+
     public Courier() {
         super();
     }
@@ -15,6 +18,18 @@ public class Courier extends User {
 
     public Courier(String id, String name) {
         super(id, name);
+    }
+
+    public boolean isEnableNotification() {
+        return enableNotification;
+    }
+
+    public void enableNotification() {
+        this.enableNotification = true;
+    }
+
+    public void disableNotification() {
+        this.enableNotification = false;
     }
 
     @Override

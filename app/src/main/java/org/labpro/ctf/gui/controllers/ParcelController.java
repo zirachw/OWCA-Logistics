@@ -66,6 +66,12 @@ public class ParcelController {
 
     @FXML
     private void initialize() {
+        appState.getParcelService()
+                .addOnParcelModified(
+                        event -> {
+                            refreshTable();
+                        });
+
         searchField.setLeft(new FontIcon("mdi2m-magnify"));
 
         createBtn.getStyleClass().addAll(Styles.BUTTON_OUTLINED, Styles.SUCCESS);
@@ -83,8 +89,6 @@ public class ParcelController {
                 e -> {
                     applyFilter(searchField.getText(), statusFilter.getValue());
                 });
-
-        allParcels.addAll(appState.getParcelService().getAllParcelsAsList());
 
         // set up table columns
         colParcelId.setCellValueFactory(new PropertyValueFactory<>("id"));
@@ -210,8 +214,7 @@ public class ParcelController {
 
                                                     appState.getParcelService()
                                                             .deleteParcel(p.getId());
-                                                    // remove from master list
-                                                    allParcels.remove(p);
+
                                                 } catch (Exception err) {
                                                     parentController.showNotification(
                                                             "Error!\n\n" + err.getMessage(),
@@ -221,8 +224,6 @@ public class ParcelController {
                                                 parentController.showNotification(
                                                         "Success!\n\nParcel " + pId + " deleted",
                                                         NotificationType.SUCCESS);
-
-                                                refreshTable();
                                             }
                                         });
                                 btnDelete.getStyleClass().addAll(Styles.BUTTON_ICON, Styles.FLAT);
@@ -252,8 +253,8 @@ public class ParcelController {
                     return row;
                 });
 
-        setupPagination();
         pagination.setCurrentPageIndex(0);
+        refreshTable();
     }
 
     private Node createPage(int pageIndex) {
@@ -270,6 +271,8 @@ public class ParcelController {
     }
 
     private void refreshTable() {
+        allParcels.clear();
+        allParcels.addAll(appState.getParcelService().getAllParcelsAsList());
         // recompute pagination & refresh
         int oldIndex = pagination.getCurrentPageIndex();
         setupPagination(); // updates pageCount and factory

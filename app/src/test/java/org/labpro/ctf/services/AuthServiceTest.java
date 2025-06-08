@@ -35,23 +35,19 @@ class AuthServiceTest {
 
     @Test
     void testAuthenticateWithNullInputs() {
-        assertNull(authService.authenticate(null, null));
-        assertNull(authService.authenticate("user", null));
-        assertNull(authService.authenticate(null, "pass"));
+        assertThrows(IllegalArgumentException.class, () -> authService.authenticate(null, null));
+        assertThrows(IllegalArgumentException.class, () -> authService.authenticate("user", null));
+        assertThrows(IllegalArgumentException.class, () -> authService.authenticate(null, "pass"));
     }
 
     @Test
     void testAuthenticateFallbackWithoutUserService() {
-        AuthService fallback = new AuthService();
-        // 1.) Correct dummy credentials
-        User dummy = fallback.authenticate("admin", "password");
-        assertNotNull(dummy);
-        assertTrue(dummy instanceof Admin, "Dummy user should be Admin");
-        assertEquals("admin-id", dummy.getId());
-        assertEquals("Admin User", dummy.getName());
-        // 2.) Incorrect credentials
-        assertNull(fallback.authenticate("admin", "wrong"));
-        assertNull(fallback.authenticate("foo", "password"));
+        User dummy = authService.authenticate("admin", "password");
+        assertNull(dummy);
+
+        // Test with other non-existent credentials
+        assertNull(authService.authenticate("admin", "wrong"));
+        assertNull(authService.authenticate("foo", "password"));
     }
 
     @Test
@@ -87,14 +83,13 @@ class AuthServiceTest {
 
     @Test
     void testSetUserServiceDynamically() {
-        AuthService svc = new AuthService();
-        assertNull(svc.authenticate("alice", "alicepw"));
-        svc.setUserService(userService);
+        assertNull(authService.authenticate("alice", "alicepw"));
         Admin admin = new Admin("dynId", "Dynamic");
         admin.setUsername("dyn");
         admin.setPassword("dynpw");
         userService.createUser(admin);
-        User u = svc.authenticate("dyn", "dynpw");
+
+        User u = authService.authenticate("dyn", "dynpw");
         assertNotNull(u);
         assertEquals("Dynamic", u.getName());
     }

@@ -3,6 +3,8 @@ package org.labpro.ctf.services;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
+import org.labpro.ctf.events.ModifiedEvent;
 import org.labpro.ctf.model.user.User;
 import org.labpro.ctf.repository.UserRepository;
 
@@ -13,6 +15,19 @@ public class UserService {
 
     public UserService(UserRepository userRepo) {
         this.userRepo = userRepo;
+    }
+
+    /**
+     * Register a listener that will be invoked after any add/update/delete on the underlying user
+     * repository.
+     */
+    public void addOnUserModified(Consumer<ModifiedEvent<User>> listener) {
+        userRepo.addOnModified(listener);
+    }
+
+    /** Remove a listener */
+    public void removeOnUserModified(Consumer<ModifiedEvent<User>> listener) {
+        userRepo.removeOnModified(listener);
     }
 
     /** Load and return all users as list. */
@@ -28,13 +43,13 @@ public class UserService {
     }
 
     /** Find by user‐ID. */
-    public User getUserById(String userId) {
+    public User getUserById(String userId) throws IllegalArgumentException {
         userRepo.loadAllAsMap();
         return userRepo.getById(userId);
     }
 
     /** Find by username. */
-    public User findByUsername(String username) {
+    public User findByUsername(String username) throws IllegalArgumentException {
         userRepo.loadAllAsMap();
         return userRepo.getAll().values().stream()
                 .filter(u -> username.equals(u.getUsername()))
@@ -43,7 +58,7 @@ public class UserService {
     }
 
     /** Create a new user. */
-    public void createUser(User user) {
+    public void createUser(User user) throws IllegalArgumentException, IllegalStateException {
         if (user == null || user.getId() == null)
             throw new IllegalArgumentException("user or user.id is null");
         userRepo.loadAllAsMap();
@@ -54,7 +69,7 @@ public class UserService {
     }
 
     /** Update an existing user. */
-    public void updateUser(User user) {
+    public void updateUser(User user) throws IllegalArgumentException, IllegalStateException {
         if (user == null || user.getId() == null)
             throw new IllegalArgumentException("user or user.id is null");
         userRepo.loadAllAsMap();
@@ -65,7 +80,7 @@ public class UserService {
     }
 
     /** Delete a user. */
-    public void deleteUser(String userId) {
+    public void deleteUser(String userId) throws IllegalArgumentException {
         if (userId == null) throw new IllegalArgumentException("userId is null");
         userRepo.loadAllAsMap();
         userRepo.deleteById(userId);

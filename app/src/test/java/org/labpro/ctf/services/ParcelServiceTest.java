@@ -13,6 +13,7 @@ import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.DomesticShipment;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.shipment.ShipmentStatus;
+import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.repository.ParcelRepository;
 import org.labpro.ctf.repository.ShipmentRepository;
 
@@ -36,7 +37,7 @@ class ParcelServiceTest {
         shipmentRepo.setParcelRepository(parcelRepo);
 
         shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
-        parcelService = new ParcelService(parcelRepo, shipmentService);
+        parcelService = new ParcelService(parcelRepo, shipmentRepo);
     }
 
     private DomesticShipment makeShipment() {
@@ -121,11 +122,44 @@ class ParcelServiceTest {
         Optional<Shipment> none = parcelService.findShipmentForParcel(p.getId());
         assertFalse(none.isPresent());
 
+        // Create dummy Courier
+        Courier c1 = new Courier(UUID.randomUUID().toString(), "C1");
+        c1.setUsername("u1");
+        c1.setPassword("p");
+
         DomesticShipment s = makeShipment();
+        s.setAssignedCourier(c1);
         shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p.getId());
         Optional<Shipment> opt = parcelService.findShipmentForParcel(p.getId());
         assertTrue(opt.isPresent());
         assertEquals(s.getId(), opt.get().getId());
+    }
+
+    @Test
+    void testShipmentAfterParcelDeletion() {
+        Parcel p = new Parcel(UUID.randomUUID().toString(), false, 1, 1, 1, 5, "P");
+        parcelService.createParcel(p);
+
+        // Create dummy Courier
+        Courier c1 = new Courier(UUID.randomUUID().toString(), "C1");
+        c1.setUsername("u1");
+        c1.setPassword("p");
+
+        DomesticShipment s = makeShipment();
+        s.setAssignedCourier(c1);
+        shipmentService.createShipment(s);
+        shipmentService.addParcelToShipment(s.getId(), p.getId());
+
+        // Delete the parcel
+        parcelService.deleteParcel(p.getId());
+
+        // Check that the shipment still exists but without the parcel
+        Optional<Shipment> opt = parcelService.findShipmentForParcel(p.getId());
+        assertFalse(opt.isPresent());
+
+        Shipment fetchedShipment = shipmentService.getShipmentById(s.getId());
+        assertNotNull(fetchedShipment);
+        assertFalse(fetchedShipment.getParcels().containsKey(p.getId()));
     }
 }

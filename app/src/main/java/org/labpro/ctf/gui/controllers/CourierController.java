@@ -73,6 +73,12 @@ public class CourierController {
 
     @FXML
     private void initialize() {
+        appState.getCourierService()
+                .addOnUserModified(
+                        event -> {
+                            refreshTable();
+                        });
+
         searchField.setLeft(new FontIcon("mdi2m-magnify"));
 
         createBtn.getStyleClass().addAll(Styles.BUTTON_OUTLINED, Styles.SUCCESS);
@@ -90,8 +96,6 @@ public class CourierController {
                 e -> {
                     applyFilter(searchField.getText(), genderFilter.getValue());
                 });
-
-        allCouriers.addAll(appState.getCourierService().getAllCouriersAsList());
 
         // set up table columns
         colPhoto.setCellValueFactory(new PropertyValueFactory<>("profilePicturePath"));
@@ -269,8 +273,7 @@ public class CourierController {
                                                 try {
 
                                                     appState.getCourierService().deleteCourier(cId);
-                                                    // remove from master list
-                                                    allCouriers.remove(c);
+
                                                 } catch (Exception err) {
                                                     parentController.showNotification(
                                                             "Error!\n\n" + err.getMessage(),
@@ -284,8 +287,6 @@ public class CourierController {
                                                                 + cName
                                                                 + ") deleted",
                                                         NotificationType.SUCCESS);
-
-                                                refreshTable();
                                             }
                                         });
                                 btnDelete.getStyleClass().addAll(Styles.BUTTON_ICON, Styles.FLAT);
@@ -315,8 +316,8 @@ public class CourierController {
                     return row;
                 });
 
-        setupPagination();
         pagination.setCurrentPageIndex(0);
+        refreshTable();
     }
 
     private Node createPage(int pageIndex) {
@@ -338,6 +339,8 @@ public class CourierController {
     }
 
     private void refreshTable() {
+        allCouriers.clear();
+        allCouriers.addAll(appState.getCourierService().getAllCouriersAsList());
         // recompute pagination & refresh
         int oldIndex = pagination.getCurrentPageIndex();
         setupPagination(); // updates pageCount and factory

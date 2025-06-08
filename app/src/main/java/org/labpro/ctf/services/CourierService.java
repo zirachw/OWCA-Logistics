@@ -2,11 +2,14 @@ package org.labpro.ctf.services;
 
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
+import org.labpro.ctf.events.ModifiedEvent;
 import org.labpro.ctf.model.shipment.Shipment;
 import org.labpro.ctf.model.shipment.ShipmentStatus;
 import org.labpro.ctf.model.user.Courier;
 import org.labpro.ctf.model.user.User;
+import org.labpro.ctf.repository.ShipmentRepository;
 import org.labpro.ctf.repository.UserRepository;
 
 /**
@@ -18,11 +21,24 @@ import org.labpro.ctf.repository.UserRepository;
 public class CourierService {
 
     private final UserRepository userRepo;
-    private final ShipmentService shipmentService;
+    private final ShipmentRepository shipmentRepo;
 
-    public CourierService(UserRepository userRepo, ShipmentService shipmentService) {
+    public CourierService(UserRepository userRepo, ShipmentRepository shipmentRepo) {
         this.userRepo = userRepo;
-        this.shipmentService = shipmentService;
+        this.shipmentRepo = shipmentRepo;
+    }
+
+    /**
+     * Register a listener that will be invoked after any add/update/delete on the underlying user
+     * repository.
+     */
+    public void addOnUserModified(Consumer<ModifiedEvent<User>> listener) {
+        userRepo.addOnModified(listener);
+    }
+
+    /** Remove a listener */
+    public void removeOnUserModified(Consumer<ModifiedEvent<User>> listener) {
+        userRepo.removeOnModified(listener);
     }
 
     /** Fetch all users of type Courier */
@@ -43,9 +59,9 @@ public class CourierService {
     }
 
     /** Lookup a single Courier by ID (or null if not found / not a Courier) */
-    public Courier getCourierById(String courierId) {
+    public Courier getCourierById(String courierId) throws IllegalArgumentException {
         if (courierId == null) {
-            throw new IllegalArgumentException("courierId must not be null");
+            throw new IllegalArgumentException("Courier ID must not be null");
         }
         userRepo.loadAllAsMap();
         User u = userRepo.getById(courierId);
@@ -53,73 +69,83 @@ public class CourierService {
     }
 
     /** Create a new courier */
-    public void createCourier(Courier courier) {
+    public void createCourier(Courier courier)
+            throws IllegalArgumentException, IllegalStateException {
         if (courier == null || courier.getId() == null) {
             throw new IllegalArgumentException("Courier and its ID must not be null");
         }
         userRepo.loadAllAsMap();
+
         if (userRepo.getAll().containsKey(courier.getId())) {
-            throw new IllegalStateException("User with ID=" + courier.getId() + " already exists");
+            throw new IllegalStateException("User with ID " + courier.getId() + " already exists");
         }
         userRepo.save(courier);
+
         userRepo.saveAllFromMap();
     }
 
     /** Update an existing courier’s details */
-    public void updateCourier(Courier courier) {
+    public void updateCourier(Courier courier)
+            throws IllegalArgumentException, IllegalStateException {
         if (courier == null || courier.getId() == null) {
             throw new IllegalArgumentException("Courier and its ID must not be null");
         }
+
         userRepo.loadAllAsMap();
+        shipmentRepo.loadAllAsMap();
+
         if (!userRepo.getAll().containsKey(courier.getId())) {
-            throw new IllegalStateException("Cannot update: no user with ID=" + courier.getId());
+            throw new IllegalStateException("Cannot update: no user with ID " + courier.getId());
         }
 
         String courierId = courier.getId();
 
-        Map<String, Shipment> all = shipmentService.getAllShipmentsAsMap();
+        Map<String, Shipment> all = shipmentRepo.getAll();
         for (Shipment s : all.values()) {
             if (courierId.equals(s.getAssignedCourier().getId())) {
                 s.setAssignedCourier(courier);
-                shipmentService.updateShipment(s);
+                shipmentRepo.update(s);
             }
         }
 
         userRepo.update(courier);
+
         userRepo.saveAllFromMap();
+        shipmentRepo.saveAllFromMap();
     }
 
     /**
      * Delete a courier. All shipments assigned to them that are not yet ARRIVED_AT_DESTINATION will
      * be marked FAILED and their courier reference cleared.
      */
-    public void deleteCourier(String courierId) {
+    public void deleteCourier(String courierId) throws IllegalArgumentException {
         if (courierId == null) {
-            throw new IllegalArgumentException("courierId must not be null");
+            throw new IllegalArgumentException("Courier ID must not be null");
         }
 
-        // 1) Load users + shipments
         userRepo.loadAllAsMap();
-        // 2) Remove the courier/user record
+        shipmentRepo.loadAllAsMap();
         userRepo.deleteById(courierId);
-        userRepo.saveAllFromMap();
 
-        // 3) Find and update “in-flight” shipments
-        Map<String, Shipment> all = shipmentService.getAllShipmentsAsMap();
+        Map<String, Shipment> all = shipmentRepo.getAll();
         for (Shipment s : all.values()) {
             if (courierId.equals(s.getAssignedCourier().getId())
                     && s.getStatus() != ShipmentStatus.ARRIVED_AT_DESTINATION) {
-                shipmentService.failShipment(s.getId());
+                s.setStatus(ShipmentStatus.FAILED);
+                shipmentRepo.update(s);
             }
         }
+
+        userRepo.saveAllFromMap();
+        shipmentRepo.saveAllFromMap();
     }
 
-    public List<Shipment> getShipmentsByCourier(String courierId) {
+    public List<Shipment> getShipmentsByCourier(String courierId) throws IllegalArgumentException {
         if (courierId == null) {
-            throw new IllegalArgumentException("courierId must not be null");
+            throw new IllegalArgumentException("Courier ID must not be null");
         }
 
-        return shipmentService.getAllShipmentsAsList().stream()
+        return shipmentRepo.getAll().values().stream()
                 .filter(
                         s ->
                                 s.getAssignedCourier() != null

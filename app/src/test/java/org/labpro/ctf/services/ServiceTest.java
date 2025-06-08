@@ -6,6 +6,7 @@ import java.io.File;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.*;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.io.TempDir;
 import org.labpro.ctf.datastore.DataStorageFactory;
@@ -66,8 +67,8 @@ class ServiceTest {
         userService = new UserService(userRepo);
         authService = new AuthService(userService);
         shipmentService = new ShipmentService(shipmentRepo, parcelRepo);
-        parcelService = new ParcelService(parcelRepo, shipmentService);
-        courierService = new CourierService(userRepo, shipmentService);
+        parcelService = new ParcelService(parcelRepo, shipmentRepo);
+        courierService = new CourierService(userRepo, shipmentRepo);
 
         userRepo.loadAllAsMap();
         parcelRepo.loadAllAsMap();
@@ -150,7 +151,12 @@ class ServiceTest {
 
     @Test
     void testShipmentServiceCreateAndGet() {
+        Courier c = new Courier(generateId(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
         DomesticShipment s = makeShipment("TKN1");
+        s.setAssignedCourier(c);
         shipmentService.createShipment(s);
 
         Shipment got = shipmentService.getShipmentById(s.getId());
@@ -162,8 +168,14 @@ class ServiceTest {
 
     @Test
     void testShipmentServiceFindByTrackingNumber() {
+        Courier c = new Courier(generateId(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
         DomesticShipment s1 = makeShipment("AAA");
         DomesticShipment s2 = makeShipment("BBB");
+        s1.setAssignedCourier(c);
+        s2.setAssignedCourier(c);
         shipmentService.createShipment(s1);
         shipmentService.createShipment(s2);
 
@@ -179,9 +191,14 @@ class ServiceTest {
         Parcel p = new Parcel(generateId(), false, 1, 1, 1, 100, "Box");
         parcelService.createParcel(p);
 
-        DomesticShipment s = makeShipment("ZZZ");
-        shipmentService.createShipment(s);
+        Courier c = new Courier(generateId(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
 
+        DomesticShipment s = makeShipment("ZZZ");
+        s.setAssignedCourier(c);
+
+        shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p.getId());
 
         Parcel p2 = parcelService.getParcelById(p.getId());
@@ -199,7 +216,12 @@ class ServiceTest {
         Parcel p = new Parcel(generateId(), false, 1, 1, 1, 50, "P");
         parcelService.createParcel(p);
 
+        Courier c = new Courier(generateId(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
         DomesticShipment s = makeShipment("RMV");
+        s.setAssignedCourier(c);
         shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p.getId());
 
@@ -215,7 +237,13 @@ class ServiceTest {
         Parcel p = new Parcel(generateId(), false, 1, 1, 1, 200, "P");
         parcelService.createParcel(p);
 
+        Courier c = new Courier(generateId(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
         DomesticShipment s = makeShipment("DEL");
+        s.setAssignedCourier(c);
+
         shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p.getId());
 
@@ -233,7 +261,13 @@ class ServiceTest {
         Parcel p = new Parcel(generateId(), false, 1, 1, 1, 10, "X");
         parcelService.createParcel(p);
 
+        Courier c = new Courier(generateId(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
         DomesticShipment s = makeShipment("LCK");
+        s.setAssignedCourier(c);
+
         shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p.getId());
 
@@ -245,7 +279,14 @@ class ServiceTest {
     void testParcelServiceFindShipmentForParcel() {
         Parcel p = new Parcel(generateId(), false, 1, 1, 1, 5, "X");
         parcelService.createParcel(p);
+
+        Courier c = new Courier(generateId(), "C1");
+        c.setUsername("c1");
+        c.setPassword("pw");
+
         DomesticShipment s = makeShipment("FND");
+        s.setAssignedCourier(c);
+
         shipmentService.createShipment(s);
         shipmentService.addParcelToShipment(s.getId(), p.getId());
 
@@ -261,7 +302,6 @@ class ServiceTest {
         Courier c = new Courier(generateId(), "C1");
         c.setUsername("c1");
         c.setPassword("pw");
-        userService.createUser(c);
 
         DomesticShipment s = makeShipment("CG1");
         s.setAssignedCourier(c);
@@ -289,11 +329,16 @@ class ServiceTest {
         shipmentService.createShipment(s1);
 
         DomesticShipment s2 = makeShipment("T2");
+        s2.setAssignedCourier(c);
         shipmentService.createShipment(s2);
 
         List<Shipment> list = courierService.getShipmentsByCourier(c.getId());
-        assertEquals(1, list.size());
-        assertEquals(s1.getId(), list.get(0).getId());
+        assertEquals(2, list.size());
+
+        // Verify both shipments are returned
+        Set<String> shipmentIds = list.stream().map(Shipment::getId).collect(Collectors.toSet());
+        assertTrue(shipmentIds.contains(s1.getId()));
+        assertTrue(shipmentIds.contains(s2.getId()));
     }
 
     // ---- helpers ----
