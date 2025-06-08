@@ -17,6 +17,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.control.Alert.AlertType;
@@ -379,6 +380,9 @@ public class ShipmentController {
                             private final HBox container = new HBox(8, btnEdit, btnDelete);
 
                             {
+                                container.setAlignment(Pos.CENTER_LEFT);
+                                setAlignment(Pos.CENTER);
+
                                 btnEdit.setOnAction(
                                         e -> {
                                             Shipment s = getTableView().getItems().get(getIndex());

@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import atlantafx.base.controls.CustomTextField?>
 <?import atlantafx.base.controls.ModalPane?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Pagination?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -27,9 +33,42 @@
                         <FontIcon iconLiteral="mdi2t-truck-fast-outline" iconSize="18" wrappingWidth="24.0" />
                      </graphic>
                   </Label>
+                  <HBox spacing="16.0">
+                     <padding>
+                        <Insets bottom="0" left="0" right="0" top="16.0" />
+                     </padding>
+                     <children>
+                        <CustomTextField fx:id="searchField" prefWidth="240.0" promptText="Search" />
+                        <ComboBox fx:id="typeFilter" prefWidth="220.0" promptText="Shipment Type" />
+                        <ComboBox fx:id="statusFilter" prefWidth="220.0" promptText="Shipment Status" />
+                     </children>
+                  </HBox>
                </children>
             </VBox>
          </top>
+         <center>
+            <VBox maxWidth="1056.0" spacing="8" BorderPane.alignment="TOP_LEFT">
+               <padding>
+                  <Insets top="16.0" />
+               </padding>
+               <children>
+                  <TableView fx:id="tableView" maxHeight="440.0" maxWidth="1056.0" prefHeight="400.0" prefWidth="1040.0" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colTracking" prefWidth="160.0" text="Tracking Number" />
+                        <TableColumn fx:id="colDestination" prefWidth="220.0" text="Destination" />
+                        <TableColumn fx:id="colType" prefWidth="110.0" text="Type" />
+                        <TableColumn fx:id="colCreated" prefWidth="120.0" text="Date Created" />
+                        <TableColumn fx:id="colStatus" prefWidth="180.0" text="Status" />
+                        <TableColumn fx:id="colAction" prefWidth="250.0" text="Action" />
+                     </columns>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </TableView>
+                  <Pagination fx:id="pagination" maxPageIndicatorCount="5" />
+               </children>
+            </VBox>
+         </center>
       </BorderPane>
    </children>
 </StackPane>
