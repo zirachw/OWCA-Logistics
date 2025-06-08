@@ -88,6 +88,8 @@ public class SettingsController {
             return;
         }
 
+        String jarPath = selectedJar.getAbsolutePath();
+
         try {
             URL jarUrl = selectedJar.toURI().toURL();
             URLClassLoader pluginLoader =
@@ -112,8 +114,8 @@ public class SettingsController {
                     // Register the plugin
                     parentController.registerPluginInstance(plugin);
 
-                    // Add to app state
-                    appState.addPlugin(plugin);
+                    // Add to app state with JAR path for persistence
+                    appState.addPlugin(plugin, jarPath);
 
                     if (loadedPlugins.length() > 0) {
                         loadedPlugins.append(", ");
@@ -243,12 +245,12 @@ public class SettingsController {
             throw new IllegalStateException("AppState is not initialized");
         }
 
-        // Remove from app state
-        appState.getLoadedPlugins().removeIf(plugin -> pluginName.equals(plugin.getPluginName()));
+        // Remove from app state (this will also update persistence)
+        appState.removePlugin(pluginName);
 
         // Remove from parent controller (sidebar and screen controller)
         if (parentController != null) {
-            // parentController.unregisterPlugin(pluginName);
+            parentController.unregisterPlugin(pluginName);
         }
     }
 }
