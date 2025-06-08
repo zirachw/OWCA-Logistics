@@ -29,9 +29,9 @@ class ServiceTest {
 
     @TempDir Path tempDir;
 
-    private DataStoreAdapter<User, Map<String, User>> userAdapter;
-    private DataStoreAdapter<Shipment, Map<String, Shipment>> shipmentAdapter;
-    private DataStoreAdapter<Parcel, Map<String, Parcel>> parcelAdapter;
+    private DataStoreAdapter<User> userAdapter;
+    private DataStoreAdapter<Shipment> shipmentAdapter;
+    private DataStoreAdapter<Parcel> parcelAdapter;
 
     private UserRepository userRepo;
     private ParcelRepository parcelRepo;

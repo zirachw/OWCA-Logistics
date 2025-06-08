@@ -7,10 +7,12 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.Map;
 import org.labpro.ctf.datastore.serializers.PathDeserializer;
 import org.labpro.ctf.datastore.serializers.PathSerializer;
+import org.labpro.ctf.model.Identifiable;
 
-public class JsonAdapter<T, S> implements DataStoreAdapter<T, S> {
+public class JsonAdapter<T extends Identifiable> implements DataStoreAdapter<T> {
     private final File file;
     private final ObjectMapper mapper;
     private final Class<T> clazz;
@@ -34,17 +36,14 @@ public class JsonAdapter<T, S> implements DataStoreAdapter<T, S> {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
-    public S loadAll() throws Exception {
+    public Map<String, T> loadAll() throws Exception {
         try {
             if (!file.exists()) {
-                return (S) new HashMap<String, T>();
+                return new HashMap<>();
             }
-            return (S)
-                    mapper.readValue(
-                            file,
-                            mapper.getTypeFactory()
-                                    .constructMapType(HashMap.class, String.class, clazz));
+            return mapper.readValue(
+                    file,
+                    mapper.getTypeFactory().constructMapType(HashMap.class, String.class, clazz));
         } catch (IOException e) {
             throw new Exception(
                     "[Loading Error] - Failed to load JSON from " + file.getAbsolutePath());
@@ -52,7 +51,7 @@ public class JsonAdapter<T, S> implements DataStoreAdapter<T, S> {
     }
 
     @Override
-    public void saveAll(S entities) throws Exception {
+    public void saveAll(Map<String, T> entities) throws Exception {
         try {
             mapper.writerWithDefaultPrettyPrinter().writeValue(file, entities);
         } catch (IOException e) {

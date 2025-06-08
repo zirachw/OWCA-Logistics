@@ -1,7 +1,6 @@
 package org.labpro.ctf.gui;
 
 import atlantafx.base.theme.PrimerDark;
-import java.util.Map;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -20,13 +19,13 @@ public class MainApp extends Application {
     public void start(Stage primaryStage) throws Exception {
         AppState appState = AppState.getInstance();
 
-        DataStoreAdapter<Shipment, Map<String, Shipment>> shipmentAdapter =
+        DataStoreAdapter<Shipment> shipmentAdapter =
                 DataStorageFactory.createAdapter(
                         "data/JSON/shipments.json", Shipment.class, StorageFormat.JSON);
-        DataStoreAdapter<User, Map<String, User>> userAdapter =
+        DataStoreAdapter<User> userAdapter =
                 DataStorageFactory.createAdapter(
                         "data/JSON/users.json", User.class, StorageFormat.JSON);
-        DataStoreAdapter<Parcel, Map<String, Parcel>> parcelAdapter =
+        DataStoreAdapter<Parcel> parcelAdapter =
                 DataStorageFactory.createAdapter(
                         "data/JSON/parcels.json", Parcel.class, StorageFormat.JSON);
 

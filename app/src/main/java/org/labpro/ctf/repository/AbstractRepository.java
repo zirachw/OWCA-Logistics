@@ -21,11 +21,11 @@ import org.labpro.ctf.model.Identifiable;
  */
 public abstract class AbstractRepository<T extends Identifiable> implements Repository<T> {
 
-    private final DataStoreAdapter<T, Map<String, T>> adapter;
+    private final DataStoreAdapter<T> adapter;
     private Map<String, T> entityMap;
     private final List<Consumer<ModifiedEvent<T>>> listeners = new ArrayList<>();
 
-    public AbstractRepository(DataStoreAdapter<T, Map<String, T>> adapter) {
+    public AbstractRepository(DataStoreAdapter<T> adapter) {
         assert adapter != null : "DataStoreAdapter must not be null";
         this.adapter = adapter;
         this.entityMap = new HashMap<>();

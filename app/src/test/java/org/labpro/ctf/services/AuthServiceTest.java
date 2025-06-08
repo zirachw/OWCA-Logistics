@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
 import java.time.LocalDate;
-import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -26,7 +25,7 @@ class AuthServiceTest {
     void setUp(@TempDir Path tempDir) throws Exception {
         // Prepare a real UserService backed by in-memory adapter
         String userFile = tempDir.resolve("users_test.json").toString();
-        DataStoreAdapter<User, Map<String, User>> userAdapter =
+        DataStoreAdapter<User> userAdapter =
                 DataStorageFactory.createAdapter(userFile, User.class, StorageFormat.JSON);
         UserRepository userRepo = new UserRepository(userAdapter);
         userService = new UserService(userRepo);

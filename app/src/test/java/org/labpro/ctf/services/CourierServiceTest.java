@@ -33,13 +33,13 @@ class CourierServiceTest {
         String parcelFile = tempDir.resolve("parcels_test.json").toString();
         String shipmentFile = tempDir.resolve("shipments_test.json").toString();
 
-        DataStoreAdapter<User, Map<String, User>> userAdapter =
+        DataStoreAdapter<User> userAdapter =
                 DataStorageFactory.createAdapter(
                         userFile, org.labpro.ctf.model.user.User.class, StorageFormat.JSON);
-        DataStoreAdapter<Parcel, Map<String, Parcel>> parcelAdapter =
+        DataStoreAdapter<Parcel> parcelAdapter =
                 DataStorageFactory.createAdapter(
                         parcelFile, org.labpro.ctf.model.parcel.Parcel.class, StorageFormat.JSON);
-        DataStoreAdapter<Shipment, Map<String, Shipment>> shipmentAdapter =
+        DataStoreAdapter<Shipment> shipmentAdapter =
                 DataStorageFactory.createAdapter(shipmentFile, Shipment.class, StorageFormat.JSON);
 
         UserRepository userRepo = new UserRepository(userAdapter);
