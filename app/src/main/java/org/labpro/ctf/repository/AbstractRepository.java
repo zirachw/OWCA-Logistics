@@ -25,11 +25,11 @@ public abstract class AbstractRepository<T extends Identifiable> implements Repo
         entityMap = new HashMap<String, T>();
     }
 
-    public void loadAllAsMap() {
+    public void loadAllAsMap() throws Exception {
         entityMap = adapter.loadAll();
     }
 
-    public void saveAllFromMap() {
+    public void saveAllFromMap() throws Exception {
         assert entityMap != null : "map must not be null";
         adapter.saveAll(entityMap);
     }

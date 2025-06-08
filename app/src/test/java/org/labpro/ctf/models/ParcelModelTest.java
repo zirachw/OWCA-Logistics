@@ -24,7 +24,7 @@ class ParcelModelTest {
     }
 
     @Test
-    void testParameterizedConstructorAndGetters() {
+    void testParameterizedConstructorAndGetters() throws Exception {
         Parcel p = new Parcel("p1", true, 10.0, 20.0, 30.0, 500.0, "Box");
         assertEquals("p1", p.getId());
         assertTrue(p.getStatus(), "Status should be REGISTERED");
@@ -39,7 +39,7 @@ class ParcelModelTest {
     }
 
     @Test
-    void testSettersModifyState() {
+    void testSettersModifyState() throws Exception {
         Parcel p = new Parcel();
         p.setId("x1");
         p.setStatus(true);
@@ -59,7 +59,7 @@ class ParcelModelTest {
     }
 
     @Test
-    void testToStringContainsAllFields() {
+    void testToStringContainsAllFields() throws Exception {
         Parcel p = new Parcel("pid", false, 1.1, 2.2, 3.3, 100.0, "TypeA");
         String s = p.toString();
         assertAll(
@@ -73,7 +73,7 @@ class ParcelModelTest {
     }
 
     @Test
-    void testEqualsAndHashCode() {
+    void testEqualsAndHashCode() throws Exception {
         Parcel p1 = new Parcel("id1", true, 2.0, 3.0, 4.0, 10.0, "T");
         Parcel p2 = new Parcel("id1", true, 2.0, 3.0, 4.0, 10.0, "T");
         Parcel p3 = new Parcel("id2", true, 2.0, 3.0, 4.0, 10.0, "T");
@@ -89,7 +89,7 @@ class ParcelModelTest {
     }
 
     @Test
-    void testEqualsWithDifferentStatusDimensionWeightType() {
+    void testEqualsWithDifferentStatusDimensionWeightType() throws Exception {
         Parcel base = new Parcel("id", true, 2.0, 2.0, 2.0, 5.0, "A");
         assertNotEquals(base, new Parcel("id", false, 2.0, 2.0, 2.0, 5.0, "A"));
         assertNotEquals(base, new Parcel("id", true, 1.0, 2.0, 2.0, 5.0, "A"));
@@ -100,7 +100,7 @@ class ParcelModelTest {
     }
 
     @Test
-    void testHashCodeConsistency() {
+    void testHashCodeConsistency() throws Exception {
         Parcel p = new Parcel("h1", false, 1, 1, 1, 1, "X");
         int h1 = p.hashCode();
         int h2 = p.hashCode();

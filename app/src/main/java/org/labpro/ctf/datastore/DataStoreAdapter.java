@@ -17,12 +17,12 @@ public interface DataStoreAdapter<T extends Identifiable> {
      *
      * @return a map of entities, keyed by their ID
      */
-    Map<String, T> loadAll();
+    Map<String, T> loadAll() throws Exception;
 
     /**
      * Saves all entities to the data store.
      *
      * @param entities the map of entities to save, keyed by their ID
      */
-    void saveAll(Map<String, T> entities);
+    void saveAll(Map<String, T> entities) throws Exception;
 }

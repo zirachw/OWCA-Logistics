@@ -35,7 +35,8 @@ public class UserBuilder implements Builder<User> {
             String password,
             Gender gender,
             LocalDate birthDate,
-            Path profilePicturePath) {
+            Path profilePicturePath)
+            throws Exception {
         if ("ADMIN".equals(userType)) {
             Admin admin = new Admin(createId(), name);
             admin.setUsername(username);
@@ -53,11 +54,11 @@ public class UserBuilder implements Builder<User> {
             courier.setProfilePicturePath(profilePicturePath);
             return courier;
         } else {
-            throw new IllegalArgumentException("Invalid user type: " + userType);
+            throw new Exception("[User Error] - Invalid user type: " + userType);
         }
     }
 
-    public String createId() {
+    public String createId() throws Exception {
         List<User> allUsers = userService.getAllUsersAsList();
         int maxId = 0;
 
@@ -68,7 +69,7 @@ public class UserBuilder implements Builder<User> {
                     maxId = currentId;
                 }
             } catch (NumberFormatException e) {
-                continue;
+                throw new Exception("[User Error] - Invalid ID format for user: " + user.getId());
             }
         }
 

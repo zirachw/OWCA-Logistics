@@ -8,18 +8,18 @@ public class AuthService {
 
     private UserService userService;
 
-    public AuthService(UserService userService) throws IllegalArgumentException {
+    public AuthService(UserService userService) throws Exception {
         if (userService == null) {
-            throw new IllegalArgumentException("UserService cannot be null");
+            throw new Exception("[User Error] - Failed to Authenticate");
         }
         this.userService = userService;
     }
 
     public AuthService() {}
 
-    public void setUserService(UserService userService) throws IllegalArgumentException {
+    public void setUserService(UserService userService) throws Exception {
         if (userService == null) {
-            throw new IllegalArgumentException("UserService cannot be null");
+            throw new Exception("[User Error] - Failed to Authenticate");
         }
         this.userService = userService;
     }
@@ -27,9 +27,9 @@ public class AuthService {
     /**
      * @return the authenticated User, or null if credentials fail
      */
-    public User authenticate(String username, String password) throws IllegalArgumentException {
+    public User authenticate(String username, String password) throws Exception {
         if (username == null || password == null) {
-            throw new IllegalArgumentException("Username and password cannot be null");
+            throw new Exception("[User Error] - Failed to Authenticate");
         }
 
         User u = userService.findByUsername(username);

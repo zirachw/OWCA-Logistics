@@ -6,6 +6,10 @@ import javafx.fxml.FXML;
 public class CourierController {
     private MainController parentController;
 
+    public MainController getParentController() {
+        return parentController;
+    }
+
     // If you need to communicate with MainController (e.g. to collapse sidebar), call
     // parentController methods
     public void setParentController(MainController parentController) {

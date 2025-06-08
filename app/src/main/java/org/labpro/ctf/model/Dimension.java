@@ -22,25 +22,33 @@ public class Dimension {
      * @param length Length in centimeters (must be > 0)
      * @param width Width in centimeters (must be > 0)
      * @param height Height in centimeters (must be > 0)
-     * @throws IllegalArgumentException if any dimension is invalid
+     * @throws Exception if any dimension is invalid
      */
-    public Dimension(double length, double width, double height) {
-        setLength(length);
-        setWidth(width);
-        setHeight(height);
+    public Dimension(double length, double width, double height) throws Exception {
+        try {
+            setLength(length);
+            setWidth(width);
+            setHeight(height);
+        } catch (IllegalArgumentException e) {
+            throw new Exception("[Dimension Error] - " + e.getMessage());
+        }
     }
 
     /**
      * Copy constructor
      *
      * @param other Dimension to copy from
-     * @throws NullPointerException if other is null
+     * @throws Exception if other is null
      */
-    public Dimension(Dimension other) {
-        validateNotNull(other, "Cannot copy from null dimension");
-        this.length = other.length;
-        this.width = other.width;
-        this.height = other.height;
+    public Dimension(Dimension other) throws Exception {
+        try {
+            validateNotNull(other, "Cannot copy from null dimension");
+            setLength(other.length);
+            setWidth(other.width);
+            setHeight(other.height);
+        } catch (IllegalArgumentException | NullPointerException e) {
+            throw new Exception("[Dimension Error] - Failed to copy dimension");
+        }
     }
 
     /**
@@ -50,7 +58,8 @@ public class Dimension {
      * @param dimensionName Name of the dimension for error messages
      * @throws IllegalArgumentException if value is invalid
      */
-    private void validateDimension(double value, String dimensionName) {
+    private void validateDimension(double value, String dimensionName)
+            throws IllegalArgumentException {
         if (Double.isNaN(value)) {
             throw new IllegalArgumentException(dimensionName + " cannot be NaN");
         }
@@ -69,7 +78,7 @@ public class Dimension {
      * @param message Error message if null
      * @throws NullPointerException if object is null
      */
-    private void validateNotNull(Object obj, String message) {
+    private void validateNotNull(Object obj, String message) throws NullPointerException {
         if (obj == null) {
             throw new NullPointerException(message);
         }
@@ -89,17 +98,17 @@ public class Dimension {
     }
 
     // Setters
-    public void setLength(double length) {
+    public void setLength(double length) throws IllegalArgumentException {
         validateDimension(length, "Length");
         this.length = length;
     }
 
-    public void setWidth(double width) {
+    public void setWidth(double width) throws IllegalArgumentException {
         validateDimension(width, "Width");
         this.width = width;
     }
 
-    public void setHeight(double height) {
+    public void setHeight(double height) throws IllegalArgumentException {
         validateDimension(height, "Height");
         this.height = height;
     }
@@ -132,7 +141,7 @@ public class Dimension {
      *
      * @return New Dimension instance with same values
      */
-    public Dimension copy() {
+    public Dimension copy() throws Exception {
         return new Dimension(this.length, this.width, this.height);
     }
 }
