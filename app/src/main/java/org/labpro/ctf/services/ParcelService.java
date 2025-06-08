@@ -41,7 +41,7 @@ public class ParcelService {
      * @param parcelId the ID to look up
      * @return the Parcel, or null if none found
      */
-    public Parcel getParcelById(String parcelId) {
+    public Parcel getParcelById(String parcelId) throws IllegalArgumentException {
         if (parcelId == null) {
             throw new IllegalArgumentException("parcelId must not be null");
         }
@@ -54,7 +54,7 @@ public class ParcelService {
      *
      * @param parcel must have non‐null ID and not already exist
      */
-    public void createParcel(Parcel parcel) {
+    public void createParcel(Parcel parcel) throws IllegalArgumentException, IllegalStateException {
         if (parcel == null || parcel.getId() == null) {
             throw new IllegalArgumentException("Parcel and its ID must not be null");
         }
@@ -70,7 +70,7 @@ public class ParcelService {
      * Update an existing parcel’s details. Not allowed if that parcel is already part of any
      * shipment that has a courier assigned.
      */
-    public void updateParcel(Parcel updatedParcel) {
+    public void updateParcel(Parcel updatedParcel) throws IllegalArgumentException, IllegalStateException {
         if (updatedParcel == null || updatedParcel.getId() == null) {
             throw new IllegalArgumentException("Parcel and its ID must not be null");
         }
@@ -97,9 +97,9 @@ public class ParcelService {
     /**
      * Delete a parcel outright. If it’s part of a shipment, it will simply be gone from both ends.
      */
-    public void deleteParcel(String parcelId) {
+    public void deleteParcel(String parcelId) throws IllegalArgumentException {
         if (parcelId == null) {
-            throw new IllegalArgumentException("parcelId must not be null");
+            throw new IllegalArgumentException("Parcel ID must not be null");
         }
 
         parcelRepo.loadAllAsMap();
@@ -121,9 +121,9 @@ public class ParcelService {
      * @param parcelId the parcel ID to search for
      * @return an Optional containing the Shipment, or empty if unassigned
      */
-    public Optional<Shipment> findShipmentForParcel(String parcelId) {
+    public Optional<Shipment> findShipmentForParcel(String parcelId) throws IllegalArgumentException {
         if (parcelId == null) {
-            throw new IllegalArgumentException("parcelId must not be null");
+            throw new IllegalArgumentException("Parcel ID must not be null");
         }
 
         for (Shipment s : shipmentService.getAllShipmentsAsMap().values()) {

@@ -43,9 +43,9 @@ public class CourierService {
     }
 
     /** Lookup a single Courier by ID (or null if not found / not a Courier) */
-    public Courier getCourierById(String courierId) {
+    public Courier getCourierById(String courierId) throws IllegalArgumentException {
         if (courierId == null) {
-            throw new IllegalArgumentException("courierId must not be null");
+            throw new IllegalArgumentException("Courier ID must not be null");
         }
         userRepo.loadAllAsMap();
         User u = userRepo.getById(courierId);
@@ -53,26 +53,28 @@ public class CourierService {
     }
 
     /** Create a new courier */
-    public void createCourier(Courier courier) {
+    public void createCourier(Courier courier)
+            throws IllegalArgumentException, IllegalStateException {
         if (courier == null || courier.getId() == null) {
             throw new IllegalArgumentException("Courier and its ID must not be null");
         }
         userRepo.loadAllAsMap();
         if (userRepo.getAll().containsKey(courier.getId())) {
-            throw new IllegalStateException("User with ID=" + courier.getId() + " already exists");
+            throw new IllegalStateException("User with ID " + courier.getId() + " already exists");
         }
         userRepo.save(courier);
         userRepo.saveAllFromMap();
     }
 
     /** Update an existing courier’s details */
-    public void updateCourier(Courier courier) {
+    public void updateCourier(Courier courier)
+            throws IllegalArgumentException, IllegalStateException {
         if (courier == null || courier.getId() == null) {
             throw new IllegalArgumentException("Courier and its ID must not be null");
         }
         userRepo.loadAllAsMap();
         if (!userRepo.getAll().containsKey(courier.getId())) {
-            throw new IllegalStateException("Cannot update: no user with ID=" + courier.getId());
+            throw new IllegalStateException("Cannot update: no user with ID " + courier.getId());
         }
 
         String courierId = courier.getId();
@@ -93,9 +95,9 @@ public class CourierService {
      * Delete a courier. All shipments assigned to them that are not yet ARRIVED_AT_DESTINATION will
      * be marked FAILED and their courier reference cleared.
      */
-    public void deleteCourier(String courierId) {
+    public void deleteCourier(String courierId) throws IllegalArgumentException {
         if (courierId == null) {
-            throw new IllegalArgumentException("courierId must not be null");
+            throw new IllegalArgumentException("Courier ID must not be null");
         }
 
         // 1) Load users + shipments
@@ -114,9 +116,9 @@ public class CourierService {
         }
     }
 
-    public List<Shipment> getShipmentsByCourier(String courierId) {
+    public List<Shipment> getShipmentsByCourier(String courierId) throws IllegalArgumentException {
         if (courierId == null) {
-            throw new IllegalArgumentException("courierId must not be null");
+            throw new IllegalArgumentException("Courier ID must not be null");
         }
 
         return shipmentService.getAllShipmentsAsList().stream()

@@ -28,13 +28,13 @@ public class UserService {
     }
 
     /** Find by user‐ID. */
-    public User getUserById(String userId) {
+    public User getUserById(String userId) throws IllegalArgumentException {
         userRepo.loadAllAsMap();
         return userRepo.getById(userId);
     }
 
     /** Find by username. */
-    public User findByUsername(String username) {
+    public User findByUsername(String username) throws IllegalArgumentException {
         userRepo.loadAllAsMap();
         return userRepo.getAll().values().stream()
                 .filter(u -> username.equals(u.getUsername()))
@@ -43,7 +43,7 @@ public class UserService {
     }
 
     /** Create a new user. */
-    public void createUser(User user) {
+    public void createUser(User user) throws IllegalArgumentException, IllegalStateException {
         if (user == null || user.getId() == null)
             throw new IllegalArgumentException("user or user.id is null");
         userRepo.loadAllAsMap();
@@ -54,7 +54,7 @@ public class UserService {
     }
 
     /** Update an existing user. */
-    public void updateUser(User user) {
+    public void updateUser(User user) throws IllegalArgumentException, IllegalStateException {
         if (user == null || user.getId() == null)
             throw new IllegalArgumentException("user or user.id is null");
         userRepo.loadAllAsMap();
@@ -65,7 +65,7 @@ public class UserService {
     }
 
     /** Delete a user. */
-    public void deleteUser(String userId) {
+    public void deleteUser(String userId) throws IllegalArgumentException {
         if (userId == null) throw new IllegalArgumentException("userId is null");
         userRepo.loadAllAsMap();
         userRepo.deleteById(userId);
