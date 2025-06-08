@@ -63,6 +63,8 @@ class AuthServiceTest {
         Courier courier = new Courier("idC", "Courier Bob");
         courier.setUsername("bob");
         courier.setPassword("bobpw");
+        courier.setGender(Gender.MALE);
+        courier.setBirthDate(LocalDate.of(1985, 5, 15));
         userService.createUser(courier);
 
         // 2.) Successful auth
@@ -87,6 +89,7 @@ class AuthServiceTest {
         Admin admin = new Admin("dynId", "Dynamic");
         admin.setUsername("dyn");
         admin.setPassword("dynpw");
+        admin.setBirthDate(LocalDate.of(1992, 3, 10));
         userService.createUser(admin);
 
         User u = authService.authenticate("dyn", "dynpw");

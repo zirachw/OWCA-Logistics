@@ -3,6 +3,7 @@ package org.labpro.ctf.services;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.util.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -10,6 +11,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.labpro.ctf.datastore.DataStorageFactory;
 import org.labpro.ctf.datastore.DataStoreAdapter;
 import org.labpro.ctf.datastore.StorageFormat;
+import org.labpro.ctf.model.Address;
 import org.labpro.ctf.model.parcel.Parcel;
 import org.labpro.ctf.model.shipment.DomesticShipment;
 import org.labpro.ctf.model.shipment.Shipment;
@@ -60,20 +62,26 @@ class CourierServiceTest {
         return UUID.randomUUID().toString();
     }
 
-    private DomesticShipment makeShipment(String tn) {
+    private DomesticShipment makeShipment(String tn) throws Exception {
         return new DomesticShipment(
                 generateId(),
                 tn,
-                null,
-                null,
+                new Address(
+                        "Sender Street", "Sender City", "Sender State", "12345", "Sender Country"),
+                new Address(
+                        "Receiver Street",
+                        "Receiver City",
+                        "Receiver State",
+                        "67890",
+                        "Receiver Country"),
                 new HashMap<>(),
                 ShipmentStatus.PROCESSING,
                 new Date(),
                 new Date(),
                 "Sndr",
-                "000",
+                "000000000000",
                 "Rcpt",
-                "111");
+                "111111111111");
     }
 
     @Test
@@ -84,9 +92,13 @@ class CourierServiceTest {
         Courier c1 = new Courier(generateId(), "C1");
         c1.setUsername("u1");
         c1.setPassword("p");
+        c1.setBirthDate(LocalDate.of(1980, 1, 1));
+
         Admin a1 = new Admin(generateId(), "A1");
         a1.setUsername("u2");
         a1.setPassword("p");
+        a1.setBirthDate(LocalDate.of(1975, 1, 1));
+
         courierService.createCourier(c1);
         userService.createUser(a1);
 
@@ -107,6 +119,7 @@ class CourierServiceTest {
         Courier c = new Courier(generateId(), "C2");
         c.setUsername("u2");
         c.setPassword("p");
+        c.setBirthDate(LocalDate.of(1982, 6, 15));
         courierService.createCourier(c);
         Courier fetched = courierService.getCourierById(c.getId());
         assertNotNull(fetched);
@@ -122,6 +135,7 @@ class CourierServiceTest {
         Courier c = new Courier(generateId(), "C3");
         c.setUsername("u3");
         c.setPassword("p");
+        c.setBirthDate(LocalDate.of(1983, 7, 20));
         courierService.createCourier(c);
         assertThrows(Exception.class, () -> courierService.createCourier(c));
     }
@@ -135,6 +149,7 @@ class CourierServiceTest {
         Courier c = new Courier(generateId(), "C4");
         c.setUsername("u4");
         c.setPassword("p");
+        c.setBirthDate(LocalDate.of(1984, 8, 25));
         assertThrows(Exception.class, () -> courierService.updateCourier(c));
 
         courierService.createCourier(c);
@@ -151,6 +166,7 @@ class CourierServiceTest {
         Courier c = new Courier(generateId(), "C5");
         c.setUsername("u5");
         c.setPassword("p");
+        c.setBirthDate(LocalDate.of(1985, 9, 30));
         courierService.createCourier(c);
 
         DomesticShipment s1 = makeShipment("S1");
@@ -185,9 +201,13 @@ class CourierServiceTest {
         Courier c1 = new Courier(generateId(), "C6");
         c1.setUsername("u6");
         c1.setPassword("p");
+        c1.setBirthDate(LocalDate.of(1986, 10, 5));
+
         Courier c2 = new Courier(generateId(), "C7");
         c2.setUsername("u7");
         c2.setPassword("p");
+        c2.setBirthDate(LocalDate.of(1987, 11, 10));
+
         courierService.createCourier(c1);
         courierService.createCourier(c2);
 

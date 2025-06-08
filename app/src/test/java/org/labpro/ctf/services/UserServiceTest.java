@@ -3,6 +3,7 @@ package org.labpro.ctf.services;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,11 +43,13 @@ class UserServiceTest {
         Admin a = new Admin("idA", "Alice");
         a.setUsername("alice");
         a.setPassword("pwA");
+        a.setBirthDate(LocalDate.of(1990, 1, 1));
         userService.createUser(a);
 
         Courier c = new Courier("idC", "Courier Bob");
         c.setUsername("bob");
         c.setPassword("pwB");
+        c.setBirthDate(LocalDate.of(1985, 1, 1));
         userService.createUser(c);
 
         list = userService.getAllUsersAsList();
@@ -60,6 +63,7 @@ class UserServiceTest {
         Admin a = new Admin("idA", "Alice");
         a.setUsername("alice");
         a.setPassword("pwA");
+        a.setBirthDate(LocalDate.of(1992, 3, 15));
         userService.createUser(a);
 
         // 1.) Get by ID
@@ -89,6 +93,7 @@ class UserServiceTest {
         Admin a = new Admin("dup", "Dup");
         a.setUsername("dup");
         a.setPassword("pw");
+        a.setBirthDate(LocalDate.of(1988, 7, 20));
         userService.createUser(a);
         assertThrows(Exception.class, () -> userService.createUser(a));
     }
@@ -103,12 +108,14 @@ class UserServiceTest {
 
         // 2.) Not found
         Admin a = new Admin("no", "No");
+        a.setBirthDate(LocalDate.of(1985, 4, 10));
         assertThrows(Exception.class, () -> userService.updateUser(a));
 
         // 3.) Successful update
         Admin b = new Admin("idB", "Bob");
         b.setUsername("bob");
         b.setPassword("pwB");
+        b.setBirthDate(LocalDate.of(1987, 6, 25));
         userService.createUser(b);
         b.setName("Bobby");
         userService.updateUser(b);
@@ -122,6 +129,7 @@ class UserServiceTest {
         Admin a = new Admin("idD", "Del");
         a.setUsername("del");
         a.setPassword("pwD");
+        a.setBirthDate(LocalDate.of(1986, 8, 30));
         userService.createUser(a);
         assertNotNull(userService.getUserById("idD"));
         userService.deleteUser("idD");

@@ -23,7 +23,7 @@ class SearchFeatureTest {
     private InternationalShipment internationalShipment2;
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws Exception {
         // Setup test data
         Address jakartaAddress =
                 new Address("Jl. Sudirman No. 1", "Jakarta", "DKI Jakarta", "12190", "Indonesia");
@@ -605,7 +605,7 @@ class SearchFeatureTest {
 
         @Test
         @DisplayName("Should add shipment")
-        void testAddShipment() {
+        void testAddShipment() throws Exception {
             int initialSize = searcher.getTotalShipments();
             DomesticShipment newShipment =
                     new DomesticShipment(
@@ -618,9 +618,9 @@ class SearchFeatureTest {
                             new Date(),
                             new Date(),
                             "Test Sender",
-                            "123456789",
+                            "012345678910",
                             "Test Recipient",
-                            "987654321");
+                            "109876543210");
 
             searcher.addShipment(newShipment);
 
@@ -780,23 +780,6 @@ class SearchFeatureTest {
             assertFalse(strategy.isApplicable(criteria));
             Collection<Shipment> results = strategy.apply(testShipments, criteria);
             assertEquals(testShipments.size(), results.size());
-        }
-
-        @Test
-        @DisplayName("Should handle shipments with null fields")
-        void testShipmentsWithNullFields() {
-            Shipment shipmentWithNulls =
-                    new DomesticShipment(
-                            null, null, null, null, null, null, null, null, null, null, null, null);
-
-            List<Shipment> shipmentsWithNulls = Arrays.asList(shipmentWithNulls);
-            ShipmentSearcherImpl<Shipment> searcher =
-                    new ShipmentSearcherImpl<>(shipmentsWithNulls);
-
-            SearchCriteria criteria = new SearchCriteria.Builder().withTextQuery("test").build();
-
-            Collection<? extends Shipment> results = searcher.search(criteria);
-            assertTrue(results.isEmpty());
         }
 
         @Test

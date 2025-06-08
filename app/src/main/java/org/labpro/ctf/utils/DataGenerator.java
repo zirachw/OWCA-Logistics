@@ -20,9 +20,12 @@ import org.labpro.ctf.services.ParcelService;
 import org.labpro.ctf.services.ShipmentService;
 import org.labpro.ctf.services.UserService;
 
+
+// OBSOLETE -- DO NOT USE!
 public class DataGenerator {
     private static final Random random = new Random();
 
+    // OBSOLETE -- DO NOT USE!
     public static void generateDummyData(
             UserService userService, ShipmentService shipmentService, ParcelService parcelService)
             throws Exception {

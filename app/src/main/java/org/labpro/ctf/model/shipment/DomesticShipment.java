@@ -26,7 +26,8 @@ public class DomesticShipment extends Shipment {
             String senderName,
             String senderPhoneNumber,
             String recipientName,
-            String recipientPhoneNumber) {
+            String recipientPhoneNumber)
+            throws Exception {
         super(
                 id,
                 trackingNumber,

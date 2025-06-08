@@ -18,9 +18,8 @@ class ShipmentModelTest {
         return new Address("123 Main St", "Anytown", "State", "12345", "Country");
     }
 
-    private Parcel makeParcel(String id) {
-        Parcel p = new Parcel();
-        p.setId(id);
+    private Parcel makeParcel(String id) throws Exception {
+        Parcel p = new Parcel(id, true, 10.0, 20.0, 30.0, 500.0, "Box");
         return p;
     }
 
@@ -43,7 +42,7 @@ class ShipmentModelTest {
     }
 
     @Test
-    void testAddAndRemoveParcel() {
+    void testAddAndRemoveParcel() throws Exception {
         DomesticShipment ds = new DomesticShipment();
         Parcel p1 = makeParcel("p1");
         ds.addParcel(p1);
@@ -56,7 +55,7 @@ class ShipmentModelTest {
     }
 
     @Test
-    void testSetParcels() {
+    void testSetParcels() throws Exception {
         DomesticShipment ds = new DomesticShipment();
         ds.setParcels(null);
         assertNotNull(ds.getParcels());
@@ -93,7 +92,7 @@ class ShipmentModelTest {
     }
 
     @Test
-    void testGettersAndSetters() {
+    void testGettersAndSetters() throws Exception {
         String id = UUID.randomUUID().toString();
         String tn = "TRACK123";
         Address src = makeAddress();
@@ -102,9 +101,9 @@ class ShipmentModelTest {
         Date cd = new Date(1000);
         Date ud = new Date(2000);
         String sender = "Alice";
-        String senderPhone = "111";
+        String senderPhone = "111111111111";
         String recipient = "Bob";
-        String recipientPhone = "222";
+        String recipientPhone = "222222222222";
 
         DomesticShipment ds =
                 new DomesticShipment(
