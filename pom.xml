@@ -33,7 +33,6 @@
 
 <modules>
     <module>app</module>
-    <module>plugin-demo</module>
     <module>plugin-bad-apple</module>
     <module>plugin-analytics</module>
 </modules>
