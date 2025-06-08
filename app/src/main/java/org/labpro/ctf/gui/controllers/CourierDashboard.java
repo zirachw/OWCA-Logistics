@@ -259,18 +259,27 @@ public class CourierDashboard {
                                                     "Change status of “"
                                                             + s.getTrackingNumber()
                                                             + "”");
-                                            alert.setContentText(
-                                                    "Are you sure you want to change status\n"
-                                                            + "from “"
-                                                            + statusCombo
-                                                                    .getConverter()
-                                                                    .toString(s.getStatus())
-                                                            + "” to “"
-                                                            + statusCombo
-                                                                    .getConverter()
-                                                                    .toString(newStatus)
-                                                            + "”?");
-
+                                            try {
+                                                alert.setContentText(
+                                                        "Are you sure you want to change status\n"
+                                                                + "from “"
+                                                                + statusCombo
+                                                                        .getConverter()
+                                                                        .toString(
+                                                                                appState.getShipmentService()
+                                                                                        .getShipmentById(
+                                                                                                s
+                                                                                                        .getId())
+                                                                                        .getStatus())
+                                                                + "” to “"
+                                                                + statusCombo
+                                                                        .getConverter()
+                                                                        .toString(newStatus)
+                                                                + "”?");
+                                            } catch (Exception ex) {
+                                                parentController.showNotification(
+                                                        ex.getMessage(), NotificationType.ERROR);
+                                            }
                                             alert.initOwner(getTableView().getScene().getWindow());
                                             alert.showAndWait()
                                                     .ifPresent(
